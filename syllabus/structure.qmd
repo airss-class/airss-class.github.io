@@ -1,5 +1,7 @@
 ---
 title: "Course Overview"
+execute:
+  freeze: false   # always re-run: the table comes from ../schedule.yml
 ---
 
 *MAPS/PSYC 36430/26430 · Winter 2027. This syllabus is subject to change.*

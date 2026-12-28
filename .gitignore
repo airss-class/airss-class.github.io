@@ -54,3 +54,4 @@ src/*.dll
 # Quarto
 /.quarto/
 **/*.quarto_ipynb
+_freeze/
