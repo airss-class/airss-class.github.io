@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Skill Rubrics – Applied Intro to R</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../images/icons/hex3.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a24018a820a17ce4d6999acd1030a351.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a24018a820a17ce4d6999acd1030a351.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a24018a820a17ce4d6999acd1030a351.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Applied Intro to R</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-syllabus" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Syllabus</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-syllabus">    
+        <li>
+    <a class="dropdown-item" href="../syllabus/structure.html">
+ <span class="dropdown-text">Course Overview</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../syllabus/assessment.html">
+ <span class="dropdown-text">Assessment &amp; Grading</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../syllabus/rubrics.html">
+ <span class="dropdown-text">Skill Rubrics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../syllabus/policies.html">
+ <span class="dropdown-text">Course Policies</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../schedule.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-materials" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Materials</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-materials">    
+        <li>
+    <a class="dropdown-item" href="../materials/slides.html">
+ <span class="dropdown-text">Slides</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../materials/labs.html">
+ <span class="dropdown-text">Labs &amp; Workshops</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../materials/resources.html">
+ <span class="dropdown-text">Resources</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/applied-intro-to-r/student-hub"> 
+<span class="menu-text">Student Hub</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
+  <ul class="collapse">
+  <li><a href="#disqualifiers" id="toc-disqualifiers" class="nav-link" data-scroll-target="#disqualifiers">Disqualifiers</a></li>
+  <li><a href="#using-the-course-dataset" id="toc-using-the-course-dataset" class="nav-link" data-scroll-target="#using-the-course-dataset">Using the Course Dataset</a></li>
+  </ul></li>
+  <li><a href="#domain-1-programming-data-manipulation" id="toc-domain-1-programming-data-manipulation" class="nav-link" data-scroll-target="#domain-1-programming-data-manipulation">Domain 1: Programming &amp; Data Manipulation</a></li>
+  <li><a href="#domain-2-data-preparation" id="toc-domain-2-data-preparation" class="nav-link" data-scroll-target="#domain-2-data-preparation">Domain 2: Data Preparation</a></li>
+  <li><a href="#domain-3-reporting-visualization" id="toc-domain-3-reporting-visualization" class="nav-link" data-scroll-target="#domain-3-reporting-visualization">Domain 3: Reporting &amp; Visualization</a></li>
+  <li><a href="#domain-4-statistical-analysis" id="toc-domain-4-statistical-analysis" class="nav-link" data-scroll-target="#domain-4-statistical-analysis">Domain 4: Statistical Analysis</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Skill Rubrics</h1>
+<p class="subtitle lead">Emerging / Proficient / Strong</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>Four skill domains are assessed across milestone submissions and the final project. Each domain contains several skills, each scored on a three-point scale:</p>
+<ul>
+<li><strong>Emerging (0 points):</strong> The skill is attempted but does not meet the proficient standard. The approach is incorrect, incomplete, or not meaningfully applied.
+<ul>
+<li>The emerging column for a skill gives a general description of what work with an emerging rating looks like, not a list of hard criteria. The emerging rating is given if the skill 1) is attempted and 2) does not meet the threshold for proficient.</li>
+</ul></li>
+<li><strong>Proficient (1 point):</strong> The skill is met correctly and completely. The approach is appropriate for the data and research question.
+<ul>
+<li>Meeting <em>all</em> criteria in the proficient column for a skill is necessary and sufficient to earn a proficient rating.</li>
+</ul></li>
+<li><strong>Strong (2 points):</strong> The skill goes beyond proficient — through greater complexity, more deliberate application, or more nuanced interpretation.
+<ul>
+<li>Strong work shows understanding, not just correct use: choices are deliberate, results are checked, and reasoning is explained or tied to the research question.</li>
+<li>Criteria listed in the strong column for a skill are suggestions. Meeting all strong criteria will typically earn a strong rating, but whether a skill has been successfully demonstrated above and beyond proficiency expectations is at the instructor’s discretion.</li>
+<li>Going “off the syllabus” with independent learning is helpful but not required for a strong rating. What counts is showing an understanding and application of the skill beyond surface-level, plug-and-play use.</li>
+<li>If you believe you have earned a strong rating for a skill–whether with the exact rubric criteria or otherwise–be sure to point to the evidence in your work in your self-assessment to receive credit!</li>
+</ul></li>
+</ul>
+<p>Each domain has a <strong>proficient threshold</strong> and a <strong>strong threshold</strong> listed at the bottom of its criteria table. The domain’s total score determines its rating.</p>
+<p>Domains 3 and 4 each offer one possible <strong>bonus point</strong> toward the threshold for work that correctly applies a technique beyond course scope with clear justification.</p>
+<section id="disqualifiers" class="level3">
+<h3 class="anchored" data-anchor-id="disqualifiers">Disqualifiers</h3>
+<p>Before any criteria are scored, each submission is checked against three sets of conditions. If any condition is not met, the affected domain is marked <strong>not-graded.</strong></p>
+<p><strong>Assignment:</strong> Each milestone and the final project submission have required elements described in the assignments.</p>
+<p><strong>Universal:</strong></p>
+<ul>
+<li>All code must execute without errors.</li>
+<li>All Quarto documents must render without errors.</li>
+</ul>
+<p>Code or markdown that does not run may be commented out with an explanation so that the rest of the submission can execute, but commented-out content is not graded and will not be treated as skill demonstration.</p>
+<p><strong>Domain-specific:</strong> Each domain also has a short list of minimum required elements listed under its heading. If <em>any</em> are absent, that domain will be marked not-graded.</p>
+<p>If a submission is disqualified based on an assignment or universal condition, the submission will not receive domain ratings. As long as it is evident that a submission was a good-faith effort to complete the assignment, it will not be treated as missing. In other words, it will only affect replaceable domain scores and will not will not incur a final course grade penalty/cap.</p>
+</section>
+<section id="using-the-course-dataset" class="level3">
+<h3 class="anchored" data-anchor-id="using-the-course-dataset">Using the Course Dataset</h3>
+<!-- Revise this with more specifics after the course dataset is finalized. -->
+<p>Students who choose to use their own data for their final project are expected to demonstrate each skill in the rubric using those data.</p>
+<p>If a specific skill cannot reasonably be demonstrated with your own data–for example, your data requires no pivoting, has no string variables worth recoding, or is already too clean to build a meaningful cleaning pipeline–you may demonstrate that skill using the course dataset instead. Include it as a clearly labeled standalone script in your submission repository. Standalone scripts are graded on the same criteria as the rest of your submission but are not expected to be integrated into your main analysis document.</p>
+<p>This option is for cases of incompatibility between your data and a skill, not just avoiding a challenging task. Your stand-alone script must include a comment explaining why the skill could/should not be demonstrated with your own data. If you are unsure whether your data supports a given skill, ask before submitting.</p>
+<hr>
+</section>
+</section>
+<section id="domain-1-programming-data-manipulation" class="level2">
+<h2 class="anchored" data-anchor-id="domain-1-programming-data-manipulation">Domain 1: Programming &amp; Data Manipulation</h2>
+<p><strong>Scope:</strong> Base R data structures and operations; writing and applying functions; control flow (conditionals and loops); core <code>dplyr</code> verbs (<code>filter</code>, <code>select</code>, <code>mutate</code>, <code>case_when</code>, <code>arrange</code>, <code>group_by</code>, <code>summarize</code>, <code>across()</code>); reshaping and combining data with <code>tidyr</code> (pivots, joins).</p>
+<p><strong>Domain-specific disqualifiers:</strong> In addition to the universal requirements, the domain is marked Not-Graded if any of the following are absent from the submission:</p>
+<ul>
+<li>At least 1 <code>dplyr</code> verb</li>
+<li>At least 1 custom function defined with <code>function()</code></li>
+<li>At least 1 conditional statement (e.g., <code>if</code>/<code>else</code>, <code>case_when()</code>) or loop (e.g., <code>for</code>, <code>while</code>)</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Criterion</th>
+<th>Emerging (0)</th>
+<th>Proficient (1)</th>
+<th>Strong (2)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>dplyr operations</strong></td>
+<td>Present but incorrect, or not meaningfully matched to the analytical goal</td>
+<td>Correct and matched to the analytical goal; piped operations sequenced correctly</td>
+<td>Applies operations across many columns or groups without repeating code, or checks that results match expectations (e.g., <code>across()</code>, calculating within groups using <code>group_by()</code> and <code>mutate()</code>, <code>case_when()</code> with several branches)</td>
+</tr>
+<tr class="even">
+<td><strong>Functions</strong></td>
+<td>Defined but applied incorrectly, or does not accomplish a meaningful task</td>
+<td>Defined correctly and applied to a real task</td>
+<td>Handles edge cases (e.g., missing or invalid input) and is tested on unusual inputs, or is applied iteratively across many variables or a dataset</td>
+</tr>
+<tr class="odd">
+<td><strong>Control flow</strong></td>
+<td>Present but used incorrectly or applied where it adds no value</td>
+<td>Conditional statements used correctly where the task calls for them, and at least one simple <code>for</code> loop used correctly</td>
+<td>Control flow does substantial work in the project (e.g., multi-branch or nested conditions; loops over many variables or datasets that replace repeated code; conditions inside loops); the approach is a deliberate choice (e.g., loop vs.&nbsp;vectorized code, <code>case_when()</code> vs.&nbsp;<code>if</code>/<code>else</code>)</td>
+</tr>
+<tr class="even">
+<td><strong>Reshaping &amp; joining</strong></td>
+<td>Absent or attempted but incorrect (e.g., wrong join type, pivot produces malformed output)</td>
+<td>A pivot and a join are both demonstrated correctly; the join type is appropriate and the reason for choosing it is explained</td>
+<td>Uses more than one join type purposefully; explains whether and how the join and/or pivot put the data in a tidy format and why that matters for analysis</td>
+</tr>
+</tbody>
+</table>
+<p><em>Proficient threshold: 4 points. Strong threshold: 6 points.</em></p>
+<hr>
+</section>
+<section id="domain-2-data-preparation" class="level2">
+<h2 class="anchored" data-anchor-id="domain-2-data-preparation">Domain 2: Data Preparation</h2>
+<p><strong>Scope:</strong> Importing tabular data (CSV, Excel, Google Sheets); relating files; identifying and handling missing values; building a cleaning pipeline; recoding and manipulating strings with <code>stringr</code>; managing factor levels and reference categories with <code>forcats</code>.</p>
+<p><strong>Domain-specific disqualifiers:</strong> In addition to the universal requirements, the domain is marked Not-Graded if any of the following are absent from the submission:</p>
+<ul>
+<li>At least 1 imported external data file</li>
+<li>At least 1 <code>.R</code> script</li>
+<li>Creation/manipulation of at least 1 string variable</li>
+<li>Creation/manipulation of at least 1 factor variable</li>
+<li>At least 2 functions connected by a pipe (<code>|&gt;</code> or <code>%&gt;%</code>)</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Criterion</th>
+<th>Emerging (0)</th>
+<th>Proficient (1)</th>
+<th>Strong (2)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Import</strong></td>
+<td>Present but with uncorrected errors, incorrect file type handling, or inappropriate column types; <code>.R</code> script may be present but not sourced</td>
+<td>Data imported correctly from the relevant format(s); column types are appropriate; An <code>.R</code> script is called in the <code>.qmd</code> using <code>source()</code></td>
+<td>Import arguments are chosen deliberately for the file’s structure (e.g., column types, skipped rows, specific sheets, encoding)</td>
+</tr>
+<tr class="even">
+<td><strong>Missing data</strong></td>
+<td>Missingness not identified, or handling approach is absent, undocumented, or inappropriate</td>
+<td>Missing values identified; handling approach (removal or retention) documented, with the reasons it is appropriate for the variable type and analysis goal and its implications (e.g., for sample size or bias) discussed</td>
+<td>Uses imputation, rather than only removing or retaining missing values, with a justified method</td>
+</tr>
+<tr class="odd">
+<td><strong>Strings</strong></td>
+<td>Strings are manipulated but not with <code>stringr</code> (e.g., only <code>gsub()</code>), or <code>stringr</code> is applied incorrectly or produces no meaningful result</td>
+<td>At least one string variable correctly cleaned or recoded using <code>stringr</code> functions (e.g., case normalization, trimming whitespace, replacing text)</td>
+<td>Goes beyond simple cleaning and replacement: uses regular expressions, extracts part of a string into a new variable, or splits or combines strings (e.g., <code>str_extract()</code>, <code>str_split()</code>, <code>str_c()</code>)</td>
+</tr>
+<tr class="even">
+<td><strong>Factors</strong></td>
+<td><code>factor()</code>/<code>forcats</code> present but levels set incorrectly, or factor type not used meaningfully</td>
+<td>Levels set correctly and the factor is used where a factor type is required (e.g., ordered or reference-level comparisons, grouping in plots or models); level order and reference category are chosen for the analysis and the rationale is stated</td>
+<td>Uses <code>forcats</code> functions beyond simple renaming, recoding, or reordering of levels (e.g., collapsing or lumping rare levels, reordering levels by another variable, adding levels)</td>
+</tr>
+<tr class="odd">
+<td><strong>Pipeline documentation</strong></td>
+<td>Piped steps present but undocumented</td>
+<td>Each cleaning step has a comment explaining what is being done</td>
+<td>Explains <em>why</em> for non-obvious choices; and/or combines pipes with other approaches (e.g., piping into <code>ggplot()</code>, or using pipelines with functions not designed for pipes)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Proficient threshold: 5 points. Strong threshold: 8 points.</em></p>
+<hr>
+</section>
+<section id="domain-3-reporting-visualization" class="level2">
+<h2 class="anchored" data-anchor-id="domain-3-reporting-visualization">Domain 3: Reporting &amp; Visualization</h2>
+<p><strong>Scope:</strong> Producing readable figures with <code>ggplot2</code>; organizing an analysis in a Quarto document. This domain covers the essentials needed to work in this analytical workflow — appropriately chosen plots, labeled axes, a document that renders and is organized, and prose that explains the analysis. Deeper visualization customization, dynamic documents, and full reproducibility practices are covered in the follow-on Dynamic Data Reporting course.</p>
+<p><strong>Domain-specific disqualifiers:</strong> In addition to the universal requirements, the domain is marked Not-Graded if any of the following are absent from the submission:</p>
+<ul>
+<li>At least 2 plots produced with <code>ggplot()</code></li>
+<li>At least 1 functional code chunk</li>
+<li>Any narrative prose text</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Criterion</th>
+<th>Emerging (0)</th>
+<th>Proficient (1)</th>
+<th>Strong (2)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Figures — geoms</strong></td>
+<td>Fewer than 2 different geom types across all plots, or geoms inappropriate for the variable types</td>
+<td>At least 2 plots using at least 2 different geoms, each appropriate for the variable types being plotted</td>
+<td>At least 1 plot layers 2 geoms on the same axes</td>
+</tr>
+<tr class="even">
+<td><strong>Figures — labeling</strong></td>
+<td>Most axes and legends unlabeled or use raw column names</td>
+<td>Most axes and legends have informative labels; a title or caption is present</td>
+<td>Labeling goes beyond axis names and titles (e.g., subtitles, annotations, relabeled legend categories); captions or labels are created with Quarto or chunk options; theming is used to change label format or placement</td>
+</tr>
+<tr class="odd">
+<td><strong>Figures — narrative</strong></td>
+<td>Figures present but not referenced or described in surrounding prose</td>
+<td>Each figure has a caption and/or narrative explaining what it shows, and the narrative interprets it in relation to the analysis</td>
+<td>Figures and explanations are thoughtfully integrated into the document: placement, what goes in the caption versus the narrative, and whether information is best presented in a figure, table, text, or a combination</td>
+</tr>
+<tr class="even">
+<td><strong>Document — configuration</strong></td>
+<td>YAML metadata minimal or missing; no chunk options or labels; little or no Markdown formatting</td>
+<td>YAML header includes document metadata (e.g., title, author, date) and simple format options (e.g., <code>format: html</code>, <code>toc: true</code>); basic Markdown used (e.g., headings, bold); some chunk options and/or chunk labels used</td>
+<td>Execution options are layered and deliberate: defaults set in the YAML (e.g., <code>execute</code>) with chunk options overriding them where needed, and less common options used where they serve the document (e.g., <code>output</code>, <code>fig-cap</code>, <code>cache</code>); more advanced Markdown used where it helps the reader (e.g., links, images, tables, footnotes)</td>
+</tr>
+<tr class="odd">
+<td><strong>Document — organization</strong></td>
+<td>Code and prose are not organized; analysis cannot be followed in sequence</td>
+<td>Analysis is divided into chunks with prose explaining what each step does and what the output means; document structure follows the analysis so a reader who did not run the code can follow what was done and why</td>
+<td>Structure and prose anticipate the reader’s needs (e.g., transitions between sections, summaries of key decisions, cross-references to figures and tables)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bonus (+1 point):</strong> Correctly incorporates one or more techniques beyond the scope of the course that add to (not replace) the required work — e.g., a lattice or patchwork multi-panel layout, a Quarto extension, non-trivial <code>ggplot2</code> theming toward publication-ready figures, or interactive output. Must be correct and accompanied by a brief justification of what it adds. Maximum 1 bonus point regardless of number of additions.</p>
+<p><em>Proficient threshold: 5 points. Strong threshold: 8 points.</em></p>
+<hr>
+</section>
+<section id="domain-4-statistical-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="domain-4-statistical-analysis">Domain 4: Statistical Analysis</h2>
+<p><strong>Scope:</strong> Descriptive summaries (means, SDs, frequencies, ranges); group comparisons (t-tests, one-way and factorial ANOVA, chi-square); relationships and models (correlation; regression with <code>lm</code>, and <code>glm</code> for appropriate outcomes). Emphasis throughout on matching test selection to variable type and interpreting results in substantive terms.</p>
+<p><strong>Domain-specific disqualifiers:</strong> In addition to the universal requirements, the domain is marked Not-Graded if any of the following are absent from the submission:</p>
+<ul>
+<li>At least 1 attempt to perform any statistical test or model beyond descriptive summaries (comparing groups or modeling a relationship)</li>
+<li>Narrative text referencing each analysis</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Criterion</th>
+<th>Emerging (0)</th>
+<th>Proficient (1)</th>
+<th>Strong (2)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Descriptive summaries</strong></td>
+<td>Absent, or only one variable type summarized</td>
+<td>At least one continuous variable summarized with appropriate statistics (e.g., mean, SD) and at least one categorical/factor variable summarized with appropriate statistics (e.g., frequencies, proportions)</td>
+<td>Summaries organized for a reader — grouped by condition or variable type; format anticipates what a reader needs to understand the data; uses t-tests or correlations to describe relationships between variables (i.e., data descriptive purpose, not predictive/inferential use)</td>
+</tr>
+<tr class="even">
+<td><strong>Comparing groups</strong></td>
+<td>Attempted, but the test does not fit the variable types or research question (e.g., a one-sample test, or a test for continuous outcomes applied to a categorical one)</td>
+<td>At least one test comparing two or more groups (e.g., t-test, ANOVA, or chi-square), chosen to fit the variable types and applied correctly</td>
+<td>Test choice explicitly justified and assumptions checked, with any violation addressed; includes a follow-up where appropriate (e.g., post-hoc comparisons after an ANOVA, an effect size)</td>
+</tr>
+<tr class="odd">
+<td><strong>Modeling relationships</strong></td>
+<td>Only a correlation, or a model that is specified incorrectly for the outcome or research question</td>
+<td>At least one regression (e.g., <code>lm()</code>, <code>glm()</code>) with an outcome and predictor(s) appropriate to the research question, applied correctly; may use an advanced modeling technique rather than regression if appropriate</td>
+<td>Model goes beyond a single predictor (e.g., multiple predictors, an interaction, or a comparison of nested models) and is deliberately specified, with the choice justified and model fit or assumptions checked</td>
+</tr>
+<tr class="even">
+<td><strong>Interpretation</strong></td>
+<td>Narrative present but results misinterpreted, or significance reported without plain-language explanation</td>
+<td>Results from all analyses interpreted in plain language relative to the research question; statistical significance reported</td>
+<td>Results reported selectively, with only the statistics necessary for interpretation per APA7 conventions (e.g., effect, <em>n</em>, test statistic, <em>p</em>-value, effect size); interpretation addresses practical significance and direction of effects, not only whether <em>p</em> &lt; .05; uncertainty or limitations acknowledged where relevant; and/or some or all results presented in a formatted table for clearer presentation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bonus (+1 point):</strong> Correctly executes one or more analyses beyond the scope of the course (e.g., power analyses, mixed models, Poisson GLM, reliability coefficients such as Cronbach’s alpha or Cohen’s kappa, or a sophisticated results table built with a table package such as <code>gt</code>, <code>kableExtra</code>, or <code>stargazer</code>) with clear justification for why the analysis is appropriate and correct interpretation of the results. Maximum 1 bonus point regardless of number of additional analyses.</p>
+<p><em>Proficient threshold: 4 points. Strong threshold: 6 points.</em></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Applied Introduction to R for the Social Sciences · Winter 2027</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

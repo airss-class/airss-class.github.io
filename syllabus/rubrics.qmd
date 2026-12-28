@@ -1,0 +1,156 @@
+---
+title: "Skill Rubrics"
+subtitle: "Emerging / Proficient / Strong"
+---
+
+## Overview
+
+Four skill domains are assessed across milestone submissions and the final project.
+Each domain contains several skills, each scored on a three-point scale:
+
+- **Emerging (0 points):** The skill is attempted but does not meet the proficient standard. The approach is incorrect, incomplete, or not meaningfully applied.
+  - The emerging column for a skill gives a general description of what work with an emerging rating looks like, not a list of hard criteria. The emerging rating is given if the skill 1) is attempted and 2) does not meet the threshold for proficient.
+- **Proficient (1 point):** The skill is met correctly and completely. The approach is appropriate for the data and research question.
+  - Meeting *all* criteria in the proficient column for a skill is necessary and sufficient to earn a proficient rating.
+- **Strong (2 points):** The skill goes beyond proficient — through greater complexity, more deliberate application, or more nuanced interpretation.
+  - Strong work shows understanding, not just correct use: choices are deliberate, results are checked, and reasoning is explained or tied to the research question.
+  - Criteria listed in the strong column for a skill are suggestions. Meeting all strong criteria will typically earn a strong rating, but whether a skill has been successfully demonstrated above and beyond proficiency expectations is at the instructor's discretion.
+  - Going "off the syllabus" with independent learning is helpful but not required for a strong rating. What counts is showing an understanding and application of the skill beyond surface-level, plug-and-play use.
+  - If you believe you have earned a strong rating for a skill--whether with the exact rubric criteria or otherwise--be sure to point to the evidence in your work in your self-assessment to receive credit!
+
+Each domain has a **proficient threshold** and a **strong threshold** listed at the bottom of its criteria table.
+The domain's total score determines its rating.
+
+Domains 3 and 4 each offer one possible **bonus point** toward the threshold for work that correctly applies a technique beyond course scope with clear justification.
+
+### Disqualifiers
+
+Before any criteria are scored, each submission is checked against three sets of conditions.
+If any condition is not met, the affected domain is marked **not-graded.**
+
+**Assignment:** Each milestone and the final project submission have required elements described in the assignments.
+
+**Universal:**
+
+- All code must execute without errors.
+- All Quarto documents must render without errors.
+
+Code or markdown that does not run may be commented out with an explanation so that the rest of the submission can execute, but commented-out content is not graded and will not be treated as skill demonstration.
+
+**Domain-specific:** Each domain also has a short list of minimum required elements listed under its heading.
+If *any* are absent, that domain will be marked not-graded.
+
+If a submission is disqualified based on an assignment or universal condition, the submission will not receive domain ratings.
+As long as it is evident that a submission was a good-faith effort to complete the assignment, it will not be treated as missing.
+In other words, it will only affect replaceable domain scores and will not will not incur a final course grade penalty/cap.
+
+### Using the Course Dataset
+
+<!-- Revise this with more specifics after the course dataset is finalized. -->
+
+Students who choose to use their own data for their final project are expected to demonstrate each skill in the rubric using those data.
+
+If a specific skill cannot reasonably be demonstrated with your own data--for example, your data requires no pivoting, has no string variables worth recoding, or is already too clean to build a meaningful cleaning pipeline--you may demonstrate that skill using the course dataset instead.
+Include it as a clearly labeled standalone script in your submission repository.
+Standalone scripts are graded on the same criteria as the rest of your submission but are not expected to be integrated into your main analysis document.
+
+This option is for cases of incompatibility between your data and a skill, not just avoiding a challenging task.
+Your stand-alone script must include a comment explaining why the skill could/should not be demonstrated with your own data.
+If you are unsure whether your data supports a given skill, ask before submitting.
+
+------------------------------------------------------------------------
+
+## Domain 1: Programming & Data Manipulation
+
+**Scope:** Base R data structures and operations; writing and applying functions; control flow (conditionals and loops); core `dplyr` verbs (`filter`, `select`, `mutate`, `case_when`, `arrange`, `group_by`, `summarize`, `across()`); reshaping and combining data with `tidyr` (pivots, joins).
+
+**Domain-specific disqualifiers:** In addition to the universal requirements, the domain is marked Not-Graded if any of the following are absent from the submission:
+
+- At least 1 `dplyr` verb
+- At least 1 custom function defined with `function()`
+- At least 1 conditional statement (e.g., `if`/`else`, `case_when()`) or loop (e.g., `for`, `while`)
+
+| Criterion | Emerging (0) | Proficient (1) | Strong (2) |
+|------------------|------------------|------------------|------------------|
+| **dplyr operations** | Present but incorrect, or not meaningfully matched to the analytical goal | Correct and matched to the analytical goal; piped operations sequenced correctly | Applies operations across many columns or groups without repeating code, or checks that results match expectations (e.g., `across()`, calculating within groups using `group_by()` and `mutate()`, `case_when()` with several branches) |
+| **Functions** | Defined but applied incorrectly, or does not accomplish a meaningful task | Defined correctly and applied to a real task | Handles edge cases (e.g., missing or invalid input) and is tested on unusual inputs, or is applied iteratively across many variables or a dataset |
+| **Control flow** | Present but used incorrectly or applied where it adds no value | Conditional statements used correctly where the task calls for them, and at least one simple `for` loop used correctly | Control flow does substantial work in the project (e.g., multi-branch or nested conditions; loops over many variables or datasets that replace repeated code; conditions inside loops); the approach is a deliberate choice (e.g., loop vs. vectorized code, `case_when()` vs. `if`/`else`) |
+| **Reshaping & joining** | Absent or attempted but incorrect (e.g., wrong join type, pivot produces malformed output) | A pivot and a join are both demonstrated correctly; the join type is appropriate and the reason for choosing it is explained | Uses more than one join type purposefully; explains whether and how the join and/or pivot put the data in a tidy format and why that matters for analysis |
+
+*Proficient threshold: 4 points. Strong threshold: 6 points.*
+
+------------------------------------------------------------------------
+
+## Domain 2: Data Preparation
+
+**Scope:** Importing tabular data (CSV, Excel, Google Sheets); relating files; identifying and handling missing values; building a cleaning pipeline; recoding and manipulating strings with `stringr`; managing factor levels and reference categories with `forcats`.
+
+**Domain-specific disqualifiers:** In addition to the universal requirements, the domain is marked Not-Graded if any of the following are absent from the submission:
+
+- At least 1 imported external data file
+- At least 1 `.R` script
+- Creation/manipulation of at least 1 string variable
+- Creation/manipulation of at least 1 factor variable
+- At least 2 functions connected by a pipe (`|>` or `%>%`)
+
+| Criterion | Emerging (0) | Proficient (1) | Strong (2) |
+|------------------|------------------|------------------|------------------|
+| **Import** | Present but with uncorrected errors, incorrect file type handling, or inappropriate column types; `.R` script may be present but not sourced | Data imported correctly from the relevant format(s); column types are appropriate; An `.R` script is called in the `.qmd` using `source()` | Import arguments are chosen deliberately for the file's structure (e.g., column types, skipped rows, specific sheets, encoding) |
+| **Missing data** | Missingness not identified, or handling approach is absent, undocumented, or inappropriate | Missing values identified; handling approach (removal or retention) documented, with the reasons it is appropriate for the variable type and analysis goal and its implications (e.g., for sample size or bias) discussed | Uses imputation, rather than only removing or retaining missing values, with a justified method |
+| **Strings** | Strings are manipulated but not with `stringr` (e.g., only `gsub()`), or `stringr` is applied incorrectly or produces no meaningful result | At least one string variable correctly cleaned or recoded using `stringr` functions (e.g., case normalization, trimming whitespace, replacing text) | Goes beyond simple cleaning and replacement: uses regular expressions, extracts part of a string into a new variable, or splits or combines strings (e.g., `str_extract()`, `str_split()`, `str_c()`) |
+| **Factors** | `factor()`/`forcats` present but levels set incorrectly, or factor type not used meaningfully | Levels set correctly and the factor is used where a factor type is required (e.g., ordered or reference-level comparisons, grouping in plots or models); level order and reference category are chosen for the analysis and the rationale is stated | Uses `forcats` functions beyond simple renaming, recoding, or reordering of levels (e.g., collapsing or lumping rare levels, reordering levels by another variable, adding levels) |
+| **Pipeline documentation** | Piped steps present but undocumented | Each cleaning step has a comment explaining what is being done | Explains *why* for non-obvious choices; and/or combines pipes with other approaches (e.g., piping into `ggplot()`, or using pipelines with functions not designed for pipes) |
+
+*Proficient threshold: 5 points. Strong threshold: 8 points.*
+
+------------------------------------------------------------------------
+
+## Domain 3: Reporting & Visualization
+
+**Scope:** Producing readable figures with `ggplot2`; organizing an analysis in a Quarto document.
+This domain covers the essentials needed to work in this analytical workflow — appropriately chosen plots, labeled axes, a document that renders and is organized, and prose that explains the analysis.
+Deeper visualization customization, dynamic documents, and full reproducibility practices are covered in the follow-on Dynamic Data Reporting course.
+
+**Domain-specific disqualifiers:** In addition to the universal requirements, the domain is marked Not-Graded if any of the following are absent from the submission:
+
+- At least 2 plots produced with `ggplot()`
+- At least 1 functional code chunk
+- Any narrative prose text
+
+| Criterion | Emerging (0) | Proficient (1) | Strong (2) |
+|------------------|------------------|------------------|------------------|
+| **Figures — geoms** | Fewer than 2 different geom types across all plots, or geoms inappropriate for the variable types | At least 2 plots using at least 2 different geoms, each appropriate for the variable types being plotted | At least 1 plot layers 2 geoms on the same axes |
+| **Figures — labeling** | Most axes and legends unlabeled or use raw column names | Most axes and legends have informative labels; a title or caption is present | Labeling goes beyond axis names and titles (e.g., subtitles, annotations, relabeled legend categories); captions or labels are created with Quarto or chunk options; theming is used to change label format or placement |
+| **Figures — narrative** | Figures present but not referenced or described in surrounding prose | Each figure has a caption and/or narrative explaining what it shows, and the narrative interprets it in relation to the analysis | Figures and explanations are thoughtfully integrated into the document: placement, what goes in the caption versus the narrative, and whether information is best presented in a figure, table, text, or a combination |
+| **Document — configuration** | YAML metadata minimal or missing; no chunk options or labels; little or no Markdown formatting | YAML header includes document metadata (e.g., title, author, date) and simple format options (e.g., `format: html`, `toc: true`); basic Markdown used (e.g., headings, bold); some chunk options and/or chunk labels used | Execution options are layered and deliberate: defaults set in the YAML (e.g., `execute`) with chunk options overriding them where needed, and less common options used where they serve the document (e.g., `output`, `fig-cap`, `cache`); more advanced Markdown used where it helps the reader (e.g., links, images, tables, footnotes) |
+| **Document — organization** | Code and prose are not organized; analysis cannot be followed in sequence | Analysis is divided into chunks with prose explaining what each step does and what the output means; document structure follows the analysis so a reader who did not run the code can follow what was done and why | Structure and prose anticipate the reader's needs (e.g., transitions between sections, summaries of key decisions, cross-references to figures and tables) |
+
+**Bonus (+1 point):** Correctly incorporates one or more techniques beyond the scope of the course that add to (not replace) the required work — e.g., a lattice or patchwork multi-panel layout, a Quarto extension, non-trivial `ggplot2` theming toward publication-ready figures, or interactive output.
+Must be correct and accompanied by a brief justification of what it adds.
+Maximum 1 bonus point regardless of number of additions.
+
+*Proficient threshold: 5 points. Strong threshold: 8 points.*
+
+------------------------------------------------------------------------
+
+## Domain 4: Statistical Analysis
+
+**Scope:** Descriptive summaries (means, SDs, frequencies, ranges); group comparisons (t-tests, one-way and factorial ANOVA, chi-square); relationships and models (correlation; regression with `lm`, and `glm` for appropriate outcomes).
+Emphasis throughout on matching test selection to variable type and interpreting results in substantive terms.
+
+**Domain-specific disqualifiers:** In addition to the universal requirements, the domain is marked Not-Graded if any of the following are absent from the submission:
+
+- At least 1 attempt to perform any statistical test or model beyond descriptive summaries (comparing groups or modeling a relationship)
+- Narrative text referencing each analysis
+
+| Criterion | Emerging (0) | Proficient (1) | Strong (2) |
+|------------------|------------------|------------------|------------------|
+| **Descriptive summaries** | Absent, or only one variable type summarized | At least one continuous variable summarized with appropriate statistics (e.g., mean, SD) and at least one categorical/factor variable summarized with appropriate statistics (e.g., frequencies, proportions) | Summaries organized for a reader — grouped by condition or variable type; format anticipates what a reader needs to understand the data; uses t-tests or correlations to describe relationships between variables (i.e., data descriptive purpose, not predictive/inferential use) |
+| **Comparing groups** | Attempted, but the test does not fit the variable types or research question (e.g., a one-sample test, or a test for continuous outcomes applied to a categorical one) | At least one test comparing two or more groups (e.g., t-test, ANOVA, or chi-square), chosen to fit the variable types and applied correctly | Test choice explicitly justified and assumptions checked, with any violation addressed; includes a follow-up where appropriate (e.g., post-hoc comparisons after an ANOVA, an effect size) |
+| **Modeling relationships** | Only a correlation, or a model that is specified incorrectly for the outcome or research question | At least one regression (e.g., `lm()`, `glm()`) with an outcome and predictor(s) appropriate to the research question, applied correctly; may use an advanced modeling technique rather than regression if appropriate | Model goes beyond a single predictor (e.g., multiple predictors, an interaction, or a comparison of nested models) and is deliberately specified, with the choice justified and model fit or assumptions checked |
+| **Interpretation** | Narrative present but results misinterpreted, or significance reported without plain-language explanation | Results from all analyses interpreted in plain language relative to the research question; statistical significance reported | Results reported selectively, with only the statistics necessary for interpretation per APA7 conventions (e.g., effect, *n*, test statistic, *p*-value, effect size); interpretation addresses practical significance and direction of effects, not only whether *p* \< .05; uncertainty or limitations acknowledged where relevant; and/or some or all results presented in a formatted table for clearer presentation |
+
+**Bonus (+1 point):** Correctly executes one or more analyses beyond the scope of the course (e.g., power analyses, mixed models, Poisson GLM, reliability coefficients such as Cronbach's alpha or Cohen's kappa, or a sophisticated results table built with a table package such as `gt`, `kableExtra`, or `stargazer`) with clear justification for why the analysis is appropriate and correct interpretation of the results.
+Maximum 1 bonus point regardless of number of additional analyses.
+
+*Proficient threshold: 4 points. Strong threshold: 6 points.*

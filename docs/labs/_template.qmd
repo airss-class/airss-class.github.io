@@ -1,0 +1,10 @@
+---
+title: "Session N Lab: Title"
+subtitle: "What students will practice"
+---
+
+## Goal
+
+## Steps
+
+## Check yourself

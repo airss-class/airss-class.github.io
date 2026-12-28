@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Assessment &amp; Grading – Applied Intro to R</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../images/icons/hex3.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a24018a820a17ce4d6999acd1030a351.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a24018a820a17ce4d6999acd1030a351.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a24018a820a17ce4d6999acd1030a351.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Applied Intro to R</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-syllabus" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Syllabus</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-syllabus">    
+        <li>
+    <a class="dropdown-item" href="../syllabus/structure.html">
+ <span class="dropdown-text">Course Overview</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../syllabus/assessment.html">
+ <span class="dropdown-text">Assessment &amp; Grading</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../syllabus/rubrics.html">
+ <span class="dropdown-text">Skill Rubrics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../syllabus/policies.html">
+ <span class="dropdown-text">Course Policies</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../schedule.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-materials" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Materials</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-materials">    
+        <li>
+    <a class="dropdown-item" href="../materials/slides.html">
+ <span class="dropdown-text">Slides</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../materials/labs.html">
+ <span class="dropdown-text">Labs &amp; Workshops</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../materials/resources.html">
+ <span class="dropdown-text">Resources</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/applied-intro-to-r/student-hub"> 
+<span class="menu-text">Student Hub</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#assessment-structure" id="toc-assessment-structure" class="nav-link active" data-scroll-target="#assessment-structure">Assessment Structure</a></li>
+  <li><a href="#assessed-skill-domains" id="toc-assessed-skill-domains" class="nav-link" data-scroll-target="#assessed-skill-domains">Assessed Skill Domains</a>
+  <ul class="collapse">
+  <li><a href="#rating-scale" id="toc-rating-scale" class="nav-link" data-scroll-target="#rating-scale">Rating Scale</a></li>
+  <li><a href="#a-note-on-coverage" id="toc-a-note-on-coverage" class="nav-link" data-scroll-target="#a-note-on-coverage">A Note on Coverage</a></li>
+  <li><a href="#submission-revision-policy" id="toc-submission-revision-policy" class="nav-link" data-scroll-target="#submission-revision-policy">Submission &amp; Revision Policy</a></li>
+  <li><a href="#self-assessment" id="toc-self-assessment" class="nav-link" data-scroll-target="#self-assessment">Self-Assessment</a></li>
+  </ul></li>
+  <li><a href="#milestone-submissions" id="toc-milestone-submissions" class="nav-link" data-scroll-target="#milestone-submissions">Milestone Submissions</a>
+  <ul class="collapse">
+  <li><a href="#milestone-1-foundations" id="toc-milestone-1-foundations" class="nav-link" data-scroll-target="#milestone-1-foundations">Milestone 1 — Foundations</a></li>
+  <li><a href="#milestone-2-analysis-in-progress" id="toc-milestone-2-analysis-in-progress" class="nav-link" data-scroll-target="#milestone-2-analysis-in-progress">Milestone 2 — Analysis in Progress</a></li>
+  <li><a href="#milestone-3-optional-feedback-only-not-graded" id="toc-milestone-3-optional-feedback-only-not-graded" class="nav-link" data-scroll-target="#milestone-3-optional-feedback-only-not-graded">Milestone 3 (optional) — Feedback only, Not-Graded</a></li>
+  </ul></li>
+  <li><a href="#final-integrated-data-project" id="toc-final-integrated-data-project" class="nav-link" data-scroll-target="#final-integrated-data-project">Final Integrated Data Project</a></li>
+  <li><a href="#final-grade-determination" id="toc-final-grade-determination" class="nav-link" data-scroll-target="#final-grade-determination">Final Grade Determination</a></li>
+  <li><a href="#grade-cap-for-not-graded-missing-work" id="toc-grade-cap-for-not-graded-missing-work" class="nav-link" data-scroll-target="#grade-cap-for-not-graded-missing-work">Grade Cap for Not-Graded &amp; Missing Work</a></li>
+  <li><a href="#base-grade-tiers" id="toc-base-grade-tiers" class="nav-link" data-scroll-target="#base-grade-tiers">Base Grade Tiers</a></li>
+  <li><a href="#final-project-holistic" id="toc-final-project-holistic" class="nav-link" data-scroll-target="#final-project-holistic">Final Project Holistic</a></li>
+  <li><a href="#course-engagement" id="toc-course-engagement" class="nav-link" data-scroll-target="#course-engagement">Course Engagement</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Assessment &amp; Grading</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="assessment-structure" class="level2">
+<h2 class="anchored" data-anchor-id="assessment-structure">Assessment Structure</h2>
+<p>All assignments in this course build toward a single integrated data analysis. At the start of the quarter, students will choose to work with either a course dataset provided by the instructor or their own research data (subject to instructor approval). Every assignment uses this same dataset to build toward a final data project submission.</p>
+<p>Students receive feedback on iterative work in 3 milestone submissions (2 required; 1 optional), then submit a final project integrating all work. Each submission is assessed on four skill domains, with the final project additionally assessed for coherence and synthesis. Each submission must be accompanied by a self-assessment of the work based on the skill domain rubrics.</p>
+<p>Final course grades are determined by three components: (1) domain ratings across the four assessed skill domains, (2) a holistic assessment of the final integrated data project as a coherent analysis, and (3) course engagement.</p>
+</section>
+<section id="assessed-skill-domains" class="level2">
+<h2 class="anchored" data-anchor-id="assessed-skill-domains">Assessed Skill Domains</h2>
+<p>The following four skill domains are assessed across milestone submissions and the final project:</p>
+<ol type="1">
+<li><p><strong>Programming &amp; Data Manipulation:</strong> Base R data structures; writing and applying functions; control flow (conditionals, loops); core <code>dplyr</code> verbs (<code>filter</code>, <code>select</code>, <code>mutate</code>, <code>case_when</code>, <code>arrange</code>, <code>group_by</code>, <code>summarize</code>, <code>across()</code>); reshaping and combining data with <code>tidyr</code> (pivots, joins).</p></li>
+<li><p><strong>Data Preparation:</strong> Importing tabular data (CSV, Excel, Google Sheets); identifying and handling missing values; building a cleaning pipeline; recoding strings with <code>stringr</code>; managing factor levels and reference categories with <code>forcats</code>.</p></li>
+<li><p><strong>Reporting &amp; Visualization:</strong> Producing readable figures with <code>ggplot2</code> (appropriate geom selection, labeled axes, narrative integration); organizing an analysis in a Quarto document (rendering, chunk organization, explanatory narrative).</p></li>
+<li><p><strong>Statistical Analysis:</strong> Descriptive summaries; bivariate association (t-tests, correlation); group comparisons (ANOVA, chi-square); regression (<code>lm</code>; <code>glm</code> for appropriate outcomes). Only application and execution are covered, not statistical theory.</p></li>
+</ol>
+<section id="rating-scale" class="level3">
+<h3 class="anchored" data-anchor-id="rating-scale">Rating Scale</h3>
+<p>Each domain is rated on a three-tier scale. Overall domain ratings are determined by a distribution ratings for individual skills within each domain.</p>
+<ul>
+<li><strong>Emerging:</strong> The domain skills are attempted but do not meet the Proficient standard. The approach is incorrect, incomplete, or not meaningfully applied.</li>
+<li><strong>Proficient:</strong> The domain skills are demonstrated correctly and completely. The approach is appropriate for the data and research question, and outputs are interpreted accurately.</li>
+<li><strong>Strong:</strong> The domain skills are demonstrated beyond the functional minimum. The work shows greater complexity, more deliberate application, stronger integration with the research question, or more nuanced interpretation.</li>
+</ul>
+<p>A fourth outcome, <strong>Not-Graded</strong>, applies when a domain-level disqualifying condition is not met. Any domain with a Not-Graded outcome will cap the final course grade at B if not revised to meet at least an Emerging standard in a subsequent submission. Students may appeal to the instructor to revise and resubmit <strong>1</strong> domain for regrading on M1 or M2 (vs.&nbsp;revising in the next submission) if there was a clear misunderstanding of the rubric or a technical issue with the submission. Appeals must be received within 24 hours of receiving the grade; revisions must be submitted within 48 hours of receiving approval on the appeal.</p>
+<p>Disqualifying conditions, tier expectations, and skill-level rating thresholds in each domain are detailed in the <a href="../syllabus/rubrics.html">course rubrics document</a>.</p>
+</section>
+<section id="a-note-on-coverage" class="level3">
+<h3 class="anchored" data-anchor-id="a-note-on-coverage">A Note on Coverage</h3>
+<p>The course dataset is designed to provide opportunities to demonstrate all skills in all four domains, but students using their own data for assignments may find their dataset does not naturally lend itself to every skill.</p>
+<p>If a skill does not arise organically in analysis (e.g., the data requires no joins, pivoting, string manipulation, etc.), the student may demonstrate that skill in a standalone mini-script included in the submission repository using the course dataset. Updated versions of the course dataset will be provided for each milestone submission to support this approach, so that students can focus only on the skills they need to demonstrate with the alternate data rather than recreating skills they have already shown with their own data.</p>
+</section>
+<section id="submission-revision-policy" class="level3">
+<h3 class="anchored" data-anchor-id="submission-revision-policy">Submission &amp; Revision Policy</h3>
+<p>Students will submit all milestone assignments and the final integrated data project through a single GitHub Classroom assignment.</p>
+<p>Each submission targets specific domains, but all four domains are assessed with every submission. This means students:</p>
+<ol type="1">
+<li>May choose to demonstrate skills before they are covered in class, providing more opportunity for revision.</li>
+<li>May revise any domain in any submission, even if that domain was not the target of the assignment.</li>
+</ol>
+<p>The complete integrated data project submitted during finals week is the last opportunity to submit revisions and demonstrate skills in any domain. Final project submissions may not be revised after grading. Students should use the optional Milestone 3 submission to get feedback on domains not yet attempted and guide revisions for the final project submission.</p>
+<p>Final ratings for each domain are determined by the highest rating achieved across all graded submissions. Informal ratings given in the optional, ungraded Milestone 3 submission cannot be used to replace ratings from earlier submissions. Lower ratings and Not-Graded ratings will never replace higher ratings from earlier submissions.</p>
+</section>
+<section id="self-assessment" class="level3">
+<h3 class="anchored" data-anchor-id="self-assessment">Self-Assessment</h3>
+<p>Each submission includes a self-assessment in which students complete the rubric for their own work, rating each domain and noting specific evidence from the submission for each rating. Self-assessments do not determine grades, but they are read alongside the submission and inform written feedback.</p>
+<p>Submissions without a completed self-assessment will receive a Not-Graded outcome for all domains and will not receive feedback.</p>
+</section>
+</section>
+<section id="milestone-submissions" class="level2">
+<h2 class="anchored" data-anchor-id="milestone-submissions">Milestone Submissions</h2>
+<section id="milestone-1-foundations" class="level3">
+<h3 class="anchored" data-anchor-id="milestone-1-foundations">Milestone 1 — Foundations</h3>
+<p><em>Due Wednesday, January 27 (Week 4)</em></p>
+<p><strong>Domains primarily assessed:</strong> Programming &amp; Data Manipulation; Data Preparation</p>
+<ol type="1">
+<li>Set up an organized GitHub repo including markdown, .qmd, and .R files.</li>
+<li>Read in csv data and manipulate with <code>tidyr</code> and <code>dplyr</code> functions and pipes.</li>
+<li>Use core R programming skills including defining functions, working with multiple data types, and simple control flow.</li>
+</ol>
+<p><em>Assignment details finalized before start of quarter</em></p>
+</section>
+<section id="milestone-2-analysis-in-progress" class="level3">
+<h3 class="anchored" data-anchor-id="milestone-2-analysis-in-progress">Milestone 2 — Analysis in Progress</h3>
+<p><em>Due Wednesday, February 17 (Week 7)</em></p>
+<p><strong>Domains primarily assessed:</strong> Data Preparation; Reporting &amp; Visualization</p>
+<ol type="1">
+<li><em>Revise elements of M1 to receive higher ratings on attempted skill domains.</em></li>
+<li>Prepare dataset for initial analyses using <code>stringr</code>, <code>forcats</code>, <code>dplyr</code>, and <code>tidyr</code>.</li>
+<li>Complete and document work in an organized Quarto file, supported with .R scripts as needed.</li>
+<li>Visualize multiple types of data with <code>ggplot2</code>.</li>
+</ol>
+<p><em>Assignment details finalized before start of quarter</em></p>
+</section>
+<section id="milestone-3-optional-feedback-only-not-graded" class="level3">
+<h3 class="anchored" data-anchor-id="milestone-3-optional-feedback-only-not-graded">Milestone 3 (optional) — Feedback only, Not-Graded</h3>
+<p><em>Due <strong>Friday</strong>, February 26 (Week 8)</em></p>
+<p><strong>Domains primarily assessed:</strong> Reporting &amp; Visualization; Statistical Analysis</p>
+<ol type="1">
+<li><em>Revise elements of M1 and M2 to receive higher ratings on attempted skill domains.</em></li>
+<li>Execute descriptive and inferential analyses with categorical and continuous data.</li>
+<li>Report statistics and interpret results in narrative text.</li>
+<li>Synthesize work into a unified, coherent Quarto document, supported with external files as needed.</li>
+</ol>
+<p><em>Assignment details finalized before start of quarter</em></p>
+<p>A submission of all work to-date and the only opportunity to receive feedback on the Statistical Analysis domain between covering the material in class and submitting the final project.</p>
+<p>M3 submissions do not need to be complete. All students are strongly encouraged to submit their work-in-progress to avoid last-minute surprises about grading expectations.</p>
+</section>
+</section>
+<section id="final-integrated-data-project" class="level2">
+<h2 class="anchored" data-anchor-id="final-integrated-data-project">Final Integrated Data Project</h2>
+<p><em>Due Wednesday, March 10 (Week 10, finals week)</em></p>
+<p>The final integrated data project is the complete version of the analysis built across the quarter. The project is submitted in the form of a GitHub Classroom repository containing a Quarto notebook and any supporting files (e.g., data, standalone scripts, images). It should demonstrate all four skill domains and present the analysis as a synthesized whole.</p>
+<p>The final project is assessed on two dimensions:</p>
+<ol type="1">
+<li><strong>Domain ratings:</strong> Each domain is rated using the same rubric as the milestone submissions. Improved ratings from the final project replace lower or Not-Graded milestone ratings.</li>
+<li><strong>Holistic assessment:</strong> The project is evaluated as a complete, coherent analysis with a clear thread from import to wrangling to analysis and reporting.</li>
+</ol>
+</section>
+<section id="final-grade-determination" class="level2">
+<h2 class="anchored" data-anchor-id="final-grade-determination">Final Grade Determination</h2>
+</section>
+<section id="grade-cap-for-not-graded-missing-work" class="level2">
+<h2 class="anchored" data-anchor-id="grade-cap-for-not-graded-missing-work">Grade Cap for Not-Graded &amp; Missing Work</h2>
+<p>Any student with a Not-Graded rating on any domain at the end of the quarter or who does not submit any of the 3 required assignments (<em>reminder: M3 is optional</em>) will have their final course grade <strong>capped at B</strong>. This means they cannot receive higher than B regardless of the strength of other domains, the final project holistic assessment, or course engagement.</p>
+</section>
+<section id="base-grade-tiers" class="level2">
+<h2 class="anchored" data-anchor-id="base-grade-tiers">Base Grade Tiers</h2>
+<p>Base grades are determined by the domain rating profile. Each domain’s rating reflects the highest level demonstrated across all graded submissions.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Base Grade</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C</td>
+<td>At least 2 domains at Proficient or better</td>
+</tr>
+<tr class="even">
+<td>B-</td>
+<td>At least 3 domains at Proficient or better</td>
+</tr>
+<tr class="odd">
+<td>B</td>
+<td>All 4 domains at Proficient or better</td>
+</tr>
+<tr class="even">
+<td>B+</td>
+<td>All 4 domains Proficient; 2 domains Strong</td>
+</tr>
+<tr class="odd">
+<td>A-</td>
+<td>All 4 domains Proficient; at least 3 domains Strong</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Grades below C are assigned at instructor discretion based on overall body of work.</strong> Any student who believes they are at risk of not meeting the C threshold should contact the instructor no later than Friday of Week 8 to discuss their standing and consider their options. Students who submit all work in good faith but fall short of the C threshold may be able to take the course Pass/Fail, take an Incomplete, or find another alternative on a case-by-case basis.</p>
+</section>
+<section id="final-project-holistic" class="level2">
+<h2 class="anchored" data-anchor-id="final-project-holistic">Final Project Holistic</h2>
+<p>The holistic grade component of the final project assesses whether it reads as a coherent, unified analysis. The holistic assessment component can raise the final grade by up to one-third of a letter grade (e.g., B+ to A-). This is graded generously, and most students who engage seriously with the project across the quarter will meet this standard.</p>
+</section>
+<section id="course-engagement" class="level2">
+<h2 class="anchored" data-anchor-id="course-engagement">Course Engagement</h2>
+<p>Course engagement may adjust the final grade by up to one-third of a letter grade in either direction, though downward adjustment is rare. At the end of the quarter students will submit:</p>
+<ol type="1">
+<li><strong>Self-evaluation</strong> of the student’s own engagement and effort across the quarter</li>
+<li><strong>Peer recognition</strong> (optional) noting specific ways classmates contributed to learning. This can only help, <em>never hurt</em>, the recognized student’s grade.</li>
+</ol>
+<p>Some examples of strong engagement include:</p>
+<ul>
+<li>Consistent and honest self-assessment submissions</li>
+<li>Active participation in-class workshops</li>
+<li>Participating on the Slack</li>
+<li>Attending office hours</li>
+<li>Helping peers troubleshoot code</li>
+<li>Independent learning on course topics beyond what is covered in class</li>
+</ul>
+<p>Treating the class as low-priority, putting in a lack of effort, or not participating much in class or on Slack will typically result <em>no</em> engagement grade adjustment in any direction.</p>
+<p>In rare cases, a student may receive a downward engagement adjustment of up to one-third a letter grade as a penalty for clear <em>dis</em>engagement. Downward engagement adjustments will always be preceded by written notice from the instructor with an explanation of how to course-correct.</p>
+<p>Some examples of clear <em>dis</em>engagement include:</p>
+<ul>
+<li>Excessive absences or a noticeable pattern of missing class without reason</li>
+<li>Consistently not participating in classroom activities</li>
+<li>Conspicuous over-reliance on peers, the instructor, or AI coding assistants</li>
+<li>Disrespectful or unprofessional communication with peers or the instructor</li>
+</ul>
+<p><strong>To receive an A in the course, students must demonstrate strong engagement and/or a cohesive final project holistic assessment. Demonstrating skills in all four domains–<em>even with all Strong ratings</em>–is necessary but not sufficient for an A.</strong></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Applied Introduction to R for the Social Sciences · Winter 2027</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

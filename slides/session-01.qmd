@@ -1,0 +1,56 @@
+---
+title: "Session 1: Welcome & Setup"
+subtitle: "DUMMY DECK: placeholder content, replace before class"
+author: "Dr. Natalie Dowling"
+---
+
+## Welcome!
+
+- Applied Introduction to R for the Social Sciences
+- Tuesdays & Thursdays, 9:30–10:50am
+- Course site: [applied-intro-to-r.github.io](https://applied-intro-to-r.github.io)
+
+## Today
+
+1. Course tour: schedule, assessment, Slack
+2. R and RStudio setup check
+3. Your first Quarto document
+4. GitHub Classroom workflow
+
+## How this course works
+
+- Check the **schedule** before every class
+- **Assigned** materials are done *before* class
+- **Reference** resources are for your coding and troubleshooting workflow
+- Announcements go in Slack **#announcements**
+
+## R as a calculator
+
+```{r}
+#| echo: true
+x <- c(2, 4, 6, 8)
+mean(x)
+```
+
+## Your first Quarto document
+
+```` markdown
+---
+title: "My first document"
+---
+
+Some *Markdown* text and a code chunk:
+
+```{r}
+1 + 1
+```
+````
+
+## Before Thursday
+
+- Finish the setup checklist
+- Complete the **Assigned** items for Session 2 on the schedule
+
+## Questions?
+
+Post in Slack, or come to office hours: Tuesdays 11am–1pm.

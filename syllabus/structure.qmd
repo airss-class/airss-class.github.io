@@ -1,0 +1,56 @@
+---
+title: "Course Overview"
+---
+
+*MAPS/PSYC 36430/26430 · Winter 2027. This syllabus is subject to change.*
+
+## Course Description
+
+<!-- course catalog description -->
+
+This course introduces students to data analysis with R through direct application to social science data.
+Topics covered include core R programming, data wrangling in the Tidyverse, data reporting with graphics and text, and common descriptive and inferential data analyses.
+Through lectures and workshops, students will quickly dive into the practical application of R and related tools most useful to their own needs and interests.
+The course is ideal for students completing research in psychology and related fields who wish to develop coding skills while making progress on data analysis for an ongoing project (e.g., BA or MA thesis, trial research).
+The course is well-suited to both complete beginners and students with some R experience looking to refresh and solidify their skillset.
+No prior experience with programming is required.
+Students are encouraged to use their own data for assignments.
+
+
+## Course Objectives
+
+**Learning objectives**
+
+At the end of the quarter, all students will be able to:
+
+1.  Import, clean, manipulate, and organize research data using R and the Tidyverse.
+2.  Execute and interpret the results of statistical analyses commonly used in behavioral research.
+3.  Create informative figures to communicate patterns in data and support analyses.
+4.  Produce an analysis document that integrates code, output, and written interpretation in a unified, reproducible, and reader-friendly file.
+5.  Develop debugging skills and best practices for independent problem-solving and self-directed learning beyond course material.
+6.  Track and organize an analysis project using GitHub for version control.
+
+**Applied objectives**
+
+Students using their own data will leave the class with:
+
+1.  Concrete, measurable progress on ongoing research project.
+2.  A GitHub repository that can be shared with research collaborators or advisors that includes data import, cleaning, analysis, and drafting.
+3.  A draft of data analysis, results, and interpretation that can be used in a thesis or other research dissemination.
+
+
+## Weekly Content Overview
+
+```{r}
+#| echo: false
+#| output: asis
+weeks <- yaml::read_yaml("../schedule.yml")$weeks
+rows <- do.call(rbind, lapply(Filter(function(wk) length(wk$sessions) > 0, weeks), function(wk) {
+  data.frame(Week = wk$week,
+             Session = vapply(wk$sessions, function(s) s$session, numeric(1)),
+             Topics = vapply(wk$sessions, function(s) s$topic, ""))
+}))
+cat(knitr::kable(rows, format = "pipe"), sep = "\n")
+```
+
+See the [schedule](../schedule.qmd) for session-by-session details.

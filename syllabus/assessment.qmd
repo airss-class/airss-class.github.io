@@ -1,0 +1,195 @@
+---
+title: "Assessment & Grading"
+---
+
+## Assessment Structure
+
+All assignments in this course build toward a single integrated data analysis.
+At the start of the quarter, students will choose to work with either a course dataset provided by the instructor or their own research data (subject to instructor approval).
+Every assignment uses this same dataset to build toward a final data project submission.
+
+Students receive feedback on iterative work in 3 milestone submissions (2 required; 1 optional), then submit a final project integrating all work.
+Each submission is assessed on four skill domains, with the final project additionally assessed for coherence and synthesis.
+Each submission must be accompanied by a self-assessment of the work based on the skill domain rubrics.
+
+Final course grades are determined by three components: (1) domain ratings across the four assessed skill domains, (2) a holistic assessment of the final integrated data project as a coherent analysis, and (3) course engagement.
+
+## Assessed Skill Domains
+
+The following four skill domains are assessed across milestone submissions and the final project:
+
+1.  **Programming & Data Manipulation:** Base R data structures; writing and applying functions; control flow (conditionals, loops); core `dplyr` verbs (`filter`, `select`, `mutate`, `case_when`, `arrange`, `group_by`, `summarize`, `across()`); reshaping and combining data with `tidyr` (pivots, joins).
+
+2.  **Data Preparation:** Importing tabular data (CSV, Excel, Google Sheets); identifying and handling missing values; building a cleaning pipeline; recoding strings with `stringr`; managing factor levels and reference categories with `forcats`.
+
+3.  **Reporting & Visualization:** Producing readable figures with `ggplot2` (appropriate geom selection, labeled axes, narrative integration); organizing an analysis in a Quarto document (rendering, chunk organization, explanatory narrative).
+
+4.  **Statistical Analysis:** Descriptive summaries; bivariate association (t-tests, correlation); group comparisons (ANOVA, chi-square); regression (`lm`; `glm` for appropriate outcomes).
+    Only application and execution are covered, not statistical theory.
+
+### Rating Scale
+
+Each domain is rated on a three-tier scale.
+Overall domain ratings are determined by a distribution ratings for individual skills within each domain.
+
+- **Emerging:** The domain skills are attempted but do not meet the Proficient standard. The approach is incorrect, incomplete, or not meaningfully applied.
+- **Proficient:** The domain skills are demonstrated correctly and completely. The approach is appropriate for the data and research question, and outputs are interpreted accurately.
+- **Strong:** The domain skills are demonstrated beyond the functional minimum. The work shows greater complexity, more deliberate application, stronger integration with the research question, or more nuanced interpretation.
+
+A fourth outcome, **Not-Graded**, applies when a domain-level disqualifying condition is not met.
+Any domain with a Not-Graded outcome will cap the final course grade at B if not revised to meet at least an Emerging standard in a subsequent submission.
+Students may appeal to the instructor to revise and resubmit **1** domain for regrading on M1 or M2 (vs. revising in the next submission) if there was a clear misunderstanding of the rubric or a technical issue with the submission.
+Appeals must be received within 24 hours of receiving the grade; revisions must be submitted within 48 hours of receiving approval on the appeal.
+
+Disqualifying conditions, tier expectations, and skill-level rating thresholds in each domain are detailed in the [course rubrics document](rubrics.qmd).
+
+### A Note on Coverage
+
+The course dataset is designed to provide opportunities to demonstrate all skills in all four domains, but students using their own data for assignments may find their dataset does not naturally lend itself to every skill.
+
+If a skill does not arise organically in analysis (e.g., the data requires no joins, pivoting, string manipulation, etc.), the student may demonstrate that skill in a standalone mini-script included in the submission repository using the course dataset.
+Updated versions of the course dataset will be provided for each milestone submission to support this approach, so that students can focus only on the skills they need to demonstrate with the alternate data rather than recreating skills they have already shown with their own data.
+
+### Submission & Revision Policy
+
+Students will submit all milestone assignments and the final integrated data project through a single GitHub Classroom assignment.
+
+Each submission targets specific domains, but all four domains are assessed with every submission.
+This means students:
+
+1.  May choose to demonstrate skills before they are covered in class, providing more opportunity for revision.
+2.  May revise any domain in any submission, even if that domain was not the target of the assignment.
+
+The complete integrated data project submitted during finals week is the last opportunity to submit revisions and demonstrate skills in any domain.
+Final project submissions may not be revised after grading.
+Students should use the optional Milestone 3 submission to get feedback on domains not yet attempted and guide revisions for the final project submission.
+
+Final ratings for each domain are determined by the highest rating achieved across all graded submissions.
+Informal ratings given in the optional, ungraded Milestone 3 submission cannot be used to replace ratings from earlier submissions.
+Lower ratings and Not-Graded ratings will never replace higher ratings from earlier submissions.
+
+### Self-Assessment
+
+Each submission includes a self-assessment in which students complete the rubric for their own work, rating each domain and noting specific evidence from the submission for each rating.
+Self-assessments do not determine grades, but they are read alongside the submission and inform written feedback.
+
+Submissions without a completed self-assessment will receive a Not-Graded outcome for all domains and will not receive feedback.
+
+## Milestone Submissions
+
+### Milestone 1 — Foundations
+
+*Due Wednesday, January 27 (Week 4)*
+
+**Domains primarily assessed:** Programming & Data Manipulation; Data Preparation
+
+1.  Set up an organized GitHub repo including markdown, .qmd, and .R files.
+2.  Read in csv data and manipulate with `tidyr` and `dplyr` functions and pipes.
+3.  Use core R programming skills including defining functions, working with multiple data types, and simple control flow.
+
+*Assignment details finalized before start of quarter*
+
+### Milestone 2 — Analysis in Progress
+
+*Due Wednesday, February 17 (Week 7)*
+
+**Domains primarily assessed:** Data Preparation; Reporting & Visualization
+
+1.  *Revise elements of M1 to receive higher ratings on attempted skill domains.*
+2.  Prepare dataset for initial analyses using `stringr`, `forcats`, `dplyr`, and `tidyr`.
+3.  Complete and document work in an organized Quarto file, supported with .R scripts as needed.
+4.  Visualize multiple types of data with `ggplot2`.
+
+*Assignment details finalized before start of quarter*
+
+### Milestone 3 (optional) — Feedback only, Not-Graded
+
+*Due **Friday**, February 26 (Week 8)*
+
+**Domains primarily assessed:** Reporting & Visualization; Statistical Analysis
+
+1.  *Revise elements of M1 and M2 to receive higher ratings on attempted skill domains.*
+2.  Execute descriptive and inferential analyses with categorical and continuous data.
+3.  Report statistics and interpret results in narrative text.
+4.  Synthesize work into a unified, coherent Quarto document, supported with external files as needed.
+
+*Assignment details finalized before start of quarter*
+
+A submission of all work to-date and the only opportunity to receive feedback on the Statistical Analysis domain between covering the material in class and submitting the final project.
+
+M3 submissions do not need to be complete.
+All students are strongly encouraged to submit their work-in-progress to avoid last-minute surprises about grading expectations.
+
+## Final Integrated Data Project
+
+*Due Wednesday, March 10 (Week 10, finals week)*
+
+The final integrated data project is the complete version of the analysis built across the quarter.
+The project is submitted in the form of a GitHub Classroom repository containing a Quarto notebook and any supporting files (e.g., data, standalone scripts, images).
+It should demonstrate all four skill domains and present the analysis as a synthesized whole.
+
+The final project is assessed on two dimensions:
+
+1.  **Domain ratings:** Each domain is rated using the same rubric as the milestone submissions. Improved ratings from the final project replace lower or Not-Graded milestone ratings.
+2.  **Holistic assessment:** The project is evaluated as a complete, coherent analysis with a clear thread from import to wrangling to analysis and reporting.
+
+## Final Grade Determination
+
+## Grade Cap for Not-Graded & Missing Work
+
+Any student with a Not-Graded rating on any domain at the end of the quarter or who does not submit any of the 3 required assignments (*reminder: M3 is optional*) will have their final course grade **capped at B**.
+This means they cannot receive higher than B regardless of the strength of other domains, the final project holistic assessment, or course engagement.
+
+## Base Grade Tiers
+
+Base grades are determined by the domain rating profile.
+Each domain's rating reflects the highest level demonstrated across all graded submissions.
+
+| Base Grade | Requirement                                         |
+|------------|-----------------------------------------------------|
+| C          | At least 2 domains at Proficient or better          |
+| B-         | At least 3 domains at Proficient or better          |
+| B          | All 4 domains at Proficient or better               |
+| B+         | All 4 domains Proficient; 2 domains Strong          |
+| A-         | All 4 domains Proficient; at least 3 domains Strong |
+
+**Grades below C are assigned at instructor discretion based on overall body of work.** Any student who believes they are at risk of not meeting the C threshold should contact the instructor no later than Friday of Week 8 to discuss their standing and consider their options.
+Students who submit all work in good faith but fall short of the C threshold may be able to take the course Pass/Fail, take an Incomplete, or find another alternative on a case-by-case basis.
+
+## Final Project Holistic
+
+The holistic grade component of the final project assesses whether it reads as a coherent, unified analysis.
+The holistic assessment component can raise the final grade by up to one-third of a letter grade (e.g., B+ to A-).
+This is graded generously, and most students who engage seriously with the project across the quarter will meet this standard.
+
+## Course Engagement
+
+Course engagement may adjust the final grade by up to one-third of a letter grade in either direction, though downward adjustment is rare.
+At the end of the quarter students will submit:
+
+1.  **Self-evaluation** of the student's own engagement and effort across the quarter
+2.  **Peer recognition** (optional) noting specific ways classmates contributed to learning. This can only help, *never hurt*, the recognized student's grade.
+
+Some examples of strong engagement include:
+
+- Consistent and honest self-assessment submissions
+- Active participation in-class workshops
+- Participating on the Slack
+- Attending office hours
+- Helping peers troubleshoot code
+- Independent learning on course topics beyond what is covered in class
+
+Treating the class as low-priority, putting in a lack of effort, or not participating much in class or on Slack will typically result *no* engagement grade adjustment in any direction.
+
+In rare cases, a student may receive a downward engagement adjustment of up to one-third a letter grade as a penalty for clear *dis*engagement.
+Downward engagement adjustments will always be preceded by written notice from the instructor with an explanation of how to course-correct.
+
+Some examples of clear *dis*engagement include:
+
+- Excessive absences or a noticeable pattern of missing class without reason
+- Consistently not participating in classroom activities
+- Conspicuous over-reliance on peers, the instructor, or AI coding assistants
+- Disrespectful or unprofessional communication with peers or the instructor
+
+**To receive an A in the course, students must demonstrate strong engagement and/or a cohesive final project holistic assessment. Demonstrating skills in all four domains--*even with all Strong ratings*--is necessary but not sufficient for an A.**
+

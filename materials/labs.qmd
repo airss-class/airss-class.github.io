@@ -1,0 +1,15 @@
+---
+title: "Labs & Workshops"
+listing:
+  contents: "../labs/*.qmd"
+  type: table
+  sort: "title"
+  fields: [title, subtitle]
+  sort-ui: false
+  filter-ui: false
+---
+
+<!-- Maintenance: labs list themselves here once a .qmd is added to labs/ (copy labs/_template.qmd). -->
+
+Course datasets and templates are shared through the [Student Hub](https://github.com/applied-intro-to-r/student-hub) and GitHub Classroom.
+Materials may be posted before, during, or after class, depending on the activity.

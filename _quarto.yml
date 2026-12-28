@@ -1,0 +1,45 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Applied Intro to R for the Social Sciences"
+  favicon: images/icons/hex3.png
+  navbar:
+    left:
+      - text: Syllabus
+        menu:
+          - text: Course Overview
+            href: syllabus/structure.qmd
+          - text: Assessment & Grading
+            href: syllabus/assessment.qmd
+          - text: Skill Rubrics
+            href: syllabus/rubrics.qmd
+          - text: Course Policies
+            href: syllabus/policies.qmd
+      - text: Schedule
+        href: schedule.qmd
+      - text: Materials
+        menu:
+          - text: Slides
+            href: materials/slides.qmd
+          - text: Labs & Workshops
+            href: materials/labs.qmd
+          - text: Resources
+            href: materials/resources.qmd
+      - text: Student Hub
+        href: https://github.com/applied-intro-to-r/student-hub
+  page-footer:
+    center: "Applied Introduction to R for the Social Sciences | Winter 2027"
+
+format:
+  html:
+    theme: [default, theme/course-theme.scss]
+    toc: true
+    link-external-icon: true
+    link-external-newwindow: true
+
+execute:
+  freeze: auto
+
+engine: knitr

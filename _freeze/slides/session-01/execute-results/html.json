@@ -1,0 +1,19 @@
+{
+  "hash": "c6929bffd121db56896c843b6a51d9fd",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Session 1: Welcome & Setup\"\nsubtitle: \"DUMMY DECK: placeholder content, replace before class\"\nauthor: \"Dr. Natalie Dowling\"\n---\n\n## Welcome!\n\n- Applied Introduction to R for the Social Sciences\n- Tuesdays & Thursdays, 9:30–10:50am\n- Course site: [applied-intro-to-r.github.io](https://applied-intro-to-r.github.io)\n\n## Today\n\n1. Course tour: schedule, assessment, Slack\n2. R and RStudio setup check\n3. Your first Quarto document\n4. GitHub Classroom workflow\n\n## How this course works\n\n- Check the **schedule** before every class\n- **Assigned** materials are done *before* class\n- **Reference** resources are for your coding and troubleshooting workflow\n- Announcements go in Slack **#announcements**\n\n## R as a calculator\n\n\n::: {.cell}\n\n```{.r .cell-code}\nx <- c(2, 4, 6, 8)\nmean(x)\n```\n\n::: {.cell-output .cell-output-stdout}\n\n```\n[1] 5\n```\n\n\n:::\n:::\n\n\n## Your first Quarto document\n\n```` markdown\n---\ntitle: \"My first document\"\n---\n\nSome *Markdown* text and a code chunk:\n\n\n::: {.cell}\n::: {.cell-output .cell-output-stdout}\n\n```\n[1] 2\n```\n\n\n:::\n:::\n\n````\n\n## Before Thursday\n\n- Finish the setup checklist\n- Complete the **Assigned** items for Session 2 on the schedule\n\n## Questions?\n\nPost in Slack, or come to office hours: Tuesdays 11am–1pm.\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {
+      "include-after-body": [
+        "\n<script>\n  // htmlwidgets need to know to resize themselves when slides are shown/hidden.\n  // Fire the \"slideenter\" event (handled by htmlwidgets.js) when the current\n  // slide changes (different for each slide format).\n  (function () {\n    // dispatch for htmlwidgets\n    function fireSlideEnter() {\n      const event = window.document.createEvent(\"Event\");\n      event.initEvent(\"slideenter\", true, true);\n      window.document.dispatchEvent(event);\n    }\n\n    function fireSlideChanged(previousSlide, currentSlide) {\n      fireSlideEnter();\n\n      // dispatch for shiny\n      if (window.jQuery) {\n        if (previousSlide) {\n          window.jQuery(previousSlide).trigger(\"hidden\");\n        }\n        if (currentSlide) {\n          window.jQuery(currentSlide).trigger(\"shown\");\n        }\n      }\n    }\n\n    // hookup for slidy\n    if (window.w3c_slidy) {\n      window.w3c_slidy.add_observer(function (slide_num) {\n        // slide_num starts at position 1\n        fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);\n      });\n    }\n\n  })();\n</script>\n\n"
+      ]
+    },
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

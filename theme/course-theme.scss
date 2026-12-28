@@ -1,0 +1,123 @@
+/*-- scss:defaults --*/
+
+// Base colors (primary, link, background, etc.) come from _brand.yml.
+// Only extra accents used by the custom components below are defined here.
+$dark-lake:   #002A3A !default;
+$mid-lake:    #004b5a !default;
+$deep-teal:   #005f73 !default;
+$lake:        #007396 !default;
+$deep-blue:   #004A70 !default;
+$greystone:   #737373 !default;
+$light-grey:  #D9D9D9 !default;
+
+// Native callouts pick these up automatically
+$callout-color-note:      $lake;
+$callout-color-tip:       #1B4D3E;
+$callout-color-important: $dark-lake;
+$callout-color-caution:   #a53c1b;
+$callout-color-warning:   #A4343A;
+$callout-border-width:    5px;
+
+$code-color: $dark-lake;
+
+/*-- scss:rules --*/
+
+// Headings
+
+.title {
+  font-weight: 600;
+  font-size: 2.5rem;
+  letter-spacing: 0.1rem;
+  padding-bottom: 0.5rem;
+  color: $lake;
+  border-bottom: 4px double $lake;
+}
+
+h2, h3 { color: $mid-lake; }
+h4, h5, h6 { color: $greystone; }
+h6 { font-style: italic; }
+
+// Navbar
+
+.navbar {
+  font-size: .8rem;
+  text-transform: uppercase;
+
+  .nav-link {
+    padding-top: .715rem;
+    padding-bottom: .715rem;
+    color: mix($light, $primary, 75%);
+
+    &:hover { color: $light; }
+    &.active {
+      color: $light;
+      font-weight: 600;
+      text-decoration-line: underline overline;
+    }
+  }
+
+  .dropdown-menu {
+    background-color: mix($light, $primary, 80%);
+    border: 2px solid mix(#222, $primary, 30%);
+    border-radius: 10px;
+    overflow: hidden;
+
+    .dropdown-item:hover {
+      background-color: $light;
+      color: $primary;
+    }
+  }
+}
+
+// Buttons
+
+.btn {
+  font-size: .8rem;
+  text-transform: uppercase;
+}
+
+// Week cards (schedule page)
+
+.accordion {
+  margin: 30px 0;
+  border: 2px solid $greystone;
+  border-radius: 5px;
+}
+
+.accordion-item { border: 2px solid $greystone; }
+
+.accordion-button {
+  color: $light;
+  background-color: $dark;
+  padding: .3rem 1.25rem;
+
+  &:not(.collapsed) {
+    background-color: $light-grey;
+    color: $dark;
+  }
+
+  > p { margin: 0; padding: .3rem 0; }
+}
+
+.titlebox {
+  background-color: $dark-lake;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.4rem;
+  color: $light;
+  padding: .6rem 0;
+}
+
+.datebox {
+  background-color: $light;
+  color: $dark-lake;
+  text-align: center;
+  font-weight: bold;
+  padding: .3rem 0;
+}
+
+.titlebox p, .datebox p { margin: 0; color: inherit; font-size: inherit; }
+
+.overview  { background-color: $primary; }
+.materials { background-color: $deep-teal; }
+.todo      { background-color: $deep-blue; }

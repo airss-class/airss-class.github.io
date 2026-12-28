@@ -1,0 +1,16 @@
+# Applies to every deck in this folder. Decks render with the rest of the site.
+format:
+  revealjs:
+    theme: [default, ../theme/slides.scss]
+    slide-number: c/t
+    width: 1600
+    height: 900
+    margin: 0.1
+    scrollable: true
+    incremental: true
+    transition: slide
+    background-transition: fade
+    highlight-style: ../theme/course-code-theme.theme
+    code-line-numbers: true
+    code-copy: true
+    chalkboard: true

@@ -1,0 +1,119 @@
+---
+title: "Course Policies"
+---
+
+
+## Course Materials
+
+Course content is shared on the course website or in the class GitHub organization.
+All readings and other external resources are freely available online.
+
+**Slides** will typically be posted on Mondays and remain accessible through the end of the academic year.
+Links in the course calendar will take you directly to the web presentation version of the slides.
+The slides are also accessible in their original Quarto format in the course GitHub organization.
+
+**In-class materials** like demos and group exercises may be posted before, during, or after class as appropriate for the activity's goal.
+
+**Assigned readings and prep.** Readings and prep are assigned weekly and must be completed before the first class meeting of the week (Tuesday). Some weeks also include prep that is specifically for Thursday's session; it is listed separately on the schedule and is due before Thursday's class. Lectures and in-class activities assume you have completed the assigned materials and have access to them during class, and some in-class exercises may not be possible to complete without the required preparation. The schedule lists **Assigned** materials that must be completed on time, as well as **Reference** resources. You are not required to read or use Reference resources, but you *are* expected to use them as part of your coding and troubleshooting workflows.
+
+**Readings and external resources** come primarily from open-source textbooks and documentation.
+Links to individual chapters or topic-specific content are included on the course calendar.
+Most required readings are taken from the following:
+
+1.  [R for Data Science](https://r4ds.had.co.nz/)
+2.  [Hands on Programming with R](https://rstudio-education.github.io/hopr/)
+3.  [Happy Git and GitHub for the useR](https://happygitwithr.com/)
+4.  [Stat 545](https://stat545.com/)
+5.  [Intro to Modern Statistics](https://openintrostat.github.io/ims/)
+
+## Accessibility and Accommodation
+
+I am committed to making this course accessible to students of all backgrounds, identities, and abilities.
+If there are circumstances that make aspects of this course difficult for you to access, please contact me so we can discuss how to accommodate your needs.
+This includes, but is not limited to, accommodations around the format of course materials, the use of Canvas and other digital resources, the classroom and other physical resources, and the structure of assignments.
+
+I will work with you to create an accessible learning environment whether or not you disclose your disability or personal circumstances.
+If you choose to disclose personal information with me, I will keep those discussions confidential.
+For certain accommodations you may need to contact Student Disability Services at (773) 702-6000 or disabilities\@uchicago.edu.
+If you have a documented disability (or think you may have a disability) and need a reasonable accommodation to participate in class, complete course requirements, or benefit from the University’s programs or services, I encourage you to contact Student Disability Services.
+
+### Accommodations Procedures
+
+Requests for formal accommodations should go through [Student Disability Services (SDS)](https://disabilities.uchicago.edu/).
+SDS works differently for undergraduate and graduate students:
+
+- SDS will send undergraduate accommodation letters to me automatically
+- Graduate students need to ask SDS to send me a letter
+
+You never need to disclose personal details to me or anyone outside SDS.
+
+After SDS sends your letter, schedule a meeting with me to make an accommodation plan.
+"Reasonable" accommodations must not interfere with course learning objectives.
+
+**Accommodation plans must be finalized before Friday of Week 3.** Schedule your meeting with me as soon as possible to allow me sufficient time to communicate with SDS, discuss strategies for meeting course goals within accommodations, and make updates to assessments.
+It is to your advantage to have things in place well before the end of the add/drop period so that you may choose swap classes if you are not satisfied with the plan.
+
+### Diversity, Inclusion, and Community
+
+We will commit as a class to creating a welcoming, respectful, and productive classroom and expect the following from each other:
+
+- We will be mutually respectful of our meaningful identities.
+- We will be considerate of the diversity of our classroom with regards to gender, sexuality, disability, race, ethnicity, religion, socioeconomic status, immigration status, and language when we engage with each other in discussion.
+- We will maintain respectful dialogue in the classroom, which includes using correct names and pronouns.
+
+If a member of our community–-including myself–-is creating an unwelcome space for you, I hope you will bring this to my attention immediately.
+
+If you would prefer to discuss the situation with someone outside our class, I encourage you to take advantage of the [UChicago CARES](https://cares.uchicago.edu/support-and-resources/) reporting and conflict resolution processes.
+
+## Communication Policy Overview
+
+*Please see the course website for the full communication policy.*
+
+Overview:
+
+- **Slack:** We will use Slack for most course communication. Course announcements are posted to the **#announcements** channel, and Slack announcements may be the *only* way some information is communicated. You are responsible for keeping up with everything posted there in a timely way, just as you would be responsible for written notifications sent by email or Canvas. The Slack is moderated and only open to members of the class. You must use your UChicago email address to join. Please use the appropriate Slack channel for your question or comment. Do not DM the professor; use email instead. You can [join the Slack workspace here](https://join.slack.com/t/appliedintrotor/shared_invite/zt-4m41qe9qt-Wfsqk3GmQ~Sj22PPGWAGqg).
+- **Email:** Use email for private communication with Dr. Dowling. You should expect a response within about 2 days. If you have not received a response within 3 days please send a follow-up email.
+- **Office hours:** Dr. Dowling holds office hours Tuesdays 11am–1pm by appointment ([sign up here](https://calendar.app.google/GGVyU2of4sojwfqz6)). You can also make an appointment to meet outside of office hours if needed.
+
+Email is the best way to reach Dr. Dowling for private communication.
+If you email us with questions we think are relevant to the whole class, we may ask you to post them in Slack instead.
+
+## Academic Integrity
+
+Students in this course are expected to follow [UChicago’s Academic Honesty & Plagiarism policy](https://studentmanual.uchicago.edu/academic-policies/academic-honesty-plagiarism/).
+To add clarity to this general policy, in this class I am using [Oxford University’s explanation of plagiarism](https://www.ox.ac.uk/students/academic/guidance/skills/plagiarism):
+
+> Plagiarism is presenting work or ideas from another source as your own, with or without consent of the original author, by incorporating it into your work without full acknowledgement.
+> All published and unpublished material, whether in manuscript, printed or electronic form, is covered under this definition, as is the use of material generated wholly or in part through use of artificial intelligence (save when use of Artificial Intelligence - AI for assessment has received prior authorisation e.g. as a reasonable adjustment for a student’s disability).
+> Plagiarism can also include re-using your own work without citation.
+
+### AI Use
+
+In this course, I strongly discourage use of AI tools of any kind.
+Simply put, reliance on AI for coding defeats the purpose of the class.
+However, I recognize that AI is now embedded in many coding tools and that coding with AI is a common--and arguably necessary--practice at higher levels.
+For these reasons, there is not a blanket ban on AI.
+I largely leave use up to your discretion, with the following hard limits:
+
+1.  **You may not use AI to generate anything other than code.** This includes, but is not limited to, written responses to questions in assignments, project documentation (e.g., README files), code comments, narrative text of your data project, and AI statements.[^1] "AI-generated written work" includes using AI to generate text that you then edit or translate as well as using AI to edit or translate text you wrote yourself.
+2.  **You may not use AI to generate code that you do not understand or cannot explain.** You are expected to be able to read, understand, and explain all code you submit. If I suspect you are using AI in a way that bypasses learning, I will ask you to explain your code orally.
+3.  **You may not use AI in any in-class activities.** This includes, but is not limited to, in-class coding exercises, workshops, and group work. Rarely, I may allow AI use in class for specific exercises, but this will be explicitly stated in the instructions.
+4.  **You must disclose all AI use in a written statement with each submission.** This includes, but is not limited to, any AI use for code generation, code debugging, and assistance with coding concepts. The GitHub classroom assignment repo for your data project submissions includes a disclosure statement file for you complete with each submission.
+
+[^1]: The irony here is brutal, but this is the #1 place I have had AI policy violations in the past.︎
+
+**Failing to follow these expectations will result in a not-graded rating for *the entire submission.*** All domain ratings will remain at the highest rating achieved in previous submissions and may be replaced in subsequent submissions, if any remain.
+Not-graded ratings on the final project, whether due to AI use or any other reason, will not have an opportunity for revision or resubmission.
+
+### Collaboration and External Resources
+
+Collaboration with classmates and use of external, human-produced resources is not only allowed but encouraged!
+
+You are welcome to work with others and to take advantage of the many online resources available for R and data analysis, so long as you provide full attribution in your disclosure statement.
+
+It is common practice in programming to use code snippets from online resources like the [R Cookbook](https://rc2e.com/) or user-generated code from [StackOverflow](https://stackoverflow.com/questions/tagged/r).
+You are welcome to reproduce code from such sources directly in your work provided 1) you understand the code and can explain it (I reserve the right to challenge you to an oral explanation), and 2) you provide a citation to the source in your submission's disclosure.
+
+It is not necessary to disclose use of readings and resources from the syllabus for things like exercises, examples, or demonstrations, but you do need to disclose any direct reproduction of code from syllabus materials.
+
+You should disclose any peer collaboration or the use of external resources in your repo's disclosure file with each new submission.

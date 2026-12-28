@@ -1,0 +1,26 @@
+---
+title: "Resources"
+---
+
+All readings and external resources are freely available online.
+
+## Primary Texts
+
+1.  [R for Data Science](https://r4ds.hadley.nz/)
+2.  [Hands-On Programming with R](https://rstudio-education.github.io/hopr/)
+3.  [Happy Git and GitHub for the useR](https://happygitwithr.com/)
+4.  [STAT 545](https://stat545.com/)
+5.  [Introduction to Modern Statistics](https://openintrostat.github.io/ims/)
+
+## Software
+
+-   [R](https://cran.r-project.org/)
+-   [RStudio](https://posit.co/download/rstudio-desktop/)
+-   [Quarto](https://quarto.org/docs/get-started/)
+-   [Git](https://git-scm.com/downloads)
+
+## Helpful References
+
+-   [Tidyverse style guide](https://style.tidyverse.org/)
+-   [R Cookbook](https://rc2e.com/)
+-   [Quarto documentation](https://quarto.org/docs/guide/)

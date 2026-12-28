@@ -1,0 +1,23 @@
+# Course color shared across the site and slides
+# 
+color:
+  palette:
+    maroon: "#800000"
+    brick: "#A4343A"
+    lake: "#007396"
+    forest: "#1B4D3E"
+    dark-lake: "#002A3A"
+    warm-white: "#FDFCFB"
+    warm-dark: "#08060f"
+    greystone: "#737373"
+  background: warm-white
+  foreground: dark-lake
+  primary: maroon
+  secondary: greystone
+  success: forest
+  info: lake
+  warning: maroon
+  danger: "#b33a3a"
+  light: warm-white
+  dark: warm-dark
+  link: lake

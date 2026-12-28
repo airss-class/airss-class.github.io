@@ -1,0 +1,12 @@
+[
+  {
+    "listing": "/materials/labs.html",
+    "items": []
+  },
+  {
+    "listing": "/materials/slides.html",
+    "items": [
+      "/slides/session-01.html"
+    ]
+  }
+]

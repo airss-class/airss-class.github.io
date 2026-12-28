@@ -1,0 +1,45 @@
+---
+title: "Applied Introduction to R for the Social Sciences"
+subtitle: "MAPS/PSYC 36430/26430 | Winter 2027"
+toc: false
+---
+
+This course introduces data analysis with R through direct application to social science data: core R programming, data wrangling in the tidyverse, reporting with graphics and Quarto, and common descriptive and inferential analyses.
+No prior programming experience is required, and you are encouraged to work with your own research data.
+
+::: callout-warning
+**This site is under construction.** Content, dates, and links may change before the quarter begins.
+:::
+
+## Start Here
+
+::: callout-important
+**Check the [schedule](schedule.qmd) before every class, and always preview at least one week ahead** so you stay on top of readings and meeting prep.
+:::
+
+-   [Course Overview](syllabus/structure.qmd)
+-   [Assessment & Grading](syllabus/assessment.qmd)
+-   [Skill Rubrics](syllabus/rubrics.qmd)
+-   [Course Policies](syllabus/policies.qmd) (communication, AI use, accessibility)
+-   [Schedule](schedule.qmd): check it before every class, and preview at least one week ahead
+
+## Class Meetings
+
+-   **When:** Tuesdays & Thursdays, 9:30–10:50am
+-   **First class:** Tuesday, January 5, 2027
+-   **Where:** [1155 Building](https://maps.google.com/?q=1155+E+60th+St,+Chicago,+IL+60637), Room 289A
+
+## Instructor
+
+-   **Dr. Natalie Dowling**
+-   **Email:** <ndowling@uchicago.edu>
+-   **GitHub:** [\@nrdowling](https://github.com/nrdowling)
+-   **Office hours:** Tuesdays 11am–1pm, by appointment ([sign up via Google Calendar](https://calendar.app.google/GGVyU2of4sojwfqz6))
+
+## Course Hubs
+
+-   [Course site](https://applied-intro-to-r.github.io): *you are here!*
+-   [GitHub organization](https://github.com/applied-intro-to-r)
+    -   [Student Hub](https://github.com/applied-intro-to-r/student-hub): scripts, templates, and in-class materials
+-   [Slack workspace](https://join.slack.com/t/appliedintrotor/shared_invite/zt-4m41qe9qt-Wfsqk3GmQ~Sj22PPGWAGqg): moderated, requires a uchicago.edu email address. Course announcements are posted in **#announcements** and may be the only way some information is shared; you are responsible for keeping up with that channel
+-   GitHub Classroom: assignment link posted before Week 1

@@ -1,0 +1,160 @@
+---
+title: "Schedule"
+---
+
+::: callout-important
+## Check the schedule before every class
+
+Preview at least **one week ahead** to stay on top of readings and meeting prep. This page is updated with materials and deadlines throughout the quarter.
+
+Course announcements are posted to the **#announcements** channel on [Slack](https://join.slack.com/t/appliedintrotor/shared_invite/zt-4m41qe9qt-Wfsqk3GmQ~Sj22PPGWAGqg), and they may be the *only* way some information is communicated. You are responsible for keeping up with that channel in a timely way.
+:::
+
+Class meets Tuesdays and Thursdays, 9:30–10:50am, in the [1155 Building](https://maps.google.com/?q=1155+E+60th+St,+Chicago,+IL+60637), Room 289A. The first class is Tuesday, January 5.
+
+**Assigned** readings and prep are posted weekly and must be completed before the first class meeting of the week (Tuesday). When a week includes prep that is only for Thursday's session, it is listed separately and is due before Thursday's class. **Reference** resources are optional reading, but you are expected to use them in your coding and troubleshooting.
+
+<!-- Maintenance: everything below is generated from schedule.yml. Edit that file to change topics, dates, assigned/reference materials, or due dates. -->
+
+```{r}
+#| echo: false
+#| output: asis
+
+# ---------------------------------------------------------------------------
+# How this page works (for anyone exploring the course repo!)
+#
+# This chunk builds the week-by-week schedule above from a plain-text file 
+# (schedule.yml). The means the topics, dates, and deadlines only have to be 
+# written down in one place and can be viewed in a clean, list format
+# without the clutter of Quarto's HTML markup.
+#
+# For each week in schedule.yml, the code below writes out a collapsible
+# "card" (a Bootstrap accordion) with three sections. The "#| output: asis" 
+# line at the top of this chunk tells Quarto to treat what we print as page 
+# content (Markdown) instead of showing it as R output.
+#
+# Where do the custom YAML variables come from?
+#
+# Quarto itself does not know about fields like `assigned`, `reference`, or
+# `due`. Those are not special Quarto settings (unlike `title:` or `format:`
+# in _quarto.yml or at the top of a page, which Quarto reads and acts on).
+# schedule.yml is just a data file that Quarto ignores. The only reason a field
+# does anything is that this R code reads the file with yaml::read_yaml() and
+# then asks for each field by name, e.g. `wk$assigned` or `wk$due` below.
+#
+# For these kinds of custom variables:
+#   - Field names must exactly match what the code asks for (same as an R argument)
+#   - A field left out of any given week comes back as NULL (not NA!), so there is
+#     a line of code that says what to do if that's the case (it prints "coming soon")
+#   - We could add any new fields we want to the schedule.yml and then make it show up
+#     on the calendar by reading it in this chunk  (e.g. `wk$my_new_field`) in the place
+#     that we want it to show up
+#   - Different pages can use the same yml in different ways, eg syllabus/structure.qmd 
+#     reads the same file with its own code chunk, but only includes a few of the defined
+#     field variables, ignoring most of the schedule content like assigned readings 
+#
+# You can learn more about how to do this kind of this with Quarto from the documentation
+# Start with this blog post to get the hang of a simpler version that doesn't need
+# R chunks to run: https://opensource.posit.co/blog/2024-12-12_includes-meta/
+# 
+# ---------------------------------------------------------------------------
+
+# Read schedule.yml. Each element of `weeks` is one week: its title, dates,
+# sessions, assigned/reference materials, and due dates
+weeks <- yaml::read_yaml("schedule.yml")$weeks
+
+# Turn a list of items into a Markdown bullet list.
+# If the list is empty, show `empty` instead (a "Coming soon" placeholder)
+bullets <- function(x, empty = "*Coming soon*") {
+  if (length(x)) paste0("-   ", x, collapse = "\n") else empty
+}
+
+# Write one collapsible section of a week card.
+#   w     = week number, key = section id ("overview", "materials", "todo")
+#   cls   = CSS class that sets the section's color (see theme/course-theme.scss)
+#   label = the clickable heading, body = the Markdown shown when expanded
+# `target` is a unique id that connects the clickable heading to its content.
+section <- function(w, key, cls, label, body) {
+  target <- sprintf("%s-week-%d", key, w)
+  cat(sprintf(
+    # This mess of paste0 is constructing an "accordion" object using bootstrap
+    # and Quarto syntax for HTML div layers. It's literally just connecting
+    # strings together as though you typed them out in the file directly but also
+    # replacing the variable information each time it happens
+    paste0(
+      "::::::: accordion-item\n",
+      ":::: accordion-header\n",
+      "::: {.accordion-button .collapsed .%s type=\"button\" data-bs-toggle=\"collapse\" ",
+      "data-bs-target=\"#%s\" aria-expanded=\"false\" aria-controls=\"%s\"}\n",
+      "**%s**\n:::\n::::\n\n",
+      ":::: {#%s .accordion-collapse .collapse data-bs-parent=\"#week-%d\"}\n",
+      "::: accordion-body\n\n%s\n\n:::\n::::\n:::::::\n\n"
+    ),
+    cls, target, target, label, target, w, body
+  ))
+}
+
+# Build one card per week, in the order they appear in schedule.yml
+for (wk in weeks) {
+  w <- wk$week
+
+  # A week can start a new unit; if so, print the unit as a section heading
+  if (!is.null(wk$unit)) cat("\n## ", wk$unit, "\n\n", sep = "")
+
+  # The line under the week title: the dates if we have them, otherwise
+  # the session numbers
+  n <- vapply(wk$sessions, function(s) s$session, numeric(1))
+  when <- if (length(wk$dates)) {
+    paste(unlist(wk$dates), collapse = "; ")
+  } else {
+    paste0("Sessions ", paste(n, collapse = " & "))
+  }
+
+  # One line per class session, e.g. "Session 3: Importing tabular data..."
+  topics <- vapply(wk$sessions, function(s) {
+    sprintf("**Session %d:** %s", s$session, s$topic)
+  }, "")
+  if (!length(topics)) topics <- "No class meetings this week."
+
+  # Card header: week title and dates
+  cat(sprintf(
+    paste0(
+      ":::::::::::::::::::::::::::::: {#week-%d .accordion}\n\n",
+      ":::: accordion-item\n::: {.accordion-header .titlebox}\nWeek %d | %s\n:::\n::::\n\n",
+      ":::: accordion-item\n::: datebox\n%s\n:::\n::::\n\n"
+    ),
+    w, w, wk$title, when
+  ))
+
+  # Section 1: what we cover in each class
+  section(w, "overview", "overview", "Overview", bullets(topics))
+
+  # Section 2: what to prepare. Assigned items are due before the first class
+  # of the week (Tuesday). A separate "Thursday" list only appears for weeks
+  # that have prep specific to Thursday's class.
+  materials <- paste0(
+    "**Assigned (complete before Tuesday's class):**\n\n", bullets(unlist(wk$assigned))
+  )
+  if (length(wk$assigned_thursday)) {
+    materials <- paste0(
+      materials,
+      "\n\n**Assigned for Thursday (complete before Thursday's class):**\n\n",
+      bullets(unlist(wk$assigned_thursday))
+    )
+  }
+  materials <- paste0(
+    materials,
+    "\n\n**Reference (optional, but use them when coding and troubleshooting):**\n\n",
+    bullets(unlist(wk$reference)),
+    "\n\n**Class materials:**\n\n", bullets(unlist(wk$materials))
+  )
+  section(w, "materials", "materials", "Materials & Prep", materials)
+
+  # Section 3: graded submissions due this week (if any)
+  section(w, "todo", "todo", "Assignments & To-Do",
+          bullets(unlist(wk$due), empty = "No graded submissions this week."))
+
+  # Close the card.
+  cat("::::::::::::::::::::::::::::::\n\n")
+}
+```

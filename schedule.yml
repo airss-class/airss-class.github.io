@@ -1,0 +1,130 @@
+# Single source for the course schedule (EVERYTHING that shoes up on the schedule page's
+# "accordion" drop down boxes)
+# Used by schedule.qmd (week cards) and syllabus/structure.qmd (overview table).
+#
+# Per week:
+#   week, title            required
+#   unit                   optional; starts a new unit heading above this week
+#   dates                  optional; e.g. ["Tue, Jan 5", "Thu, Jan 7"] (matches session order)
+#   sessions               list of {session, topic}; use [] for weeks without class meetings
+#   assigned               optional list of ASSIGNED materials, due before the first class of the week (Tuesday)
+#   assigned_thursday      optional list of ASSIGNED materials due before Thursday's class only
+#   reference              optional list of REFERENCE resources (markdown)
+#   materials              optional list of materials (markdown links)
+#   due                    optional list of graded submissions (markdown)
+
+weeks:
+  - week: 1
+    title: Getting Started
+    dates: ["Tue, Jan 5", "Thu, Jan 7"]
+    unit: 'Unit 1: Programming & Data Wrangling'
+    sessions:
+    - session: 1
+      topic: R/RStudio setup; base R objects; first Quarto document (render, basic Markdown); GitHub Classroom workflow (accept/clone/commit/push) + basic repo structure
+    - session: 2
+      topic: Programming essentials — data types & type coercion; vectors; vectorized operations; writing functions; if/else; basic loops; first CSV import
+
+    # DUMMY CONTENT below: example of every field the week card supports.
+    # All markdown works (links, **bold**, `code`). Omit a field and the card shows "Coming soon".
+    assigned:                        # due before Tuesday's class (the first meeting of the week)
+    - "[Install R, RStudio, and Quarto](https://posit.co/download/rstudio-desktop/)"
+    - "Read [R for Data Science, Ch. 1: Data visualization intro](https://r4ds.hadley.nz/data-visualize.html)"
+    - "Join the Slack workspace and say hello in #introductions"
+    assigned_thursday:               # optional: only for weeks with prep specific to Thursday's session
+    - "Bring your laptop with R, RStudio, and Quarto installed, and complete the setup checklist"
+    reference:                       # optional, but expected in your coding/troubleshooting workflow
+    - "[Happy Git and GitHub for the useR](https://happygitwithr.com/)"
+    - "[RStudio User Guide](https://docs.posit.co/ide/user/)"
+    materials:                       # slides, labs, datasets for the week
+    - "[Session 1 slides](slides/session-01.html) (dummy deck)"
+    - "[Student Hub](https://github.com/applied-intro-to-r/student-hub)"
+    due:                             # graded submissions; omit for "No graded submissions this week."
+    - "Setup checklist (ungraded, complete before Session 2)"
+
+  - week: 2
+    title: Importing & Sequencing
+    dates: ["Tue, Jan 12", "Thu, Jan 14"]
+    sessions:
+    - session: 3
+      topic: 'Importing tabular data; missing data; tidyverse philosophy; sequencing operations (pipe, embed, chain objects). *Asynchronous (recorded) lecture, details TBD: reading error messages & debugging basics; effective use of documentation and AI coding assistants*'
+    - session: 4
+      topic: '`dplyr` I — filter, select, mutate (including `case_when`), arrange'
+
+  - week: 3
+    title: Wrangling with dplyr & tidyr
+    dates: ["Tue, Jan 19", "Thu, Jan 21"]
+    sessions:
+    - session: 5
+      topic: '`dplyr` II — group_by, summarize, `across()`'
+    - session: 6
+      topic: '`tidyr` — pivot_longer/wider, joins'
+
+  - week: 4
+    title: Strings & Factors
+    dates: ["Tue, Jan 26", "Thu, Jan 28"]
+    sessions:
+    - session: 7
+      topic: 'Strings — `stringr`: detect, replace, trim, case, basic patterns'
+    - session: 8
+      topic: 'Factors — `forcats`: levels, reordering, recoding, reference levels'
+    due:
+    - '**Milestone 1** (Foundations) due **Wednesday, January 27**.'
+
+  - week: 5
+    title: Midpoint & Quarto Notebooks
+    dates: ["Tue, Feb 2", "Thu, Feb 4"]
+    unit: 'Unit 2: Notebooks, Visualization & Analysis'
+    sessions:
+    - session: 9
+      topic: Midpoint workshop and catch-up day
+    - session: 10
+      topic: Quarto for analysis notebooks — chunk options, inline R, document structure, rendering
+
+  - week: 6
+    title: Visualization with ggplot2
+    dates: ["Tue, Feb 9", "Thu, Feb 11"]
+    sessions:
+    - session: 11
+      topic: '`ggplot2` grammar of graphics; core geoms'
+    - session: 12
+      topic: Faceting, error bars, theming
+
+  - week: 7
+    title: Applied Stats I & II
+    dates: ["Tue, Feb 16", "Thu, Feb 18"]
+    sessions:
+    - session: 13
+      topic: Applied stats tour I — descriptives, t-tests, correlation
+    - session: 14
+      topic: Applied stats tour II — ANOVA (one-way/factorial) & chi-square
+    due:
+    - '**Milestone 2** (Analysis in Progress) due **Wednesday, February 17**.'
+
+  - week: 8
+    title: Regression & Full Pipeline
+    dates: ["Tue, Feb 23", "Thu, Feb 25"]
+    sessions:
+    - session: 15
+      topic: Applied stats tour III — regression (`lm`), glm
+    - session: 16
+      topic: Full pipeline guided walkthrough (import → clean → analyze → narrate, one `.qmd`)
+    due:
+    - '**Milestone 3** (optional, feedback only) due **Friday, February 26**. Contact the instructor by Friday if you are at risk of falling below a C.'
+
+  - week: 9
+    title: Workshops & Wrap-Up
+    dates: ["Tue, Mar 2", "Thu, Mar 4"]
+    unit: 'Unit 3: Putting It Together'
+    sessions:
+    - session: 17
+      topic: Supported open-lab work session
+    - session: 18
+      topic: Common pitfalls wrap-up; transition into final project work
+
+  - week: 10
+    title: Finals Week
+    dates: ["Mon, Mar 8 – Fri, Mar 12"]
+    unit: "Finals Week"
+    sessions: []
+    due:
+    - "**Final integrated data project** due **Wednesday, March 10**."
