@@ -10,6 +10,6 @@ listing:
 ---
 
 Slides are typically posted on Mondays and remain available through the end of the academic year.
-Quarto source files are in the [site repository](https://github.com/applied-intro-to-r/applied-intro-to-r.github.io/tree/main/slides).
+Quarto source files are in the [site repository](https://github.com/airss-class/airss-class.github.io/tree/main/slides).
 
 <!-- Maintenance: decks list themselves here once a .qmd is added to slides/ (copy slides/_template.qmd). -->

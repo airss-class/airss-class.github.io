@@ -38,8 +38,8 @@ No prior programming experience is required, and you are encouraged to work with
 
 ## Course Hubs
 
--   [Course site](https://applied-intro-to-r.github.io): *you are here!*
--   [GitHub organization](https://github.com/applied-intro-to-r)
-    -   [Student Hub](https://github.com/applied-intro-to-r/student-hub): scripts, templates, and in-class materials
+-   [Course site](https://airss-class.github.io): *you are here!*
+-   [GitHub organization](https://github.com/airss-class)
+    -   [Student Hub](https://github.com/airss-class/student-hub): scripts, templates, and in-class materials
 -   [Slack workspace](https://join.slack.com/t/appliedintrotor/shared_invite/zt-4m41qe9qt-Wfsqk3GmQ~Sj22PPGWAGqg): moderated, requires a uchicago.edu email address. Course announcements are posted in **#announcements** and may be the only way some information is shared; you are responsible for keeping up with that channel
 -   Starter (template) repo: link posted before Week 1

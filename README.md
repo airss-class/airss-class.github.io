@@ -1,4 +1,4 @@
-# applied-intro-to-r.github.io
+# airss-class.github.io
 
 Course website for *Applied Introduction to R for the Social Sciences* (Winter 2027), built with Quarto (1.6+).
 

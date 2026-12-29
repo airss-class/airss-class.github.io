@@ -25,7 +25,7 @@ Fill the TODO placeholders before posting. Images referenced are listed in sessi
 ::: {.nonincremental}
 - Take a seat anywhere for today; **groups start Thursday**
 - Open **R, RStudio, Quarto, and Git** on your laptop
-- Slides are on the course site: [applied-intro-to-r.github.io](https://applied-intro-to-r.github.io)
+- Slides are on the course site: [airss-class.github.io](https://airss-class.github.io)
 :::
 
 ::: notes

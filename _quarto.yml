@@ -31,7 +31,7 @@ website:
           - text: Resources
             href: materials/resources.qmd
       - text: Student Hub
-        href: https://github.com/applied-intro-to-r/student-hub
+        href: https://github.com/airss-class/student-hub
   page-footer:
     center: "Applied Introduction to R for the Social Sciences | Winter 2027"
 

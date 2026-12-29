@@ -37,7 +37,7 @@ weeks:
     - "[RStudio User Guide](https://docs.posit.co/ide/user/)"
     materials:                       # slides, labs, datasets for the week
     - "[Session 1 slides](slides/session-01.html) (dummy deck)"
-    - "[Student Hub](https://github.com/applied-intro-to-r/student-hub)"
+    - "[Student Hub](https://github.com/airss-class/student-hub)"
     due:                             # graded submissions; omit for "No graded submissions this week."
     - "Setup checklist (ungraded, complete before Session 2)"
 
