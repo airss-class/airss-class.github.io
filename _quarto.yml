@@ -1,6 +1,9 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - theme/bubbles.js      # slide scripts, loaded by slides/_metadata.yml (not referenced literally)
+    - theme/fragments.js
 
 website:
   title: "Applied Intro to R for the Social Sciences"
@@ -34,9 +37,9 @@ website:
 
 format:
   html:
-    theme: [default, theme/course-theme.scss]
+    theme: [default, theme/course-shared.scss, theme/course-theme.scss]
     toc: true
-    link-external-icon: true
+    link-external-icon: false
     link-external-newwindow: true
 
 execute:

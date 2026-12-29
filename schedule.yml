@@ -20,7 +20,7 @@ weeks:
     unit: 'Unit 1: Programming & Data Wrangling'
     sessions:
     - session: 1
-      topic: R/RStudio setup; base R objects; first Quarto document (render, basic Markdown); GitHub Classroom workflow (accept/clone/commit/push) + basic repo structure
+      topic: R/RStudio setup; base R objects; first Quarto document (render, basic Markdown); GitHub workflow (template repo/clone/commit/push) + basic repo structure
     - session: 2
       topic: Programming essentials — data types & type coercion; vectors; vectorized operations; writing functions; if/else; basic loops; first CSV import
 

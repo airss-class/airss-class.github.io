@@ -52,7 +52,7 @@ Updated versions of the course dataset will be provided for each milestone submi
 
 ### Submission & Revision Policy
 
-Students will submit all milestone assignments and the final integrated data project through a single GitHub Classroom assignment.
+Students will submit all milestone assignments and the final integrated data project through a single GitHub repository, created from the course template repo.
 
 Each submission targets specific domains, but all four domains are assessed with every submission.
 This means students:
@@ -125,7 +125,7 @@ All students are strongly encouraged to submit their work-in-progress to avoid l
 *Due Wednesday, March 10 (Week 10, finals week)*
 
 The final integrated data project is the complete version of the analysis built across the quarter.
-The project is submitted in the form of a GitHub Classroom repository containing a Quarto notebook and any supporting files (e.g., data, standalone scripts, images).
+The project is submitted in the form of a GitHub repository (created from the course template repo) containing a Quarto notebook and any supporting files (e.g., data, standalone scripts, images).
 It should demonstrate all four skill domains and present the analysis as a synthesized whole.
 
 The final project is assessed on two dimensions:

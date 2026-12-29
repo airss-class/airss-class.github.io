@@ -1,8 +1,41 @@
 # Applies to every deck in this folder. Decks render with the rest of the site.
+
+# Reveal.js plugins (installed in ../_extensions)
+revealjs-plugins:
+  - codefocus      # highlight code lines step by step: data-code-focus="1-3" on a fragment
+  - appearance     # available if a slide needs it; fragments are ordered by ../theme/fragments.js
+  - fullscreen     # fullscreen=true on a slide heading uses the whole window (left sidebar layout)
+
+# Show the code (reveal's default is to hide it), but keep warnings and messages out of the output
+execute:
+  echo: true
+  warning: false
+  message: false
+
 format:
   revealjs:
-    theme: [default, ../theme/slides.scss]
+    theme: [default, ../theme/course-shared.scss, ../theme/slides.scss, ../theme/bubbles.scss]
+    include-in-header:
+      text: |
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    # Load the theme scripts from the site root, wherever this deck sits: slides/x.html is one level
+    # below the root, slides/templates/x.html is two. The root is found from Quarto's own site_libs path.
+    include-after-body:
+      text: |
+        <script>
+        (function () {
+          var lib = document.querySelector('script[src*="site_libs/"]');
+          var root = lib ? lib.getAttribute('src').split('site_libs/')[0] : '../';
+          ['bubbles.js', 'fragments.js'].forEach(function (f) {
+            var s = document.createElement('script');
+            s.src = root + 'theme/' + f;
+            s.async = false;
+            document.body.appendChild(s);
+          });
+        })();
+        </script>
     slide-number: c/t
+    slide-level: 2
     width: 1600
     height: 900
     margin: 0.1
@@ -13,4 +46,7 @@ format:
     highlight-style: ../theme/course-code-theme.theme
     code-line-numbers: true
     code-copy: true
+    output-location: fragment
+    pdf-separate-fragments: false
     chalkboard: true
+    multiplex: false

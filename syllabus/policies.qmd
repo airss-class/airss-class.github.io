@@ -95,10 +95,12 @@ However, I recognize that AI is now embedded in many coding tools and that codin
 For these reasons, there is not a blanket ban on AI.
 I largely leave use up to your discretion, with the following hard limits:
 
-1.  **You may not use AI to generate anything other than code.** This includes, but is not limited to, written responses to questions in assignments, project documentation (e.g., README files), code comments, narrative text of your data project, and AI statements.[^1] "AI-generated written work" includes using AI to generate text that you then edit or translate as well as using AI to edit or translate text you wrote yourself.
+1.  **You may not use AI to generate anything other than code.** This includes, but is not limited to, written responses to questions in assignments, project documentation (e.g., README files), code comments,[^2] narrative text of your data project, and AI statements.[^1] "AI-generated written work" includes using AI to generate text that you then edit or translate as well as using AI to edit or translate text you wrote yourself.
 2.  **You may not use AI to generate code that you do not understand or cannot explain.** You are expected to be able to read, understand, and explain all code you submit. If I suspect you are using AI in a way that bypasses learning, I will ask you to explain your code orally.
 3.  **You may not use AI in any in-class activities.** This includes, but is not limited to, in-class coding exercises, workshops, and group work. Rarely, I may allow AI use in class for specific exercises, but this will be explicitly stated in the instructions.
-4.  **You must disclose all AI use in a written statement with each submission.** This includes, but is not limited to, any AI use for code generation, code debugging, and assistance with coding concepts. The GitHub classroom assignment repo for your data project submissions includes a disclosure statement file for you complete with each submission.
+4.  **You must disclose all AI use in a written statement with each submission.** This includes, but is not limited to, any AI use for code generation, code debugging, and assistance with coding concepts. The template repo you create your project repository from includes a disclosure statement file for you complete with each submission.
+
+[^2]: Most LLMs will generate comments together with code. You can and should use those comments to make sure you understand what each line of generated code is doing, but in your submissions you should replace them with comments written in your own words.
 
 [^1]: The irony here is brutal, but this is the #1 place I have had AI policy violations in the past.︎
 

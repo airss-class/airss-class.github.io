@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Slides – Applied Intro to R</title>
+<title>Slides – Applied Intro to R for the Social Sciences</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a24018a820a17ce4d6999acd1030a351.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-a24018a820a17ce4d6999acd1030a351.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-a24018a820a17ce4d6999acd1030a351.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-41aec5919b0841294e95876aa6b4bafa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-41aec5919b0841294e95876aa6b4bafa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-41aec5919b0841294e95876aa6b4bafa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -92,7 +92,7 @@ ul.task-list li input[type="checkbox"] {
     const options = {
       valueNames: ['listing-title','listing-subtitle',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-title-sort'] }],
       
-      searchColumns: ["listing-title","listing-author"],
+      searchColumns: ["listing-date","listing-title","listing-author"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -150,7 +150,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Applied Intro to R</span>
+    <span class="navbar-title">Applied Intro to R for the Social Sciences</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -268,17 +268,27 @@ Subtitle
 </thead>
 <tbody class="list">
 
-<tr data-index="0" data-listing-file-modified-sort="1798477529828" data-listing-reading-time-sort="1" data-listing-word-count-sort="117" data-listing-title-sort="Session 1: Welcome &amp; Setup" data-listing-filename-sort="session-01.qmd">
+<tr data-index="0" data-listing-date-sort="1799301600000" data-listing-file-modified-sort="1798572407680" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2999" data-listing-title-sort="Programming Essentials &amp; First Import" data-listing-filename-sort="session-02.qmd">
 <td>
-<a href="../slides/session-01.html" class="title listing-title">Session 1: Welcome &amp; Setup</a>
+<a href="../slides/session-02.html" class="title listing-title">Programming Essentials &amp; First Import</a>
 </td>
 <td>
-<span class="listing-subtitle">DUMMY DECK: placeholder content, replace before class</span>
+<span class="listing-subtitle">types, vectors, functions, conditionals, loops, and reading in your data</span>
 </td>
 
 </tr>
 
-<tr data-index="1" data-listing-file-modified-sort="1798473690107" data-listing-filename-sort="_template.qmd">
+<tr data-index="1" data-listing-date-sort="1799128800000" data-listing-file-modified-sort="1798572407679" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2367" data-listing-title-sort="Welcome &amp; Your Project Repo" data-listing-filename-sort="session-01.qmd">
+<td>
+<a href="../slides/session-01.html" class="title listing-title">Welcome &amp; Your Project Repo</a>
+</td>
+<td>
+<span class="listing-subtitle">course overview, rstudio, git, and your first quarto document</span>
+</td>
+
+</tr>
+
+<tr data-index="2" data-listing-file-modified-sort="1798567810400" data-listing-filename-sort="_template.qmd">
 <td>
 <a href="../slides/_template.qmd" class="title listing-title">&nbsp;</a>
 </td>
@@ -384,8 +394,6 @@ Subtitle
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
-            // default icon
-            link.classList.add("external");
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -706,7 +714,7 @@ Subtitle
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Applied Introduction to R for the Social Sciences · Winter 2027</p>
+<p>Applied Introduction to R for the Social Sciences | Winter 2027</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

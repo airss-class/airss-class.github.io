@@ -1,5 +1,1546 @@
 /*-- scss:defaults --*/
+// Slide-ONLY theme for the course decks (reveal.js layout, Quarto callout restyle, code, title slide). Load order in slides/_metadata.yml:
+//   course-shared.scss, slides.scss, bubbles.scss. Shared rules (palette, headings, alerts, cards,
+// .keyword/.critical/.func, content boxes) live in course-shared.scss.
 
-// Colors come from _brand.yml; this only tunes reveal.js headings.
-$presentation-heading-color: #004b5a;
-$selectionBackgroundColor: #3399b8;
+
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css");
+
+// TODO:
+// - Make the class names of primary and accent versions of assets consistently named
+//   - anything with "blue" or "alt1" should be "accent1"
+// - Figure out a tree diagram that works
+
+
+// Default the theme name
+$theme-name: if(variable-exists(theme), $theme, "gris");
+
+/// In use to optionally redefine
+// $font-size-sm
+// $border-radius:               1rem !important;
+
+
+
+// Font/Text
+
+
+/// Body text
+
+$font-size-sm:       .8rem !default;
+$font-size-lg:      1.2rem !default;
+
+// Slide-only styling
+
+
+
+// Tables & Borders
+/// Also used in callouts and other stand-alone components
+
+
+
+
+
+// Code blocks
+
+/// Code block borders
+
+/// Code block background
+$code-block-bg-padding: 0.5em !default;
+$code-block-bg-alpha: 0 !default;
+
+/// Controls when the code block will switch to a dark
+/// version of a theme
+$code-block-theme-dark-threshhold: 40% !default;
+
+
+
+// Callouts
+
+
+/// Callout styling
+$callout-border-scale: 0% !default;
+$callout-icon-scale: 10% !default;
+$callout-margin-top: 1.25rem !default;
+$callout-margin-bottom: 1.25rem !default;
+
+
+// Navbar
+
+
+
+// Pagination
+
+$pagination-border-color:           transparent !default;
+$pagination-hover-border-color:     $pagination-border-color !default;
+$pagination-disabled-border-color:  $pagination-border-color !default;
+
+
+
+
+/* Random questionably necessary settings */
+// Disable default grid system and switch to CSS grid
+$enable-grid-classes: false;
+$enable-cssgrid: true;
+
+$zindex-pagelayout: 998;
+
+$popover-bg: if(variable-exists(body-bg), $body-bg, null) !default;
+$input-bg: if(variable-exists(body-bg), $body-bg, null) !default;
+
+$bootstrap-version: 5;
+
+
+// NOTE: defaults here load BEFORE course-shared.scss, so they must not reference shared
+// variables (palette etc.). Variables that do live in course-shared.scss.
+
+/*-- scss:functions --*/
+
+// Accessibile contrast
+
+@function custom-contrast($color, $bgColor, $level: "A") {
+  $black: rgb(0, 0, 0) !default;
+  $white: rgb(255, 255, 255) !default;
+
+  @if tone($bgColor) == "light" {
+    @return custom-accessibleContrast($color, $black, $bgColor, $level);
+  } @else {
+    @return custom-accessibleContrast($color, $white, $bgColor, $level);
+  }
+}
+
+@function custom-accessibleContrast($startColor, $mixColor, $bgColor, $level: "A") {
+  // A: 3:1
+  // AA: 4.5:1
+  // AAA: 7:1
+  $goalContrastRatio: 3;
+  @if $level == "AA" {
+    $goalContrastRatio: 4.5;
+  } @else if $level == "AAA" {
+    $goalContrastRatio: 7;
+  }
+
+  $percentMix: 100;
+  $contrastRatio: 0;
+  $contrastColor: null;
+  @while ($contrastRatio < $goalContrastRatio and $percentMix > 0) {
+    $contrastColor: mix(
+      $startColor,
+      $mixColor,
+      percentage(quarto-math.div($percentMix, 100))
+    );
+    $contrastRatio: contrast($contrastColor, $bgColor);
+    $percentMix: $percentMix - 1;
+  }
+
+  @return $contrastColor;
+}
+
+
+/*-- scss:rules --*/
+
+// Variables
+
+
+// Navbar
+
+// ---- Alerts, callouts, cards, reveal.js rules ----
+
+// Make headings inside alerts not be anchored or show up in the table of contents
+
+// ???? Can't figure out how to do this without affecting headings outside alerts too
+
+
+
+// Callouts
+
+
+.callout {
+  margin-top: $callout-margin-top;
+  margin-bottom: $callout-margin-bottom;
+  border-radius: $border-radius;
+  overflow-wrap: break-word;
+}
+
+.callout .callout-title-container {
+  overflow-wrap: anywhere;
+}
+
+.callout.callout-style-simple {
+  padding: 0.4em 0.7em;
+  border-left: $callout-border-width solid;
+  border-right: 1px solid $table-border-color;
+  border-top: 1px solid $table-border-color;
+  border-bottom: 1px solid $table-border-color;
+}
+
+.callout.callout-style-default {
+  border-left: $callout-border-width solid;
+  border-right: 1px solid $table-border-color;
+  border-top: 1px solid $table-border-color;
+  border-bottom: 1px solid $table-border-color;
+}
+
+.callout .callout-body-container {
+  flex-grow: 1;
+}
+
+.callout.callout-style-simple .callout-body {
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.callout.callout-style-default .callout-body {
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.callout:not(.no-icon).callout-titled.callout-style-simple .callout-body {
+  padding-left: 1.6em;
+}
+
+.callout.callout-titled > .callout-header {
+  padding-top: 0.2em;
+  margin-bottom: -0.2em;
+  color: $black;
+}
+
+.callout.callout-style-simple > div.callout-header {
+  border-bottom: none;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.callout.callout-style-default > div.callout-header {
+  border-bottom: none;
+  font-weight: 600;
+  opacity: 70%;
+  font-size: 1rem;
+  padding-left: 0.5em;
+  padding-right: 0.5em;
+}
+
+.callout.callout-style-default .callout-body {
+  padding-left: 0.5em;
+  padding-right: 0.5em;
+}
+
+.callout.callout-style-default .callout-body > :first-child {
+  padding-top: 0.5rem;
+  margin-top: 0;
+}
+
+.callout > div.callout-header[data-bs-toggle="collapse"] {
+  cursor: pointer;
+}
+
+.callout.callout-style-default .callout-header[aria-expanded="false"],
+.callout.callout-style-default .callout-header[aria-expanded="true"] {
+  padding-top: 0px;
+  margin-bottom: 0px;
+  align-items: center;
+}
+
+.callout.callout-titled .callout-body > :last-child:not(.sourceCode),
+.callout.callout-titled .callout-body > div > :last-child:not(.sourceCode) {
+  padding-bottom: 0.5rem;
+  margin-bottom: 0;
+}
+
+.callout:not(.callout-titled) .callout-body > :first-child,
+.callout:not(.callout-titled) .callout-body > div > :first-child {
+  margin-top: 0.25rem;
+}
+
+.callout:not(.callout-titled) .callout-body > :last-child,
+.callout:not(.callout-titled) .callout-body > div > :last-child {
+  margin-bottom: 0.2rem;
+}
+
+$code-block-border-left-color: $table-border-color !default;
+
+.callout.callout-style-simple .callout-icon::before,
+.callout.callout-style-simple .callout-toggle::before {
+  height: 1rem;
+  width: 1rem;
+  display: inline-block;
+  content: "";
+  background-repeat: no-repeat;
+  background-size: 1rem 1rem;
+}
+
+.callout.callout-style-default .callout-icon::before,
+.callout.callout-style-default .callout-toggle::before {
+  height: 0.9rem;
+  width: 0.9rem;
+  display: inline-block;
+  content: "";
+  background-repeat: no-repeat;
+  background-size: 0.9rem 0.9rem;
+}
+
+.callout.callout-style-default .callout-toggle::before {
+  margin-top: 5px;
+}
+
+.callout .callout-btn-toggle .callout-toggle::before {
+  transition: transform 0.2s linear;
+}
+
+.callout .callout-header[aria-expanded="false"] .callout-toggle::before {
+  transform: rotate(-90deg);
+}
+
+.callout .callout-header[aria-expanded="true"] .callout-toggle::before {
+  transform: none;
+}
+
+.callout.callout-style-simple:not(.no-icon) div.callout-icon-container {
+  padding-top: 0.2em;
+  padding-right: 0.55em;
+}
+
+.callout.callout-style-default:not(.no-icon) div.callout-icon-container {
+  padding-top: 0.1em;
+  padding-right: 0.35em;
+}
+
+.callout.callout-style-default:not(.no-icon) div.callout-title-container {
+  margin-top: -1px;
+}
+
+.callout.callout-style-default.callout-caution:not(.no-icon)
+  div.callout-icon-container {
+  padding-top: 0.3em;
+  padding-right: 0.35em;
+}
+
+
+
+// Generate per callout type css to customize their appearance
+// Define the callouts for which we should define styles
+$callouts: (
+  // NOTE
+  "note":
+    (
+      "color": $callout-color-note,
+      "icon":
+        '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-info-circle" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>',
+    ),
+  // TIP
+  "tip":
+    (
+      "color": $callout-color-tip,
+      "icon":
+        '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-lightbulb" viewBox="0 0 16 16"><path d="M2 6a6 6 0 1 1 10.174 4.31c-.203.196-.359.4-.453.619l-.762 1.769A.5.5 0 0 1 10.5 13a.5.5 0 0 1 0 1 .5.5 0 0 1 0 1l-.224.447a1 1 0 0 1-.894.553H6.618a1 1 0 0 1-.894-.553L5.5 15a.5.5 0 0 1 0-1 .5.5 0 0 1 0-1 .5.5 0 0 1-.46-.302l-.761-1.77a1.964 1.964 0 0 0-.453-.618A5.984 5.984 0 0 1 2 6zm6-5a5 5 0 0 0-3.479 8.592c.263.254.514.564.676.941L5.83 12h4.342l.632-1.467c.162-.377.413-.687.676-.941A5 5 0 0 0 8 1z"/></svg>',
+    ),
+  // WARNING
+  "warning":
+    (
+      "color": $callout-color-warning,
+      "icon":
+        '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/><path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995z"/></svg>',
+    ),
+  // CAUTION
+  "caution":
+    (
+      "color": $callout-color-caution,
+      "icon":
+        '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cone-striped" viewBox="0 0 16 16"><path d="M9.97 4.88l.953 3.811C10.158 8.878 9.14 9 8 9c-1.14 0-2.159-.122-2.923-.309L6.03 4.88C6.635 4.957 7.3 5 8 5s1.365-.043 1.97-.12zm-.245-.978L8.97.88C8.718-.13 7.282-.13 7.03.88L6.274 3.9C6.8 3.965 7.382 4 8 4c.618 0 1.2-.036 1.725-.098zm4.396 8.613a.5.5 0 0 1 .037.96l-6 2a.5.5 0 0 1-.316 0l-6-2a.5.5 0 0 1 .037-.96l2.391-.598.565-2.257c.862.212 1.964.339 3.165.339s2.303-.127 3.165-.339l.565 2.257 2.391.598z"/></svg>',
+    ),
+  // IMPORTANT
+  "important":
+    (
+      "color": $callout-color-important,
+      "icon":
+        '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-exclamation-circle" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z"/></svg>',
+    )
+);
+
+
+@each $name, $info in $callouts {
+  div.callout-#{$name}.callout {
+    border-left-color: shift-color(
+      quarto-map.get($info, "color"),
+      $callout-border-scale
+    );
+  }
+
+  div.callout-#{$name}.callout-style-default > .callout-header {
+    @if (quarto-color.blackness($body-bg) > $code-block-theme-dark-threshhold) {
+      background-color: shift-color(quarto-map.get($info, "color"), 60%);
+    } @else {
+      background-color: shift-color(quarto-map.get($info, "color"), -50%);
+    }
+  }
+
+  $shifted-color: #{shift-color(
+      quarto-map.get($info, "color"),
+      $callout-icon-scale
+    )};
+  $shifted-color-svg: str-replace($shifted-color, "#", "%23"); // replacement for svg encoding 
+
+  div.callout-#{$name}:not(.callout-titled) .callout-icon::before {
+    background-image: #{"url('data:image/svg+xml," +
+      str-replace(
+        quarto-map.get($info, "icon"),
+        'fill="currentColor"',
+        'style="fill: #{$shifted-color-svg}"'
+      ) +
+      "');"};
+  }
+
+  div.callout-#{$name}.callout-titled .callout-icon::before {
+    background-image: #{"url('data:image/svg+xml," +
+      str-replace(
+        quarto-map.get($info, "icon"),
+        'fill="currentColor"',
+        'style="fill: #{$shifted-color-svg}"'
+      ) +
+      "');"};
+  }
+
+  div.callout-#{$name} .callout-toggle::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#{colorToRGB($body-color)}" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');
+  }
+      
+    // --- size variants ---
+    // HTML (direct class on callout)
+    div.callout-#{$name}.large {
+      font-size: 1em;
+    }
+    div.callout-#{$name}.large .callout-body {
+      font-size: .9em;
+      padding: .3em 1em;
+    }
+    div.callout-#{$name}.large .callout-header {
+      font-size: 1.1em;
+      padding: .3em 1em;
+    }
+    
+    // RevealJS (.large WRAPS callout)
+    div.large div.callout-#{$name} {
+      font-size: 1em !important;
+    }
+    div.large div.callout-#{$name} .callout-body {
+      font-size: .9em !important;
+      padding: .3em 1em;
+    }
+    div.large div.callout-#{$name} .callout-title {
+      font-size: 1.1em !important;
+      padding: .3em 1em;
+    }
+    
+    // Icon fixes - ULTRA PRECISE
+    div.large div.callout-#{$name} .callout-icon-container,
+    div.callout-#{$name}.large .callout-icon-container {
+      display: inline-flex !important;
+      align-items: center !important;
+      vertical-align: middle !important;
+      line-height: 1.1em !important;
+      height: 1.1em !important;
+    }
+    
+    div.large div.callout-#{$name} .callout-title,
+    div.callout-#{$name}.large .callout-title {
+      display: flex !important;
+      align-items: center !important;
+      vertical-align: middle !important;
+    }
+    
+    div.large div.callout-#{$name} i.callout-icon,
+    div.callout-#{$name}.large i.callout-icon {
+      display: inline-block !important;
+      vertical-align: middle !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      line-height: 1 !important;
+    }
+
+}
+
+.callout > .callout-body > .callout-icon-container > .no-icon,
+.callout > .callout-header > .callout-icon-container > .no-icon {
+  display: none;
+}
+
+/* Universal .no-icon fix for all wrapper structures */
+.no-icon .callout-icon-container {
+  display: none !important;
+}
+
+.no-icon .callout-title {
+  padding-left: .8em !important;  /* breathing room now that there is no icon */
+  padding-right: .8em;
+}
+
+/* Also cover direct class on callout (rare case) */
+.callout.no-icon .callout-icon-container {
+  display: none !important;
+}
+
+
+/* .no-icon override - beats everything */
+div.large.no-icon .callout.callout-tip .callout-icon-container,
+div.large.no-icon .callout.callout-note .callout-icon-container,
+div.large.no-icon .callout.callout-important .callout-icon-container,
+div.large.no-icon .callout-icon-container {
+  display: none !important;
+}
+
+.no-margin-bottom {
+  margin-bottom: 0 !important;
+}
+
+
+
+// jsreveal-specific rules
+
+/* Main slide styling */
+.reveal {
+    font-family: "Source Sans Pro", Helvetica, sans-serif;
+    font-size: 30px;
+    color: $body-color;
+}
+
+
+.reveal .slides section {
+  overflow: visible !important; /* required for speech bubbles to extend l/r of content */
+}
+
+/* Title slide customization */
+.reveal #title-slide h1.title {
+    //color: mix(#000, $primary, 10%);
+    font-size: 4em;
+    font-weight: bold;
+    text-align: center;
+    //font-variant-caps: all-caps;
+    border-bottom: 5px double $accent1;
+    margin-bottom: 0.3em;
+}
+
+.reveal #title-slide .subtitle {
+    color: $primary-muted;
+    font-size: 2em;
+    text-align: center;
+    font-style: italic;
+    margin-bottom: .5em;
+}
+
+.reveal #title-slide .author,
+.reveal #title-slide .date {
+    text-align: center;
+    font-size: 1em;
+    color: $dark;
+}
+
+/* Slide backgrounds and images */
+
+.reveal .slides section.transparent-bg {
+  position: relative;
+}
+
+.reveal .slides section.transparent-bg::before {
+  content: "";
+  background: inherit; /* inherit background-image from slide attribute */
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0.3; /* Adjust transparency */
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: -1;
+}
+
+
+/* Headings */
+
+/**  Section Header  **/
+.reveal h1 {
+    color: $primary;
+    font-size: 2.5em;
+    font-weight: bold;
+    text-align: left;
+    margin-bottom: 0.5em;
+    border-bottom: 3px solid $accent1;
+    padding-bottom: 0.2em;
+}
+
+.reveal h2 {
+    color: $mid-headings-color;
+    font-size: 1.6em;
+    font-weight: 600;
+    margin-bottom: 0.8em;
+    border-left: 4px solid $accent1;
+    padding-left: 15px;
+}
+
+.reveal h3 {
+    color: $mid-headings-color;
+    font-size: 1.3em;
+    font-weight: 500;
+    margin-top: .8em;
+    margin-bottom: 0.6em;
+}
+
+.reveal h4, .reveal h5, .reveal h6 {
+    color: $low-headings-color;
+}
+
+
+/* Code styling */
+
+
+.reveal .sourceCode, 
+.reveal .cell-code {
+    border-radius: 4px;
+    //background-color: $dark-lake;
+    font-family: "Fira Code", Menlo, "Courier New", monospace;
+    font-size: 0.8em;
+    border-width: 2px !important;
+    //padding-top: 0.5em !important;
+}
+
+.reveal .cell-code {
+   margin-bottom: 1.2em !important;
+}
+
+.reveal .sourceCode > .code-with-copy {
+   // max-width: 90%; //not sure this does anything
+}
+
+pre > code.sourceCode > span {
+    //color: $text-on-dark !important;
+}
+
+.reveal .sourceCode .r code {
+    padding: 20px 0px 20px 20px !important;
+}
+
+
+.reveal .stretch-code pre.sourceCode code {
+    max-height: 100% !important;
+}
+
+
+.reveal .cell-output-stdout,
+.reveal .cell-output {
+  font-size: 1.2em !important;  /* Adjust em value as needed */
+  background-color: $cool-white !important;
+  border: 2px solid $dark-greystone !important;
+  border-radius: 6px !important;
+  padding: 10px !important;
+  margin-top: -.5em !important;
+  margin-bottom: .8em !important;
+}
+
+// Prevent extra spacing code output-location is `column`
+// kinda janky but it gets the job done
+.reveal .columns > .column > .cell-output.cell-output-stdout {
+    margin-top: 0em !important;
+}
+
+//.reveal .cell-output code { }
+
+
+/* Default (optional): keep Quarto's 50/50 unless you override */
+:root {
+  --code-col: 50%;
+  --out-col: 50%;
+}
+
+/* Apply this class to a slide to get a 1:3 ratio */
+.reveal section.code-1to3 {
+  --code-col: 25%;
+  --out-col: 75%;
+}
+
+/* Apply this class to a slide to get a 1:2 ratio */
+.reveal section.code-1to2 {
+  --code-col: 33%;
+  --out-col: 67%;
+}
+
+/* Apply this class to a slide to get 2:3 ratio */
+.reveal section.code-2to3 {
+  --code-col: 40%;
+  --out-col: 60%;
+}
+
+/* Apply this class to a slide to get 3:2 ratio */
+.reveal section.code-3to2 {
+  --code-col: 60%;
+  --out-col: 40%;
+}
+
+/* Apply this class to a slide to get 2:1 ratio */
+.reveal section.code-2to1 {
+  --code-col: 67%;
+  --out-col: 33%;
+}
+
+/* Apply this class to a slide to get 3:1 ratio */
+.reveal section.code-3to1 {
+  --code-col: 75%;
+  --out-col: 25%;
+}
+
+/* The actual layout override */
+.reveal section .cell.columns.column-output-location {
+  display: flex;      /* it already is, but explicit is fine */
+  gap: 1rem;          /* optional */
+  align-items: flex-start;
+}
+
+/* Important: prevent long code/output from forcing overflow-based resizing */
+.reveal section .cell.columns.column-output-location > .column {
+  min-width: 0;
+}
+
+/* Left (code) column: first .column child */
+.reveal section .cell.columns.column-output-location > .column:first-child {
+  flex: 0 0 var(--code-col);
+}
+
+/* Right (output) column: second .column child */
+.reveal section .cell.columns.column-output-location > .column:last-child {
+  flex: 0 0 var(--out-col);
+}
+
+/* Inline code */
+
+.reveal code {
+    background-color: $code-block-bg;
+    color: $code-color;
+    padding: 0.2em 0.4em;
+    border-radius: 4px;
+    font-family: "Fira Code", Menlo, "Courier New", monospace;
+    font-size: 0.9em;
+}
+
+/* Column layouts */
+
+.reveal .columns {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* Lists */
+.reveal ul {
+    margin-left: 1em;
+}
+
+.reveal .slide ul li,
+.reveal .slide ol li {
+    margin-bottom: 0.2em;
+    margin-top: 0.2em;
+    line-height: 1.2em;
+}
+
+.reveal .lessgap ul,
+.reveal .lessgap ol {
+    margin-bottom: 0em !important;
+    margin-top: 0em !important;
+    margin-left: .5em !important;
+    padding-left: .5em !important;
+    
+}
+
+.reveal .lessgap ul li,
+.reveal .lessgap ol li {
+    margin-bottom: .2em !important;
+    margin-top: 0.2em !important;
+    
+}
+
+.reveal .tightlist ul,
+.reveal .tightlist ul li{
+    margin-bottom: 0em !important;
+    margin-top: 0em !important;
+    margin-left: 0em !important;
+    
+}
+
+.reveal .slides section .tightlist li li,
+.reveal .slides .tightlist ul li ul li,
+.reveal .slides .tightlist ol li ol li {
+  font-size: 0.85em !important;
+    font-color: #f00 !important;
+}
+
+.reveal .narrowlist ul,
+.reveal .narrowlist ul li {
+    margin-left: 0px !important;
+    
+} 
+
+.reveal ul li::marker {
+    color: $accent1;
+}
+
+
+/* Dimming */
+
+.reveal .fragment.dimmable {
+  opacity: 0.2;
+  visibility: visible;
+}
+.reveal .fragment.dimmable.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Callout boxes */
+
+.reveal .callout {
+    border: 1px solid $dark;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 1em 0;
+}
+
+.reveal .callout-tip {
+    border-left: 4px solid $callout-color-tip;
+    background-color: mix(#ffffff,$callout-color-tip, 70%);
+}
+
+.reveal .callout-note {
+    border-left: 4px solid $callout-color-note;
+    background-color: mix(#ffffff,$callout-color-note, 70%);
+}
+
+.reveal .callout-important {
+    border-left: 4px solid $callout-color-important;
+    background-color: mix(#ffffff, $callout-color-important, 70%);
+}
+
+.reveal .callout-warning {
+    border-left: 4px solid $callout-color-warning;
+    background-color: mix(#ffffff,$callout-color-warning, 70%);
+}
+
+.reveal .callout-caution {
+    border-left: 4px solid $callout-color-warning;
+    background-color: mix(#ffffff,$callout-color-caution, 70%);
+}
+
+
+/* Equal height callouts - ONLY for .equal-height rows */
+.reveal .equal-height {
+  display: flex !important;
+  align-items: stretch !important;
+}
+
+.reveal .equal-height .col-6 {
+  display: flex !important;
+}
+
+.reveal .equal-height .large,
+.reveal .equal-height .callout {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.reveal .equal-height .callout-body {
+  flex: 1 !important;
+}
+
+
+
+
+/* Links */
+.reveal a {
+    color: $link-color;
+    text-decoration: none;
+}
+
+.reveal a:hover {
+    color: lighten($link-color, 20%);
+    text-decoration: underline;
+}
+
+
+/* Footer styling */
+.reveal .footer,
+.reveal .footer-default
+.reveal .footer p {
+    background-color: $primary;
+    color: $body-bg;
+    font-size: 1em;
+    //padding-bottom: 8px;
+}
+
+.reveal .footer,
+.reveal .footer-default {
+    bottom: 0px !important;
+    height: 50px !important;
+    padding-top: 10px;
+}
+
+
+/* Slide numbers */
+.reveal .slide-number,
+.reveal .slide-number a {
+    background-color: $primary;
+    color: $body-bg !important;
+    font-size: 1em;
+    //position: absolute;
+    //bottom: 10px;
+    //right: 10px;
+    //width: auto;
+}
+
+/* Progress bar */
+.reveal .progress {
+    color: mix(#fff, $secondary, 20%);
+}
+
+
+/* Special formatting for smaller text */
+.reveal .smaller {
+        font-size: .8em !important;
+    }
+    
+.reveal .compact {
+        font-size: .9em !important;
+        line-height: .6 !important;    
+    li, p {
+        margin-top: 0em !important;
+        margin-bottom: 0em !important;
+    }
+}
+    
+/* Special formatting for larger text */
+.reveal .bigger {
+        font-size: 1.5em;
+    }
+
+/* Emphasize important text */
+.reveal strong {
+    color: var(--secondary-color);
+    font-weight: 700;
+}
+
+// .keyword, .critical, .pkg, .func now live in course-shared.scss
+
+
+// TODO: See if removing this broke anything
+// Not sure why it existed to begin with, since it just causes inconsistency
+// between fragments and non-fragments
+/* Better spacing for slide content */
+// Ok now removing it is causing the inconsistency......hmmmm.......
+.reveal .slides section .fragment {
+    //margin-bottom: 0.5em; 
+}
+    
+/* Speaker notes (hidden in presentation mode) */
+    .notes {
+        display: none;
+    }
+    
+/* Footnotes */
+
+.reveal .slide aside, 
+.reveal .slide div.aside {
+//  position: absolute;
+//  bottom: 0px;
+  right: 5%;
+  color: $dark-lake;
+  font-style: italic;
+  align-items: right;
+  font-size: .8em;
+  margin-top: 20px;
+}
+
+.reveal .slide.scrollable aside, .reveal .slide.scrollable div.aside {
+  position: absolute;
+ 
+}
+
+.reveal .slide credit, 
+.reveal .slide div.credit {
+  position: absolute;
+  bottom: 50px;
+  right: 0;
+  color: $greystone;
+  font-style: italic;
+  font-size: .8em;
+}
+
+.reveal .slide.scrollable credit, .reveal .slide.scrollable div.credit {
+  position: absolute;
+ 
+}
+
+.reveal .slides section:has(.notitle-slide) {
+  //padding: 0 !important;
+}
+
+.reveal .slides section .notitle-slide {
+  margin: -2em 0 0 0 !important;
+  padding: 0em 2em 1em 2em !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+// footnotes to appear within containers
+
+.reveal .slide .contained-aside {
+    float: right;
+  color: $dark-lake;
+  font-style: italic;
+  //align-items: right;
+  font-size: .8em;
+  margin-top: 20px;
+}
+
+/* Icons from hell */
+
+// These have to be here like this with the colors hard coded (in rgb) to override the icon color. Otherwise it is $link-color. I have spent way too much time searching for a more reasonable way to do this. It's just gonna be this.
+
+.reveal .slide-menu-button .fa-bars::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(253, 252, 251)" class="bi bi-list" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/></svg>');
+}
+
+
+.reveal .slide-chalkboard-buttons .fa-easel2::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(253, 252, 251)" class="bi bi-easel2" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 0a.5.5 0 0 1 .447.276L8.81 1h4.69A1.5 1.5 0 0 1 15 2.5V11h.5a.5.5 0 0 1 0 1h-2.86l.845 3.379a.5.5 0 0 1-.97.242L12.11 14H3.89l-.405 1.621a.5.5 0 0 1-.97-.242L3.36 12H.5a.5.5 0 0 1 0-1H1V2.5A1.5 1.5 0 0 1 2.5 1h4.691l.362-.724A.5.5 0 0 1 8 0ZM2 11h12V2.5a.5.5 0 0 0-.5-.5h-11a.5.5 0 0 0-.5.5V11Zm9.61 1H4.39l-.25 1h7.72l-.25-1Z"/></svg>');
+}
+
+
+.reveal .slide-chalkboard-buttons .fa-brush::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(253, 252, 251)" class="bi bi-brush" viewBox="0 0 16 16"><path d="M15.825.12a.5.5 0 0 1 .132.584c-1.53 3.43-4.743 8.17-7.095 10.64a6.067 6.067 0 0 1-2.373 1.534c-.018.227-.06.538-.16.868-.201.659-.667 1.479-1.708 1.74a8.118 8.118 0 0 1-3.078.132 3.659 3.659 0 0 1-.562-.135 1.382 1.382 0 0 1-.466-.247.714.714 0 0 1-.204-.288.622.622 0 0 1 .004-.443c.095-.245.316-.38.461-.452.394-.197.625-.453.867-.826.095-.144.184-.297.287-.472l.117-.198c.151-.255.326-.54.546-.848.528-.739 1.201-.925 1.746-.896.126.007.243.025.348.048.062-.172.142-.38.238-.608.261-.619.658-1.419 1.187-2.069 2.176-2.67 6.18-6.206 9.117-8.104a.5.5 0 0 1 .596.04zM4.705 11.912a1.23 1.23 0 0 0-.419-.1c-.246-.013-.573.05-.879.479-.197.275-.355.532-.5.777l-.105.177c-.106.181-.213.362-.32.528a3.39 3.39 0 0 1-.76.861c.69.112 1.736.111 2.657-.12.559-.139.843-.569.993-1.06a3.122 3.122 0 0 0 .126-.75l-.793-.792zm1.44.026c.12-.04.277-.1.458-.183a5.068 5.068 0 0 0 1.535-1.1c1.9-1.996 4.412-5.57 6.052-8.631-2.59 1.927-5.566 4.66-7.302 6.792-.442.543-.795 1.243-1.042 1.826-.121.288-.214.54-.275.72v.001l.575.575zm-4.973 3.04.007-.005a.031.031 0 0 1-.007.004zm3.582-3.043.002.001h-.002z"/></svg>');
+  
+}
+
+.reveal .fragment.blur-out {
+  opacity: 1 !important;
+}
+
+.reveal .fragment.blur-out.visible {
+  filter: blur(2px) saturate(.2) opacity(.4) !important;
+  transition: filter 0.3s ease;
+}
+
+
+/* NEW: Target parent .alert from inner fragment */
+.reveal .alert > .fragment.blur-out.visible {
+  filter: none !important;  /* Inner stays clear */
+}
+
+.reveal .alert:has(.fragment.blur-out.visible) {
+  filter: blur(2px) saturate(.2) opacity(.4) !important;
+  transition: filter 0.3s ease;
+}
+
+
+div.large.no-icon .callout-title {
+  padding-left: .8em !important;
+  padding-right: .8em;
+}
+
+.callout-title p {
+  width: 100%;
+  margin: 0;
+}
+
+
+
+// Tree diagrams
+
+/// THIS DOES NOT WORK AT ALL
+/// But I want to come back to this later
+/// to make a version that does
+
+.tree-diagram {
+  padding: 2em;
+  display: flex;
+  justify-content: center;
+  
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 3em;
+    position: relative;
+  }
+  
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    
+    > span {
+      padding: 0.75em 1.5em;
+      border: 2px solid #333;
+      border-radius: 4px;
+      background: white;
+      margin-bottom: 3em;
+    }
+    
+    // Vertical connector from parent down
+    > ul::before {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      width: 2px;
+      height: 3em;
+      background: #333;
+      transform: translateX(-1px);
+    }
+    
+    // Horizontal line across siblings
+    > ul::after {
+      content: "";
+      position: absolute;
+      top: -3em;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #333;
+    }
+    
+    // Individual vertical connectors up from each child
+    > ul > li::before {
+      content: "";
+      position: absolute;
+      top: -3em;
+      left: 50%;
+      width: 2px;
+      height: 3em;
+      background: #333;
+      transform: translateX(-1px);
+    }
+    
+    // Hide horizontal line for single child
+    > ul:has(li:only-child)::after {
+      display: none;
+    }
+  }
+}
+
+
+
+
+
+// ALTERNATIVE SLIDE layouts
+
+
+// Left sidebar slide layout
+.left-sidebar-slide {
+  
+  .sidebar-column {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 33.33%;
+    background-color: $primary; // Change to $primary or $accent1 in production
+    color: $warm-white;
+    padding: 2em 2em 3em 2em;
+    display: flex;
+    font-size: .8em;
+    flex-direction: column;
+    justify-content: flex-start;
+    
+    ul li::marker {
+        color: darken($warm-white, 20%);
+    }
+    
+    ul {
+      //margin-bottom: 0.4em !important;  // Vertical spacing between items
+      line-height: 1.1em !important;  // Tighten line spacing within items
+      margin-left: 0em !important;
+    }
+    
+    .sidebar-title {
+      background-color: $warm-white;
+      color: mix($warm-dark, $primary, 80%);
+      text-align: center;
+      padding: .2em;
+      margin-bottom: 1em;
+      border: solid 4px mix($warm-dark, $primary, 80%);
+      border-radius: 8px;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+  }
+  
+  .main-content {
+    position: absolute;
+    left: 33.33%;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    padding: 3em;
+    //overflow-y: auto;
+  }
+  
+  // Hide the default slide title
+  h2 {
+    display: none;
+  }
+}
+
+// Left sidebar slide layout
+.left-sidebar-slide.accent1 {
+  
+  .sidebar-column {
+    background-color: $accent1; // Change to $primary or $accent1 in production
+    
+    .sidebar-title {
+      color: mix($warm-dark, $accent1, 80%);
+      border: solid 4px mix($warm-dark, $accent1, 80%);
+    }
+  }
+
+}
+
+.longer-code {
+  .reveal pre.sourceCode code,
+  pre.sourceCode code {
+    max-height: 100vh !important;
+  }
+}
+
+
+
+// Questionably necessary rules
+// ---- Course additions ----
+
+// Card boxes (self-contained alternative to Bootstrap .card): [.card-box > .card-title + .card-body]
+.reveal .card-box {
+  border: 2px solid mix($dark, $primary, 90%);
+  background-color: mix($light, $primary, 90%);
+  border-radius: 10px;
+  overflow: hidden;
+  .card-title {
+    background: $primary;
+    color: $light;
+    font-weight: bold;
+    text-align: center;
+    padding: 0.2em 0.8em;
+    margin: 0;
+    border: 0;
+  }
+  .card-body { padding: 0.5em 0.9em; font-size: 0.9em; }
+}
+.reveal .card-box.card-alt1 {
+  border-color: mix($dark, $accent1, 90%);
+  background-color: mix($light, $accent1, 90%);
+  .card-title { background: $accent1; }
+}
+.reveal .card-box.card-wide { width: 80%; margin: 0 auto; }
+
+
+// Workshop slides: "Your Turn" callouts, visually distinct from lecture slides
+// Quarto puts .callout-tip etc. on the inner callout and leaves .your-turn / .icon-* on a wrapper div,
+// so these selectors match either the wrapper or the callout itself.
+.reveal .your-turn .callout, .reveal .callout.your-turn {
+  border: 1px solid $dark !important;
+  border-left: 10px solid $primary !important;
+  background-color: mix(#ffffff, $primary, 92%) !important;
+  .callout-title, .callout-header { background: mix(#ffffff, $primary, 82%) !important; color: $primary; font-weight: 700; }
+  .callout-icon::before { color: $primary !important; }
+}
+
+// Callout sizing and spacing (all callouts). Rendered structure (revealjs):
+//   div.callout > div.callout-body > div.callout-title (icon + p) + div.callout-content
+// Body text = callout font size; title = 1.2x that. Title is a centered flex row; content sits clear of it.
+.reveal .slides section div.callout.callout-style-default {
+  font-size: 0.85em;
+  div.callout-body { font-size: inherit; }
+  div.callout-title {
+    font-size: 1.2em;
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+    padding: 0.48em 0.8em 0.32em;
+    margin: 0;
+    p { margin: 0; line-height: 1.2; }
+  }
+  div.callout-icon-container { display: flex; align-items: center; padding: 0 0.4em 0 0; margin: 0; }
+  .callout-icon::before { margin-top: 0 !important; padding-right: 0 !important; }
+  div.callout-content { padding-top: 0.6em; }
+  &.callout-titled div.callout-content > :first-child { margin-top: 0; }
+}
+
+// No-icon callouts: keep the title text off the edge of the title bar
+.reveal .callout.no-icon > .callout-header,
+.reveal .callout.no-icon .callout-header {
+  padding: 0.25em 0.8em;
+}
+.reveal .callout.no-icon .callout-title-container { padding-left: 0.8em !important; padding-right: 0.8em; }
+
+// Equal-height cards/boxes: when a .columns row holds cards or boxes, stretch every column to the
+// tallest one, and make the card fill its column.
+.reveal .columns:has(> .column > :is(.card-box, .contained-box, .card, .overlap-box)) {
+  align-items: stretch;
+  > .column { display: flex; flex-direction: column; }
+  > .column > :is(.card-box, .contained-box, .card) { flex: 1 1 auto; }
+  > .column > .contained-box { text-align: center; }
+}
+
+// Data-type table: de-emphasized rows and "honorary" rows
+.reveal .dimmed { opacity: 0.35; }
+.reveal .honorary { color: $accent1; font-weight: 600; }
+
+// ---- Custom callout icons ----
+// Keep a callout's color theme but swap its icon:  ::: {.callout-tip .icon-keyboard}
+// Uses Bootstrap Icons (font imported above). Add a name/codepoint here to add an icon.
+$callout-icons: (
+  keyboard:    "\f451",
+  pencil:      "\f4c9",
+  thumbs-up:   "\f406",
+  thumbs-down: "\f404",
+  lightbulb:   "\f46b",
+  question:    "\f505",
+  warning:     "\f33a",
+  info:        "\f431",
+  people:      "\f4cf",
+  code:        "\f2c6",
+  chat:        "\f24a",
+  check:       "\f270"
+);
+$callout-type-colors: (
+  note: $callout-color-note,
+  tip: $callout-color-tip,
+  important: $callout-color-important,
+  caution: $callout-color-caution,
+  warning: $callout-color-warning
+);
+@each $icon, $codepoint in $callout-icons {
+  .reveal .callout[class*="icon-#{$icon}"] .callout-icon::before,
+  .reveal [class*="icon-#{$icon}"] > .callout .callout-icon::before {
+    background-image: none !important;
+    content: $codepoint !important;
+    font-family: "bootstrap-icons" !important;
+    font-style: normal;
+    line-height: 1;
+    width: auto !important;
+    height: auto !important;
+    font-size: 1.1em;
+  }
+}
+@each $type, $color in $callout-type-colors {
+  .reveal .callout.callout-#{$type}[class*="icon-"] .callout-icon::before,
+  .reveal [class*="icon-"] > .callout.callout-#{$type} .callout-icon::before { color: $color; }
+}
+
+// ---- Cards with an image between title and text ----
+.reveal .contained-box .box-image {
+  margin: 0.3em 0;
+  img { display: block; width: 90%; max-width: none; max-height: none; height: auto; margin: 0 auto; border: 0; box-shadow: none; }
+  p { margin: 0; }
+}
+
+// ---- Notation callouts: a quick "what does that symbol mean?" aside ----
+// Pinned to the bottom of the slide, just above the footer bar. Add .notation-inline to keep it in the flow.
+.reveal .notation {
+  position: fixed;
+  left: 60px;
+  right: 60px;
+  bottom: 70px;
+  display: block;
+  width: fit-content;
+  max-width: calc(100% - 120px);
+  margin: 0;
+  padding: 0.25em 0.8em;
+  font-size: 0.7em;
+  border-left: 6px solid $accent1;
+  background: mix(#ffffff, $accent1, 90%);
+  border-radius: 6px;
+  p { margin: 0; }
+  .notation-label {
+    font-weight: 700;
+    color: $accent1;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-right: 0.5em;
+  }
+}
+
+// ---- codefocus: dim the other lines while a step is focused ----
+.reveal pre code.has-line-highlights:has(.code-focus) span[id^="cb"]:not(.code-focus) { opacity: 0.35; }
+.reveal pre code.has-line-highlights span.code-focus { opacity: 1; background: rgba(0, 115, 150, 0.12); }
+
+// ---- Fragments ----
+// Fragments created by theme/fragments.js need no styling beyond reveal's defaults. Cards that stack
+// in a column should not collapse when hidden:
+.reveal .columns > .column.fragment { transition: opacity 0.3s ease; }
+
+// ---- Code chunks rebuilt by fragments.js ----
+.reveal table { margin-bottom: 0.9em; }
+
+// Row dividers: collapsed 1px borders vanish at some scale factors (reveal scales the slide with a
+// transform, so a 1px line can round to 0 device pixels). Separate borders, 2px, and a little
+// vertical padding keep every divider visible at any window size.
+.reveal table {
+  border-collapse: separate;
+  border-spacing: 0;
+  th, td {
+    padding: 0.4em 0.6em;
+    vertical-align: middle;
+    border-top: 0;
+    border-bottom: 2px solid $table-border-color;
+    img { vertical-align: middle; margin: 0.1em 0; }
+  }
+  thead th { border-bottom-width: 3px; font-size: 1.1em; }
+}
+.reveal .step-chunk { margin: 0.7em 0; }
+.reveal .step-chunk .step-output > .cell-output { margin-top: 0 !important; }
+
+// Side-by-side rows: code on the left, its output on the right
+.reveal .step-row {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  margin: 0.1em 0;
+  > .column { flex: 1 1 0; width: auto; min-width: 0; }
+  .cell-code { margin-bottom: 0.2em !important; }
+  .cell-output { margin-top: 0 !important; margin-bottom: 0.2em !important; }
+}
+
+// ---- Poll slides and the exit-ticket panel ----
+// Poll: a dark, banner-topped slide that says "do something in Slack now".
+//   ## Question {.poll background-color="#002A3A"}
+//   ::: {.poll-instructions}  ...  :::
+//   ::: {.poll-options .nonincremental}  - 1️⃣ Option ...  :::
+// Exit ticket: the right half of the final slide of every session (see slides/templates/poll-and-wrap-up.qmd).
+//   ## Title {.wrap-up .no-autofragment}  with a to-do column and an ::: {.exit-ticket} column
+.reveal section.poll > h2 {
+  color: #ffffff;
+  border-left-color: #f2c14e;
+  font-size: 2em;
+  margin-top: 0.2em;
+}
+@mixin poll-pill($text, $size) {
+  content: $text;
+  display: block;
+  width: fit-content;
+  margin-bottom: 0.4em;
+  padding: 0.1em 0.8em;
+  font-size: $size;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #002A3A;
+  background: #f2c14e;
+  border-radius: 999px;
+}
+.reveal section.poll > h2::before { @include poll-pill("SLACK POLL | #polls-and-tickets", 0.5em); }
+.reveal section.poll { color: #ffffff; }
+.reveal section.poll strong { color: #f2c14e; }
+.reveal section.poll code { color: #002A3A; }
+.reveal .poll-instructions { font-size: 0.8em; font-style: italic; margin-bottom: 0.6em; }
+.reveal .poll-options ul,
+.reveal .poll-options ol { list-style: none; margin-left: 0; padding: 0; }
+.reveal .poll-options li {
+  margin: 0.35em 0;
+  padding: 0.25em 0.9em;
+  font-size: 1.15em;
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 14px;
+}
+.reveal section.poll .footer { color: #ffffff; }
+
+// Final slide (every session): to-do list and notes on the left, exit ticket on the right.
+// The right half of the slide itself is dark, using a half-and-half slide background:
+//   ## Wrap-up {.wrap-up .no-autofragment background-gradient="linear-gradient(to right, #FDFCFB 50%, #002A3A 50%)"}
+.reveal section.wrap-up .columns { align-items: stretch; gap: 0; }
+.reveal section.wrap-up .columns > .column { box-sizing: border-box; }
+.reveal section.wrap-up .columns > .column:first-child { padding-right: 40px; }
+.reveal section.wrap-up .columns > .column:last-child { padding-left: 40px; }
+.reveal .exit-ticket {
+  color: #ffffff;
+  &::before { @include poll-pill("EXIT TICKET | #polls-and-tickets", 0.75em); }
+  .exit-question { font-size: 1.25em; font-weight: 700; margin: 0.2em 0 0.5em; }
+  strong { color: #f2c14e; }
+  code { color: #002A3A; }
+  p { margin: 0.3em 0; }
+}
+// To-do items are check marks; notes are plain text
+.reveal .todo-list ul { list-style-type: "\2713\00a0\00a0"; }
+.reveal .todo-list li::marker { color: $callout-color-tip; font-weight: 700; }
+.reveal .wrap-up-notes { font-size: 0.85em; }
+.reveal .wrap-up-notes ul { list-style-type: disc; }
+
+// ---- Slide backgrounds: fade in and out at the same speed ----
+// Reveal's default is a long ease-out on opacity, which looks quick when a dark background
+// fades in and slow when it fades out. Use a short, symmetric ease, and flip visibility with it.
+.reveal > .backgrounds .slide-background {
+  transition: opacity 0.3s ease-in-out, visibility 0s linear 0.3s, transform 0.8s cubic-bezier(.26, .86, .44, .985);
+}
+.reveal > .backgrounds .slide-background.present {
+  transition: opacity 0.3s ease-in-out, visibility 0s linear 0s, transform 0.8s cubic-bezier(.26, .86, .44, .985);
+}
+.reveal.overview > .backgrounds .slide-background { transition: none; }
+
+// Slides with background-transition="none" must switch instantly. The .present rule above has the
+// same specificity as reveal's own "none" rule and comes later, so it would win when fading IN.
+.reveal > .backgrounds .slide-background[data-background-transition="none"],
+.reveal > .backgrounds .slide-background.present[data-background-transition="none"] {
+  transition: none !important;
+}
+
+// ---- Topic tabs (series of related slides): <div class="topic-tabs"> with one .active span ----
+.reveal .topic-tabs {
+  display: flex;
+  gap: 0.4em;
+  margin: -1em 0 2em;
+  font-size: 0.7em;
+  span { background: #ddd; color: #666; padding: 0.2em 0.6em; border-radius: 3px; }
+  span.active { background: $primary; color: #fff; font-weight: 700; }
+}
+
+// ---- Lists inside boxes and cards: no extra indent at the top level ----
+// Bootstrap's list padding plus reveal's margin pushed bullets almost to the middle of a box.
+.reveal .contained-box .box-content,
+.reveal .card-box .card-body {
+  // reveal sets lists to display: inline-block, so a centered box would center the list; keep them block + left
+  ul, ol { display: block; text-align: left; margin-left: 0; padding-left: 0; list-style-position: inside; }
+  ul ul, ul ol, ol ul, ol ol { margin-left: 0; padding-left: 1.2em; }
+  li { margin: 0.15em 0; }
+}
+
+// ---- Compact boxes: a grid of boxes that must fit on one slide ----
+.reveal .compact-boxes .contained-box { padding: 0.6em; border-width: 5px; }
+.reveal .compact-boxes .box-icon { font-size: 1.6em; margin-bottom: 0.25em; img { max-width: 2.5em; max-height: 2.5em; } }
+.reveal .compact-boxes .box-title { padding: 0.2em 0.6em; margin-bottom: 0.45em; font-size: 1em; }
+.reveal .compact-boxes .box-content { font-size: 0.9em; }
+
+// ---- Edge-to-edge images down the right side of the slide ----
+// Anchored to the slide canvas, top to bottom. The deck has a 10% margin around the canvas, so put
+// fullscreen=true on the slide heading (fullscreen plugin) to make the canvas fill the window.
+// Images are cropped to fill; --edge-image-position chooses which part stays visible.
+.reveal .edge-images {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 55%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 0;
+  > * { flex: 1 1 0; min-height: 0; margin: 0 !important; }
+  figure, p { height: 100%; margin: 0; }
+  img { display: block; width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: var(--edge-image-position, left center); margin: 0; }
+}
+
+// ---- Fullscreen slides keep a normal gutter ----
+// fullscreen=true removes the deck's margin so layouts can reach the window edges. Give ordinary
+// content its gutter back; the left-sidebar layout positions its own content, so it is left alone.
+.reveal section[data-fullscreen]:not(.left-sidebar-slide) {
+  box-sizing: border-box;
+  padding: 1em 3em;
+}
+
+// A fullscreen slide with .edge-images: keep the title and all text clear of the images
+// (the images are 55% wide, so reserve that much plus a gutter on the right).
+.reveal section[data-fullscreen]:has(.edge-images) { padding-right: calc(55% + 2em); }

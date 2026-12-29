@@ -1,41 +1,10 @@
 /*-- scss:defaults --*/
 
-// Base colors (primary, link, background, etc.) come from _brand.yml.
-// Only extra accents used by the custom components below are defined here.
-$dark-lake:   #002A3A !default;
-$mid-lake:    #004b5a !default;
-$deep-teal:   #005f73 !default;
-$lake:        #007396 !default;
-$deep-blue:   #004A70 !default;
-$greystone:   #737373 !default;
-$light-grey:  #D9D9D9 !default;
-
-// Native callouts pick these up automatically
-$callout-color-note:      $lake;
-$callout-color-tip:       #1B4D3E;
-$callout-color-important: $dark-lake;
-$callout-color-caution:   #a53c1b;
-$callout-color-warning:   #A4343A;
-$callout-border-width:    5px;
-
-$code-color: $dark-lake;
+// SITE-ONLY theme. Palette, headings, callout colors, cards, alerts, .keyword etc.
+// live in course-shared.scss (also used by slides). Load order in _quarto.yml:
+//   [default, theme/course-shared.scss, theme/course-theme.scss]
 
 /*-- scss:rules --*/
-
-// Headings
-
-.title {
-  font-weight: 600;
-  font-size: 2.5rem;
-  letter-spacing: 0.1rem;
-  padding-bottom: 0.5rem;
-  color: $lake;
-  border-bottom: 4px double $lake;
-}
-
-h2, h3 { color: $mid-lake; }
-h4, h5, h6 { color: $greystone; }
-h6 { font-style: italic; }
 
 // Navbar
 
@@ -80,11 +49,11 @@ h6 { font-style: italic; }
 
 .accordion {
   margin: 30px 0;
-  border: 2px solid $greystone;
+  border: 2px solid $dark-greystone;
   border-radius: 5px;
 }
 
-.accordion-item { border: 2px solid $greystone; }
+.accordion-item { border: 2px solid $dark-greystone; }
 
 .accordion-button {
   color: $light;
@@ -92,7 +61,7 @@ h6 { font-style: italic; }
   padding: .3rem 1.25rem;
 
   &:not(.collapsed) {
-    background-color: $light-grey;
+    background-color: $light-greystone;
     color: $dark;
   }
 
@@ -120,4 +89,17 @@ h6 { font-style: italic; }
 
 .overview  { background-color: $primary; }
 .materials { background-color: $deep-teal; }
-.todo      { background-color: $deep-blue; }
+// Assignments & To-Do: a gold/ochre so it stays distinct from the teal Materials & Prep section
+$accordion-todo: #8a6100 !default;
+.todo      { background-color: $accordion-todo; }
+
+// Accordion titles: set text color explicitly in every state so the label is never the same
+// color as its background (including hover/focus and the <p>/<strong> wrappers Quarto adds).
+.accordion-button.overview, .accordion-button.materials, .accordion-button.todo {
+  &, &:hover, &:focus, & p, & strong { color: $light; }
+  &:not(.collapsed) {
+    background-color: $light-greystone;
+    &, &:hover, &:focus, & p, & strong { color: $dark; }
+  }
+}
+.accordion-header.titlebox, .accordion-header.titlebox p, .accordion-header.titlebox strong { color: $light; }
