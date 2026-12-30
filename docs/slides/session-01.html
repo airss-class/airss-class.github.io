@@ -11,7 +11,7 @@
   <meta name="generator" content="quarto-1.10.19">
 
   <meta name="dcterms.date" content="2027-01-05">
-  <title>Applied Intro to R for the Social Sciences – Welcome &amp; Your Project Repo</title>
+  <title>Applied Intro to R for the Social Sciences – Welcome &amp; Getting Started</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -208,7 +208,7 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Welcome &amp; Your Project Repo</h1>
+  <h1 class="title">Welcome &amp; Getting Started</h1>
   <p class="subtitle">course overview, rstudio, git, and your first quarto document</p>
 
 <div class="quarto-title-authors">
@@ -216,25 +216,25 @@
 
   <p class="date">2027-01-05</p>
 </section>
-<section class="slide level2">
-
-<!--
-Session 1 slides, written in the D2MR deck style (see planning/d2mr-resources/slides).
-Layout classes (.keyword, .critical, .func, .contained-box, .card-box, .your-turn) are defined
-in theme/slides.scss. Columns use Quarto's native .columns/.column, so no Bootstrap is needed.
-Speaker notes carry the timings: press S in the browser.
-Fill the TODO placeholders before posting. Images referenced are listed in session-plans/README.md.
--->
-</section>
 <section id="housekeeping" class="slide level2">
 <h2>Housekeeping</h2>
 <ul>
 <li>Take a seat anywhere for today; <strong>groups start Thursday</strong></li>
-<li>Open <strong>R, RStudio, Quarto, and Git</strong> on your laptop</li>
-<li>Slides are on the course site: <a href="https://airss-class.github.io">airss-class.github.io</a></li>
+<li>Today you need:
+<ul>
+<li>Slides on the course site: <a href="https://airss-class.github.io">airss-class.github.io</a></li>
+<li>Open RStudio with updated R</li>
+<li>Access to the <a href="">AIRSS GitHub organization</a> with student-hub repository
+<ul>
+<li>Requires a (free) <a href="">GitHub account</a></li>
+</ul></li>
+<li>Join and open the <a href="airss-class.slack.com">AIRSS Slack workspace</a></li>
+</ul></li>
+<li>Setup instructions for R, RStudio, Quarto, and Git(Hub) are on Canvas and <a href="">the site</a></li>
 </ul>
 <aside class="notes">
-<p>0:00-0:02. Slide up as students arrive. Details: Tue/Thu 9:30-10:50, 1155 Building Room 289A. Today is mostly short talks followed by “Your Turn” slides, which are the workshop parts. Anything marked Your Turn means: hands on the keyboard.</p>
+<!-- TODO: Add setup instructions to Canvas & site -->
+<!-- TODO: Add missing links -->
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -247,31 +247,37 @@ Fill the TODO placeholders before posting. Images referenced are listed in sessi
           display:block!important;
       }</style></aside>
 </section>
-<section id="how-today-works" class="slide level2 smaller">
-<h2>How today works</h2>
-<p>Every class is split between <strong>short lectures</strong> and <strong>workshop time</strong>.</p>
+<section id="class-time" class="slide level2">
+<h2>Class Time</h2>
+<p>Every class is split between short lectures and workshop time.</p>
 <div class="columns">
 <div class="column" style="width:50%;">
 <div class="contained-box">
 <div class="box-title">
-<p>I talk</p>
+<p>Lecture (my turn)</p>
 </div>
 <div class="box-content">
-<p>Short (5-10 min) chunks. Follow along, ask questions, don’t try to copy everything down. The slides are online.</p>
+<p>Short chunks of lecture. Follow along with the slides, ask questions, don’t try to copy everything down. Slides are on the class site.</p>
 </div>
 </div>
 </div><div class="column" style="width:50%;">
 <div class="contained-box accent1">
 <div class="box-title">
-<p>You do</p>
+<p>Workshop (your turn)</p>
 </div>
 <div class="box-content">
-<p>Every <strong>Your Turn</strong> slide means laptops open. You work with a neighbor (today) or your group (starting Thursday).</p>
+<p>Every <strong>Your Turn</strong> slide means you are directly interacting with R on your laptop. This could be following along with me in a demo, working independently, or (most of the time) working with your group. This includes short guided activities and time to work on your projects.</p>
 </div>
 </div>
 </div></div>
 <aside class="notes">
-<p>Name the pattern now and point at it each time a Your Turn slide appears. Workshop time is where most of the learning (and most of the project progress) happens.</p>
+<p>Slides are (almost) always accessible via:</p>
+<ul>
+<li>The website in their published form</li>
+<li>The site’s repo in the github org (more later) in their raw R/Quarto form, including speaker notes!</li>
+<li>They are <em>not</em> shared to Canvas; you can always access most up to date version on the site and you can download a PDF version from there if you want a local copy</li>
+</ul>
+<p>Workshop materials (demos, reference docs, activity scripts/notebooks) are available in the student-hub repository in the GitHub org.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -284,17 +290,18 @@ Fill the TODO placeholders before posting. Images referenced are listed in sessi
           display:block!important;
       }</style></aside>
 </section>
-<section id="today" class="slide level2 scrollable">
-<h2>Today</h2>
+<section id="plan-for-today" class="slide level2 scrollable">
+<h2>Plan for Today</h2>
 <ol type="1">
 <li>Welcome and meet your neighbor</li>
 <li>Course tour</li>
-<li>Setup check <em>(Your Turn)</em></li>
-<li>RStudio and R objects <em>(Your Turn)</em></li>
-<li>Get your project repo and clone it <em>(Your Turn)</em></li>
-<li>Your first Quarto document <em>(Your Turn)</em></li>
-<li>Project kickoff <em>(Your Turn)</em></li>
+<li>Setup check*</li>
+<li>RStudio and R objects</li>
+<li>Get your project repo and clone it*</li>
+<li>Your first Quarto document*</li>
+<li>Project kickoff*</li>
 </ol>
+
 <div class="your-turn icon-keyboard">
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -302,7 +309,7 @@ Fill the TODO placeholders before posting. Images referenced are listed in sessi
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Your Turn: meet your neighbor (3 minutes)</strong></p>
+<p><strong>Meet your neighbor!</strong></p>
 </div>
 <div class="callout-content">
 <p>Turn to the person next to you.</p>
@@ -315,7 +322,7 @@ Fill the TODO placeholders before posting. Images referenced are listed in sessi
 </div>
 </div>
 <aside class="notes">
-<p>0:01-0:04. No groups yet. Groups start Thursday, after everyone has completed the survey.</p>
+<p>I will assign groups on Thursday after everyone has completed the welcome survey.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -327,23 +334,27 @@ Fill the TODO placeholders before posting. Images referenced are listed in sessi
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
-</section>
-<section id="how-much-r-have-you-used" class="slide level2 poll" data-background-color="#002A3A" data-background-transition="none">
+<aside><div>
+<p>*Workshop (“your turn”)</p>
+</div></aside></section>
+<section id="how-much-r-have-you-used" class="slide level2 poll no-autofragment" data-background-color="#002A3A" data-background-transition="none">
 <h2>How much R have you used?</h2>
 <div class="poll-instructions">
-<p>Open Slack and go to the #polls-and-tickets channel. Respond to the question with the emoji that matches your answer.</p>
+<p>Open Slack and go to the #polls-and-tickets channel. Respond to the question with the emoji that matches your answer. Choose as many as apply.</p>
 </div>
 <div class="poll-options">
 <ul>
 <li>1️⃣ Never</li>
-<li>2️⃣ Tried a tutorial once</li>
-<li>3️⃣ Used it for a class or project, with help</li>
-<li>4️⃣ Use it fairly regularly</li>
-<li>5️⃣ Use it often</li>
+<li>2️⃣ Guided self-learning <span style="font-size: .8em"><em>(e.g., tutorials, online classes)</em></span></li>
+<li>3️⃣ Guided class or research use <span style="font-size: .8em"><em>(e.g., Jamovi/point-and-click, pre-written code from teachers or collaborators)</em></span></li>
+<li>4️⃣ Vibe coding <span style="font-size: .8em"><em>(using AI to write code you don’t know how to write from scratch)</em></span></li>
+<li>5️⃣ Making plots</li>
+<li>6️⃣ Running statistical analyses</li>
+<li>7️⃣ Coding, plotting, or stats analyses <span style="font-size: .8em"><em>(no guides, no GUI, no support)</em></span></li>
 </ul>
 </div>
 <aside class="notes">
-<p>0:04-0:08. Post the poll in #polls-and-tickets (emoji 1-5) and show the channel on screen. Normalize the range. Experienced students are great troubleshooting partners; newer students’ questions improve the explanations. Everyone starts from the same place on the data and projects.</p>
+<p>Choose as many as apply to you. No shade against vibe coding or anything else. I’ve tried it.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -358,30 +369,54 @@ Fill the TODO placeholders before posting. Images referenced are listed in sessi
 </section>
 <section>
 <section id="course-tour" class="title-slide slide level1 center">
-<h1>Course tour</h1>
+<h1>Course Tour</h1>
 
 </section>
 <section id="what-this-course-is" class="slide level2">
 <h2>What this course is</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
 <div class="large">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
-<p><strong>Note</strong></p>
+<p><strong><u><em>Applied</em></u> Introduction to R</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Applied</strong> means translating what you already know about statistics into working R code. This is not a statistics theory course.</p>
-</div>
-</div>
-</div>
-</div>
+<p><span class="fragment">Learn what you need to know by doing it yourself. What you need to know:</span></p>
 <ul>
-<li class="fragment">You work on <span class="keyword">one project, with one dataset</span>, all quarter</li>
-<li class="fragment">Short lectures + hands-on workshop time, every class</li>
-<li class="fragment">Your own research can be the project</li>
+<li class="fragment">fundamentals of R programming</li>
+<li class="fragment">basics of version control with GitHub</li>
+<li class="fragment">how to learn more on your own</li>
+<li class="fragment">whatever <em>you personally</em> need to know for your interests and goals</li>
 </ul>
+</div>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<ul>
+<li class="fragment">Work on <span class="keyword">one project, with one dataset</span>, all quarter
+<ul>
+<li class="fragment">ideally your own research!</li>
+</ul></li>
+<li class="fragment">Short(ish) lectures, focus on hands-on practice in class
+<ul>
+<li class="fragment"><em>not all critical, need-to-know content is in the lectures</em></li>
+<li class="fragment">readings and reference materials are required</li>
+</ul></li>
+</ul>
+<div class="card-box">
+<div class="card-title">
+<p>More Info</p>
+</div>
+<div class="card-body">
+<p>Everything you could ever want or need to know is on the <a href="airss-class.github.io">course site</a>.</p>
+</div>
+</div>
+</div></div>
 <aside class="notes">
-<p>0:08. Ten minutes for the whole tour; everything else is on the site. Reporting and APA formatting are intentionally out of scope; there is a follow-on course for that.</p>
+<p>This course will not teach you computer science or statistics. I will deliberately skip and oversimplify concepts for the sake of getting to application! I’m doing this on purpose, but if you want the whole picture the readings and resources can fill you in (or ask me outside class).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -394,25 +429,26 @@ Fill the TODO placeholders before posting. Images referenced are listed in sessi
           display:block!important;
       }</style></aside>
 </section>
-<section id="how-a-week-works" class="slide level2">
-<h2>How a week works</h2>
+<section id="preparing-for-class" class="slide level2">
+<h2>Preparing for Class</h2>
+<p>Check the schedule page on the website often. Always know what’s coming for materials and prep tasks at least 1 week in advance.</p>
 <div class="columns">
 <div class="column" style="width:33%;">
 <div class="card-box">
 <div class="card-title">
-<p>Assigned</p>
+<p>Assigned Materials</p>
 </div>
 <div class="card-body">
-<p>Complete these <strong>before</strong> class. Due Tuesday for the week, with some Thursday-only items.</p>
+<p>Complete these before Tuesday’s class unless stated otherwise. Lectures and in-class activities assume you have this background.</p>
 </div>
 </div>
 </div><div class="column" style="width:33%;">
 <div class="card-box card-alt1">
 <div class="card-title">
-<p>Reference</p>
+<p>Reference Materials</p>
 </div>
 <div class="card-body">
-<p>Use these while you code and troubleshoot. Not required reading.</p>
+<p>Open these before Tuesday’s class so you know what they are, but no need to read them in full. These are the first place you turn if you have questions not answered in assigned readings or lecture.</p>
 </div>
 </div>
 </div><div class="column" style="width:33%;">
@@ -421,26 +457,136 @@ Fill the TODO placeholders before posting. Images referenced are listed in sessi
 <p>Announcements</p>
 </div>
 <div class="card-body">
-<p>Slack <strong>#announcements</strong>. You are responsible for keeping up with them.</p>
+<p>Course announcements are posted to the Slack <strong>#announcements</strong> channel. You are responsible for keeping up with them.</p>
 </div>
 </div>
 </div></div>
-<p>Check the <strong>schedule</strong> page before every class.</p>
+<aside class="notes">
+<p>Reference: These are still “required” in the sense that you’ll almost certainly need to use them to complete assignments. If a skill is covered in these materials, it’s fair game for me to expect of you in your work.</p>
+<p>Announcements: I will often repeat these announcements on the website’s schedule and/or in class, <em>but not always.</em> Turn on your Slack notifications, at least for this channel!! I’m reasonable about this–I’m not going to post something on Monday night and get mad that you didn’t see it in time for advanced prep before Tuesday morning. But I do expect you to be checking daily (again, channel-specific notifications are the way to go here), and if I do post last-minute announcements they will be for your benefit, not mine.</p>
+<p>We will not use Canvas announcements.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="what-you-are-graded-on" class="slide level2 scrollable">
-<h2>What you are graded on</h2>
-<p>Four skill domains, each rated <span class="keyword">Emerging</span>, <span class="keyword">Proficient</span>, or <span class="keyword">Strong</span>:</p>
+<section id="grading-overview" class="slide level2 scrollable">
+<h2>Grading Overview</h2>
+<p>You show specific skills in each of 4 skills domains within drafts of your project. Each is rated <span class="keyword">Emerging</span>, <span class="keyword">Proficient</span>, or <span class="keyword">Strong</span>:</p>
 <ol type="1">
 <li class="fragment">Programming &amp; Data Manipulation</li>
 <li class="fragment">Data Preparation</li>
 <li class="fragment">Reporting &amp; Visualization</li>
 <li class="fragment">Statistical Analysis</li>
 </ol>
-<p>Plus your final project as a whole, and your engagement.</p>
+<aside class="notes">
+<p>All assignments in this course build toward a single integrated data analysis. At the start of the quarter, students will choose to work with either a course dataset provided by the instructor or their own research data (subject to instructor approval). Every assignment uses this same dataset to build toward a final data project submission.</p>
+<p>Students receive feedback on iterative work in 3 milestone submissions (2 required; 1 optional), then submit a final project integrating all work. Each submission is assessed on four skill domains, with the final project additionally assessed for coherence and synthesis. Each submission must be accompanied by a self-assessment of the work based on the skill domain rubrics.</p>
+<p>Final course grades are determined by three components: (1) domain ratings across the four assessed skill domains, (2) a holistic assessment of the final integrated data project as a coherent analysis, and (3) course engagement.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="how-the-project-works" class="slide level2">
-<h2>How the project works</h2>
+<section id="project---domain---skill" class="slide level2">
+<h2>Project -&gt; Domain -&gt; Skill</h2>
+<ul>
+<li class="fragment">Project (“Milestone” submissions)
+<ul>
+<li class="fragment">No E/P/S rating</li>
+<li class="fragment">Milestone drafts set and improve domain ratings</li>
+<li class="fragment">Final submission includes a holistic element</li>
+<li class="fragment">No domains are graded if submission is missing required components</li>
+</ul></li>
+<li class="fragment">Domain
+<ul>
+<li class="fragment">Rated E/P/S based on summed ratings of domain’s 4-5 skills</li>
+<li class="fragment">Each milestone can increase (never decrease) a domain rating</li>
+<li class="fragment">Domain is not graded if missing required components</li>
+</ul></li>
+<li class="fragment">Skill
+<ul>
+<li class="fragment">Rated E/P/S based on specific rubric criteria</li>
+<li class="fragment">Skills are evaluated based on what is contained <em>in that submission</em></li>
+</ul></li>
+</ul>
+<p>View the full rubric for all skills and domains <a href="https://airss-class.github.io/syllabus/rubrics.html">here</a>.</p>
+</section>
+<section id="course-grades" class="slide level2 scrollable">
+<h2>Course Grades</h2>
+<p>Final course grades are assigned in 3 steps:</p>
+<ol type="1">
+<li class="fragment">Base grade tier is determined by your highest domain ratings; maximum A-</li>
+<li class="fragment">Final project holistic assessment may add 1/3 letter grade (e.g., B+ -&gt; A-)</li>
+<li class="fragment">Course engagement may add or subtract 1/3 letter grade</li>
+</ol>
+<p>View the full assessment and grading policy <a href="https://airss-class.github.io/syllabus/assessment.html">here</a>.</p>
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Warning</strong></p>
+</div>
+<div class="callout-content">
+<p>To receive an A in the course, students must demonstrate strong engagement and/or a cohesive final project holistic assessment. Demonstrating skills in all four domains–<em>even with all Strong ratings</em>–is necessary but not sufficient for an A.</p>
+<p>Proficiency across the board without a positive project holistic or strong course engagement meets minimum expectations and earns a B.</p>
+</div>
+</div>
+</div>
+<aside class="notes">
+<ol type="1">
+<li>Final project holistic is graded generously. If you put in a good faith effort you will probably get this. This can’t hurt your grade, only help.</li>
+<li>Course engagement evaluated by self-assessment and (positive) peer recognition. This will be positive or neutral in almost all cases. A -1/3 grade only happens if you’re actively <em>dis</em>engaged, like missing an excessive amount of class, not participating in group activities, being disrespectful, over-reliance on AI, etc.</li>
+</ol>
+<p>Some examples of strong engagement include:</p>
+<pre><code>Consistent and honest self-assessment submissions
+Active participation in-class workshops
+Participating on the Slack
+Attending office hours
+Helping peers troubleshoot code
+Independent learning on course topics beyond what is covered in class</code></pre>
+<p>Treating the class as low-priority, putting in a lack of effort, or not participating much in class or on Slack will typically result no engagement grade adjustment in any direction.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="project-milestones" class="slide level2">
+<h2>Project Milestones</h2>
+<ul>
+<li class="fragment">Domains assessed on drafts and final submission</li>
+<li class="fragment">Use milestone feedback to improve domain ratings in the next submission</li>
+<li class="fragment">M3 is optional</li>
+<li class="fragment">Failing to submit M1, M2, or the final will cap your course grade at a B</li>
+</ul>
 <table class="caption-top">
+<colgroup>
+<col style="width: 70%">
+<col style="width: 29%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Submission</th>
@@ -450,28 +596,32 @@ Fill the TODO placeholders before posting. Images referenced are listed in sessi
 <tbody>
 <tr class="odd">
 <td>Milestone 1</td>
-<td><strong>Wed, Jan 27</strong></td>
+<td><strong>Wed Wk 4, Jan 27</strong> (Wk4)</td>
 </tr>
 <tr class="even">
 <td>Milestone 2</td>
-<td><strong>Wed, Feb 17</strong></td>
+<td><strong>Wed Wk 7, Feb 17</strong> (Wk7)</td>
 </tr>
 <tr class="odd">
 <td>Milestone 3 <em>(optional, feedback only)</em></td>
-<td><strong>Fri, Feb 26</strong></td>
+<td><strong>Fri Wk 9, Feb 26</strong> (Wk9)</td>
 </tr>
 <tr class="even">
 <td>Final project</td>
-<td><strong>Wed, Mar 10</strong></td>
+<td><strong>Wed Wk, Mar 10</strong> (Finals)</td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li class="fragment">Every submission is rated on all four domains, with a <strong>self-assessment</strong></li>
-<li class="fragment">You can <span class="keyword">revise</span> skills in later submissions; your best rating counts</li>
-</ul>
 <aside class="notes">
-<p>Milestones 1 and 2 have an automatic 48-hour extension. Mention it. Details are on the assessment page and in the M1 assignment. Don’t go deep; point to the site.</p>
+<ul>
+<li>Domains are assessed when you submit in-progress drafts of your project (aka “Milestone”) and in the final project due during finals week.</li>
+<li>Use ratings and feedback on each milestone to improve domain ratings in the next submission</li>
+<li>Domain ratings for the course are always the highest you earn across all submissions (not necessarily the most recent)</li>
+<li>Failing to submit M1, M2, or the final will cap your course grade at a B</li>
+<li>M3 is optional and ungraded, it’s just a last chance for revisions before final submission</li>
+</ul>
+<p>Milestones 1 and 2 have an automatic 48-hour extension. Details are on the assessment page and in the assignment documents.</p>
+<p>M3 has a hard deadline. It is optional</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -490,19 +640,19 @@ Fill the TODO placeholders before posting. Images referenced are listed in sessi
 <div class="column" style="width:50%;">
 <div class="card-box">
 <div class="card-title">
-<p>Course data</p>
+<p>Course Data</p>
 </div>
 <div class="card-body">
-<p>A prepared subset of a real survey of emerging adults (EAMMi2). A fully supported choice.</p>
+<p>A prepared subset of a real survey of emerging adults (EAMMi2). Designed to be well-suited for this class, but may not be interesting to you.</p>
 </div>
 </div>
 </div><div class="column" style="width:50%;">
 <div class="card-box card-alt1">
 <div class="card-title">
-<p>Your own data</p>
+<p>Your Data</p>
 </div>
 <div class="card-body">
-<p>Strongly encouraged if suitable. Send me a short description by <strong>Friday, January 15</strong>.</p>
+<p>Strongly encouraged! Use existing data to make progress on an ongoing project. Send me a short description by this <strong>Friday, January 8</strong> so I can confirm it is suitable.</p>
 </div>
 </div>
 </div></div>
@@ -516,11 +666,26 @@ Fill the TODO placeholders before posting. Images referenced are listed in sessi
 <p><strong>Warning</strong></p>
 </div>
 <div class="callout-content">
-<p>Only de-identified data you have permission to share. <strong>Never commit identifiable information.</strong></p>
+<p>You are responsible for confirming that there are no IRB or privacy restrictions that would prevent you from using the dataset for this class.</p>
 </div>
 </div>
 </div>
 </div>
+<p>Read more about selecting your dataset <a href="">here</a>.</p>
+<aside class="notes">
+<!-- TODO: Add data selection doc to student hub or site and link here. -->
+<p>My approval is ONLY about whether the data are suitable for this class. My approval assumes you have permission from the data owner and all involved to use the data in a classroom context.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="ai-policy-the-hard-limits" class="slide level2">
 <h2>AI policy: the hard limits</h2>
@@ -762,16 +927,16 @@ Fill the TODO placeholders before posting. Images referenced are listed in sessi
 <h2>R as a calculator</h2>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="dv">2</span> <span class="sc">+</span> <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="dv">2</span> <span class="sc">+</span> <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column fragment">
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 5</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>(<span class="dv">2</span> <span class="sc">+</span> <span class="dv">3</span>) <span class="sc">*</span> <span class="dv">4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>(<span class="dv">2</span> <span class="sc">+</span> <span class="dv">3</span>) <span class="sc">*</span> <span class="dv">4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 20</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">sqrt</span>(<span class="dv">16</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">sqrt</span>(<span class="dv">16</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 4</code></pre>
 </div>
@@ -782,13 +947,13 @@ Fill the TODO placeholders before posting. Images referenced are listed in sessi
 <p>An <span class="keyword">object</span> is a value (or collection of values) stored under a name.</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>age <span class="ot">&lt;-</span> <span class="dv">25</span></span>
-<span id="cb7-2"><a aria-label="2"></a>age</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>age <span class="ot">&lt;-</span> <span class="dv">25</span></span>
+<span id="cb8-2"><a aria-label="2"></a>age</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column fragment">
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 25</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>age <span class="sc">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>age <span class="sc">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 26</code></pre>
 </div>
@@ -824,12 +989,12 @@ Fill the TODO placeholders before posting. Images referenced are listed in sessi
 <p>A <span class="keyword">function</span> takes <strong>arguments</strong> inside parentheses and returns a result.</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="fu">round</span>(<span class="fl">3.14159</span>, <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="fu">round</span>(<span class="fl">3.14159</span>, <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column fragment">
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 3.14</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a><span class="fu">round</span>(<span class="fl">3.14159</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="fu">round</span>(<span class="fl">3.14159</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 3.14</code></pre>
 </div>
@@ -844,17 +1009,17 @@ Fill the TODO placeholders before posting. Images referenced are listed in sessi
 <p>A <span class="keyword">vector</span> is an ordered collection of values, created with <span class="func">c()</span>.</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>scores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">9</span>, <span class="dv">20</span>)</span>
-<span id="cb15-2"><a aria-label="2"></a><span class="fu">length</span>(scores)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>scores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">9</span>, <span class="dv">20</span>)</span>
+<span id="cb16-2"><a aria-label="2"></a><span class="fu">length</span>(scores)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column fragment">
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 4</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="fu">mean</span>(scores)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a><span class="fu">mean</span>(scores)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 14</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>scores <span class="sc">*</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>scores <span class="sc">*</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 24 30 18 40</code></pre>
 </div>
@@ -1181,24 +1346,24 @@ Fill the TODO placeholders before posting. Images referenced are listed in sessi
 <li><span class="keyword">Code chunk</span>: R code between the fences</li>
 </ol>
 </div><div class="column" style="width:70%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb22-1"><a aria-label="1"></a><span class="co">---</span></span>
-<span id="cb22-2"><a aria-label="2"></a><span class="an">title:</span><span class="co"> "About Me"</span></span>
-<span id="cb22-3"><a aria-label="3"></a><span class="an">author:</span><span class="co"> "Your Name"</span></span>
-<span id="cb22-4"><a aria-label="4"></a><span class="an">format:</span></span>
-<span id="cb22-5"><a aria-label="5"></a><span class="co">  html:</span></span>
-<span id="cb22-6"><a aria-label="6"></a><span class="co">    embed-resources: true</span></span>
-<span id="cb22-7"><a aria-label="7"></a><span class="co">---</span></span>
-<span id="cb22-8"><a aria-label="8"></a></span>
-<span id="cb22-9"><a aria-label="9"></a><span class="fu">## A heading</span></span>
-<span id="cb22-10"><a aria-label="10"></a></span>
-<span id="cb22-11"><a aria-label="11"></a>Some **bold** and *italic* text, and a list:</span>
-<span id="cb22-12"><a aria-label="12"></a></span>
-<span id="cb22-13"><a aria-label="13"></a><span class="ss">- </span>first thing</span>
-<span id="cb22-14"><a aria-label="14"></a><span class="ss">- </span>second thing</span>
-<span id="cb22-15"><a aria-label="15"></a></span>
-<span id="cb22-16"><a aria-label="16"></a><span class="in">```{r}</span></span>
-<span id="cb22-17"><a aria-label="17"></a><span class="fu">mean</span>(<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>))</span>
-<span id="cb22-18"><a aria-label="18"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb23-1"><a aria-label="1"></a><span class="co">---</span></span>
+<span id="cb23-2"><a aria-label="2"></a><span class="an">title:</span><span class="co"> "About Me"</span></span>
+<span id="cb23-3"><a aria-label="3"></a><span class="an">author:</span><span class="co"> "Your Name"</span></span>
+<span id="cb23-4"><a aria-label="4"></a><span class="an">format:</span></span>
+<span id="cb23-5"><a aria-label="5"></a><span class="co">  html:</span></span>
+<span id="cb23-6"><a aria-label="6"></a><span class="co">    embed-resources: true</span></span>
+<span id="cb23-7"><a aria-label="7"></a><span class="co">---</span></span>
+<span id="cb23-8"><a aria-label="8"></a></span>
+<span id="cb23-9"><a aria-label="9"></a><span class="fu">## A heading</span></span>
+<span id="cb23-10"><a aria-label="10"></a></span>
+<span id="cb23-11"><a aria-label="11"></a>Some **bold** and *italic* text, and a list:</span>
+<span id="cb23-12"><a aria-label="12"></a></span>
+<span id="cb23-13"><a aria-label="13"></a><span class="ss">- </span>first thing</span>
+<span id="cb23-14"><a aria-label="14"></a><span class="ss">- </span>second thing</span>
+<span id="cb23-15"><a aria-label="15"></a></span>
+<span id="cb23-16"><a aria-label="16"></a><span class="in">```{r}</span></span>
+<span id="cb23-17"><a aria-label="17"></a><span class="fu">mean</span>(<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>))</span>
+<span id="cb23-18"><a aria-label="18"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 <aside class="notes">
 <p>10:23-10:28. Demo ~4 minutes using student/about-me-example.qmd. Point out embed-resources: true (single HTML file to submit).</p>

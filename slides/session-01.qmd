@@ -1,5 +1,5 @@
 ---
-title: "Welcome & Your Project Repo"
+title: "Welcome & Getting Started"
 subtitle: "course overview, rstudio, git, and your first quarto document"
 date: "1/5/27"
 footer: "AIRSS | Week 1, Session 1"
@@ -12,215 +12,366 @@ execute:
 editor: source
 ---
 
-<!--
-Session 1 slides, written in the D2MR deck style (see planning/d2mr-resources/slides).
-Layout classes (.keyword, .critical, .func, .contained-box, .card-box, .your-turn) are defined
-in theme/slides.scss. Columns use Quarto's native .columns/.column, so no Bootstrap is needed.
-Speaker notes carry the timings: press S in the browser.
-Fill the TODO placeholders before posting. Images referenced are listed in session-plans/README.md.
--->
-
 ## Housekeeping
 
-::: {.nonincremental}
+::: nonincremental
 - Take a seat anywhere for today; **groups start Thursday**
-- Open **R, RStudio, Quarto, and Git** on your laptop
-- Slides are on the course site: [airss-class.github.io](https://airss-class.github.io)
+- Today you need:
+  - Slides on the course site: [airss-class.github.io](https://airss-class.github.io)
+  - Open RStudio with updated R
+  - Access to the [AIRSS GitHub organization]() with student-hub repository
+    - Requires a (free) [GitHub account]()
+  - Join and open the [AIRSS Slack workspace](airss-class.slack.com)
+- Setup instructions for R, RStudio, Quarto, and Git(Hub) are on Canvas and [the site]()
 :::
 
 ::: notes
-0:00-0:02. Slide up as students arrive. Details: Tue/Thu 9:30-10:50, 1155 Building Room 289A. Today is mostly short talks followed by "Your Turn" slides, which are the workshop parts. Anything marked Your Turn means: hands on the keyboard.
+<!-- TODO: Add setup instructions to Canvas & site -->
+
+<!-- TODO: Add missing links -->
 :::
 
-## How today works {.smaller}
+## Class Time
 
-Every class is split between **short lectures** and **workshop time**.
+Every class is split between short lectures and workshop time.
 
-::: {.columns}
-::: {.column width="50%"}
-::: {.contained-box}
-::: {.box-title}
-I talk
-:::
-::: {.box-content}
-Short (5-10 min) chunks. Follow along, ask questions, don't try to copy everything down. The slides are online.
-:::
-:::
+::::::::::: columns
+:::::: {.column width="50%"}
+::::: contained-box
+::: box-title
+Lecture (my turn)
 :::
 
-::: {.column width="50%"}
-::: {.contained-box .accent1}
-::: {.box-title}
-You do
+::: box-content
+Short chunks of lecture. Follow along with the slides, ask questions, don't try to copy everything down. Slides are on the class site.
 :::
-::: {.box-content}
-Every **Your Turn** slide means laptops open. You work with a neighbor (today) or your group (starting Thursday).
+:::::
+::::::
+
+:::::: {.column width="50%"}
+::::: {.contained-box .accent1}
+::: box-title
+Workshop (your turn)
 :::
+
+::: box-content
+Every **Your Turn** slide means you are directly interacting with R on your laptop. This could be following along with me in a demo, working independently, or (most of the time) working with your group. This includes short guided activities and time to work on your projects.
 :::
-:::
-:::
+:::::
+::::::
+:::::::::::
 
 ::: notes
-Name the pattern now and point at it each time a Your Turn slide appears. Workshop time is where most of the learning (and most of the project progress) happens.
+Slides are (almost) always accessible via:
+
+- The website in their published form
+- The site's repo in the github org (more later) in their raw R/Quarto form, including speaker notes!
+- They are *not* shared to Canvas; you can always access most up to date version on the site and you can download a PDF version from there if you want a local copy
+
+Workshop materials (demos, reference docs, activity scripts/notebooks) are available in the student-hub repository in the GitHub org.
 :::
 
-## Today
+## Plan for Today
 
-::: {.nonincremental}
-1. Welcome and meet your neighbor
-2. Course tour
-3. Setup check *(Your Turn)*
-4. RStudio and R objects *(Your Turn)*
-5. Get your project repo and clone it *(Your Turn)*
-6. Your first Quarto document *(Your Turn)*
-7. Project kickoff *(Your Turn)*
+::: nonincremental
+1.  Welcome and meet your neighbor
+2.  Course tour
+3.  Setup check\*
+4.  RStudio and R objects
+5.  Get your project repo and clone it\*
+6.  Your first Quarto document\*
+7.  Project kickoff\*
 :::
 
-::: {.callout-tip .your-turn .icon-keyboard}
-## Your Turn: meet your neighbor (3 minutes)
+::: aside
+\*Workshop ("your turn")
+:::
 
-::: {.nonincremental}
+:::: {.callout-tip .your-turn .icon-keyboard}
+## Meet your neighbor!
+
+::: nonincremental
 Turn to the person next to you.
 
 - Your name and research area
 - One thing you hope to do with data by March
 :::
-
-:::
+::::
 
 ::: notes
-0:01-0:04. No groups yet. Groups start Thursday, after everyone has completed the survey.
+I will assign groups on Thursday after everyone has completed the welcome survey.
 :::
 
-## How much R have you used? {.poll background-color="#002A3A" background-transition="none"}
+## How much R have you used? {.poll .no-autofragment background-color="#002A3A" background-transition="none"}
 
-::: {.poll-instructions}
-Open Slack and go to the #polls-and-tickets channel. Respond to the question with the emoji that matches your answer.
+::: poll-instructions
+Open Slack and go to the #polls-and-tickets channel. Respond to the question with the emoji that matches your answer. Choose as many as apply.
 :::
 
 ::: {.poll-options .nonincremental}
 - 1️⃣ Never
-- 2️⃣ Tried a tutorial once
-- 3️⃣ Used it for a class or project, with help
-- 4️⃣ Use it fairly regularly
-- 5️⃣ Use it often
+- 2️⃣ Guided self-learning [*(e.g., tutorials, online classes)*]{style="font-size: .8em"}
+- 3️⃣ Guided class or research use [*(e.g., Jamovi/point-and-click, pre-written code from teachers or collaborators)*]{style="font-size: .8em"}
+- 4️⃣ Vibe coding [*(using AI to write code you don't know how to write from scratch)*]{style="font-size: .8em"}
+- 5️⃣ Making plots
+- 6️⃣ Running statistical analyses
+- 7️⃣ Coding, plotting, or stats analyses [*(no guides, no GUI, no support)*]{style="font-size: .8em"}
 :::
 
 ::: notes
-0:04-0:08. Post the poll in #polls-and-tickets (emoji 1-5) and show the channel on screen. Normalize the range. Experienced students are great troubleshooting partners; newer students' questions improve the explanations. Everyone starts from the same place on the data and projects.
+Choose as many as apply to you. No shade against vibe coding or anything else. I've tried it.
 :::
 
-# Course tour
+# Course Tour
 
 ## What this course is
 
-::: {.callout-note .large icon=false}
-**Applied** means translating what you already know about statistics into working R code. This is not a statistics theory course.
+::::::::::::::: columns
+
+:::::: {.column width="50%"}
+
+::: {.callout-note .large icon="false"}
+
+## [*Applied*]{.underline} Introduction to R
+
+[Learn what you need to know by doing it yourself. What you need to know:]{.fragment}
+
+- fundamentals of R programming
+- basics of version control with GitHub
+- how to learn more on your own
+- whatever *you personally* need to know for your interests and goals
+
+:::
+  
+::::::
+
+:::::: {.column width="50%"}
+
+- Work on [one project, with one dataset]{.keyword}, all quarter
+  - ideally your own research!
+- Short(ish) lectures, focus on hands-on practice in class
+  - *not all critical, need-to-know content is in the lectures*
+  - readings and reference materials are required
+  
+::::: card-box
+::: card-title
+More Info
 :::
 
-- You work on [one project, with one dataset]{.keyword}, all quarter
-- Short lectures + hands-on workshop time, every class
-- Your own research can be the project
+::: card-body
+Everything you could ever want or need to know is on the [course site](airss-class.github.io).
+:::
+:::::
+  
+::::::
+
+:::::::::::::::
+
+
 
 ::: notes
-0:08. Ten minutes for the whole tour; everything else is on the site. Reporting and APA formatting are intentionally out of scope; there is a follow-on course for that.
+
+This course will not teach you computer science or statistics. I will deliberately skip and oversimplify concepts for the sake of getting to application! I'm doing this on purpose, but if you want the whole picture the readings and resources can fill you in (or ask me outside class).
+
 :::
 
-## How a week works
+## Preparing for Class
 
-::: {.columns}
-::: {.column width="33%"}
-::: {.card-box}
-::: {.card-title}
-Assigned
-:::
-::: {.card-body}
-Complete these **before** class. Due Tuesday for the week, with some Thursday-only items.
-:::
-:::
+Check the schedule page on the website often. Always know what's coming for materials and prep tasks at least 1 week in advance.
+
+::::::::::::::: columns
+:::::: {.column width="33%"}
+::::: card-box
+::: card-title
+Assigned Materials
 :::
 
-::: {.column width="33%"}
-::: {.card-box .card-alt1}
-::: {.card-title}
-Reference
+::: card-body
+Complete these before Tuesday's class unless stated otherwise. Lectures and in-class activities assume you have this background.
 :::
-::: {.card-body}
-Use these while you code and troubleshoot. Not required reading.
-:::
-:::
+:::::
+::::::
+
+:::::: {.column width="33%"}
+::::: {.card-box .card-alt1}
+::: card-title
+Reference Materials
 :::
 
-::: {.column width="33%"}
-::: {.card-box}
-::: {.card-title}
+::: card-body
+Open these before Tuesday's class so you know what they are, but no need to read them in full. These are the first place you turn if you have questions not answered in assigned readings or lecture. 
+:::
+:::::
+::::::
+
+:::::: {.column width="33%"}
+::::: card-box
+::: card-title
 Announcements
 :::
-::: {.card-body}
-Slack **#announcements**. You are responsible for keeping up with them.
+
+::: card-body
+Course announcements are posted to the Slack **#announcements** channel. You are responsible for keeping up with them.
 :::
-:::
-:::
-:::
-
-Check the **schedule** page before every class.
-
-## What you are graded on
-
-Four skill domains, each rated [Emerging]{.keyword}, [Proficient]{.keyword}, or [Strong]{.keyword}:
-
-1. Programming & Data Manipulation
-2. Data Preparation
-3. Reporting & Visualization
-4. Statistical Analysis
-
-Plus your final project as a whole, and your engagement.
-
-## How the project works
-
-| Submission | Due |
-|---|---|
-| Milestone 1 | **Wed, Jan 27** |
-| Milestone 2 | **Wed, Feb 17** |
-| Milestone 3 *(optional, feedback only)* | **Fri, Feb 26** |
-| Final project | **Wed, Mar 10** |
-
-- Every submission is rated on all four domains, with a **self-assessment**
-- You can [revise]{.keyword} skills in later submissions; your best rating counts
+:::::
+::::::
+:::::::::::::::
 
 ::: notes
-Milestones 1 and 2 have an automatic 48-hour extension. Mention it. Details are on the assessment page and in the M1 assignment. Don't go deep; point to the site.
+
+Reference: These are still "required" in the sense that you'll almost certainly need to use them to complete assignments. If a skill is covered in these materials, it's fair game for me to expect of you in your work.
+
+Announcements: I will often repeat these announcements on the website's schedule and/or in class, *but not always.* Turn on your Slack notifications, at least for this channel!!  I'm reasonable about this--I'm not going to post something on Monday night and get mad that you didn't see it in time for advanced prep before Tuesday morning. But I do expect you to be checking daily (again, channel-specific notifications are the way to go here), and if I do post last-minute announcements they will be for your benefit, not mine.
+
+We will not use Canvas announcements.
+
+:::
+
+## Grading Overview
+
+You show specific skills in each of 4 skills domains within drafts of your project.
+Each is rated [Emerging]{.keyword}, [Proficient]{.keyword}, or [Strong]{.keyword}:
+
+1.  Programming & Data Manipulation
+2.  Data Preparation
+3.  Reporting & Visualization
+4.  Statistical Analysis
+
+::: notes
+
+All assignments in this course build toward a single integrated data analysis. At the start of the quarter, students will choose to work with either a course dataset provided by the instructor or their own research data (subject to instructor approval). Every assignment uses this same dataset to build toward a final data project submission.
+
+Students receive feedback on iterative work in 3 milestone submissions (2 required; 1 optional), then submit a final project integrating all work. Each submission is assessed on four skill domains, with the final project additionally assessed for coherence and synthesis. Each submission must be accompanied by a self-assessment of the work based on the skill domain rubrics.
+
+Final course grades are determined by three components: (1) domain ratings across the four assessed skill domains, (2) a holistic assessment of the final integrated data project as a coherent analysis, and (3) course engagement.
+
+:::
+
+## Project -> Domain -> Skill
+
+- Project ("Milestone" submissions)
+  - No E/P/S rating
+  - Milestone drafts set and improve domain ratings
+  - Final submission includes a holistic element
+  - No domains are graded if submission is missing required components 
+- Domain
+  - Rated E/P/S based on summed ratings of domain's 4-5 skills
+  - Each milestone can increase (never decrease) a domain rating
+  - Domain is not graded if missing required components
+- Skill
+  - Rated E/P/S based on specific rubric criteria
+  - Skills are evaluated based on what is contained *in that submission*
+  
+View the full rubric for all skills and domains [here](https://airss-class.github.io/syllabus/rubrics.html).
+
+## Course Grades
+
+Final course grades are assigned in 3 steps:
+
+1. Base grade tier is determined by your highest domain ratings; maximum A-
+2. Final project holistic assessment may add 1/3 letter grade (e.g., B+ -> A-)
+3. Course engagement may add or subtract 1/3 letter grade
+
+View the full assessment and grading policy [here](https://airss-class.github.io/syllabus/assessment.html).
+
+::: callout-warning
+
+To receive an A in the course, students must demonstrate strong engagement and/or a cohesive final project holistic assessment. Demonstrating skills in all four domains--*even with all Strong ratings*--is necessary but not sufficient for an A.
+
+Proficiency across the board without a positive project holistic or strong course engagement meets minimum expectations and earns a B.
+:::
+
+::: notes
+
+1. Final project holistic is graded generously. If you put in a good faith effort you will probably get this. This can't hurt your grade, only help.
+2. Course engagement evaluated by self-assessment and (positive) peer recognition. This will be positive or neutral in almost all cases. A -1/3 grade only happens if you're actively *dis*engaged, like missing an excessive amount of class, not participating in group activities, being disrespectful, over-reliance on AI, etc.
+
+Some examples of strong engagement include:
+
+    Consistent and honest self-assessment submissions
+    Active participation in-class workshops
+    Participating on the Slack
+    Attending office hours
+    Helping peers troubleshoot code
+    Independent learning on course topics beyond what is covered in class
+
+Treating the class as low-priority, putting in a lack of effort, or not participating much in class or on Slack will typically result no engagement grade adjustment in any direction.
+
+
+:::
+
+## Project Milestones
+
+- Domains assessed on drafts and final submission
+- Use milestone feedback to improve domain ratings in the next submission
+- M3 is optional
+- Failing to submit M1, M2, or the final will cap your course grade at a B
+
+| Submission                              | Due             |
+|-----------------------------------------|-----------------|
+| Milestone 1                             | **Wed Wk 4, Jan 27** (Wk4) |
+| Milestone 2                             | **Wed Wk 7, Feb 17** (Wk7) |
+| Milestone 3 *(optional, feedback only)* | **Fri Wk 9, Feb 26** (Wk9) |
+| Final project                           | **Wed Wk, Mar 10** (Finals) |
+
+::: notes
+
+- Domains are assessed when you submit in-progress drafts of your project (aka "Milestone") and in the final project due during finals week.
+- Use ratings and feedback on each milestone to improve domain ratings in the next submission
+- Domain ratings for the course are always the highest you earn across all submissions (not necessarily the most recent)
+- Failing to submit M1, M2, or the final will cap your course grade at a B
+- M3 is optional and ungraded, it's just a last chance for revisions before final submission
+
+Milestones 1 and 2 have an automatic 48-hour extension. Details are on the assessment page and in the assignment documents.
+
+M3 has a hard deadline. It is optional
 :::
 
 ## Your project data
 
-::: {.columns}
-::: {.column width="50%"}
-::: {.card-box}
-::: {.card-title}
-Course data
-:::
-::: {.card-body}
-A prepared subset of a real survey of emerging adults (EAMMi2). A fully supported choice.
-:::
-:::
+::::::::::: columns
+:::::: {.column width="50%"}
+::::: card-box
+::: card-title
+Course Data
 :::
 
-::: {.column width="50%"}
-::: {.card-box .card-alt1}
-::: {.card-title}
-Your own data
+::: card-body
+A prepared subset of a real survey of emerging adults (EAMMi2). Designed to be well-suited for this class, but may not be interesting to you.
 :::
-::: {.card-body}
-Strongly encouraged if suitable. Send me a short description by **Friday, January 15**.
+:::::
+::::::
+
+:::::: {.column width="50%"}
+::::: {.card-box .card-alt1}
+::: card-title
+Your Data
 :::
+
+::: card-body
+Strongly encouraged! Use existing data to make progress on an ongoing project. Send me a short description by this **Friday, January 8** so I can confirm it is suitable.
 :::
-:::
-:::
+:::::
+::::::
+:::::::::::
+
 
 ::: {.callout-warning .large}
-Only de-identified data you have permission to share. **Never commit identifiable information.**
+
+You are responsible for confirming that there are no IRB or privacy restrictions that would prevent you from using the dataset for this class.
+
 :::
+
+Read more about selecting your dataset [here]().
+
+::: notes
+
+<!-- TODO: Add data selection doc to student hub or site and link here. -->
+
+My approval is ONLY about whether the data are suitable for this class. My approval assumes you have permission from the data owner and all involved to use the data in a classroom context.
+
+:::
+
 
 ## AI policy: the hard limits
 
@@ -238,9 +389,9 @@ Full policy is on the site. On "code comments": most LLMs will generate comments
 
 ## Communication
 
-::: {.nonincremental}
+::: nonincremental
 | Where | What for |
-|---|---|
+|------------------------------------|------------------------------------|
 | **Slack** | most communication; use the right channel (**#setup-help** for install problems) |
 | **Email** | private matters (expect a reply in about 2 days) |
 | **Office hours** | Tuesdays 11am-1pm, by appointment (sign-up link on the course site) |
@@ -249,25 +400,24 @@ Full policy is on the site. On "code comments": most LLMs will generate comments
 ## Questions?
 
 ::: notes
-End of tour, ~9:48. Answer 1-2 questions; push anything long to Slack.
+End of tour, \~9:48. Answer 1-2 questions; push anything long to Slack.
 :::
 
 # Setup check
 
 ## Your Turn: run the setup check {.your-turn-slide}
 
-::: {.callout-tip .your-turn .icon-keyboard}
+:::: {.callout-tip .your-turn .icon-keyboard}
 ## Your Turn (5 minutes)
 
-::: {.nonincremental}
-1. Open `setup-check.R` in RStudio
-2. Click **Source**
-3. Read the results: every line should say **PASS**
+::: nonincremental
+1.  Open `setup-check.R` in RStudio
+2.  Click **Source**
+3.  Read the results: every line should say **PASS**
 
 Help each other. If you're stuck, raise your hand.
 :::
-
-:::
+::::
 
 ::: notes
 9:48-9:56. Circulate. Students who can't pass keep following along on a neighbor's screen. Go to them during the next Your Turn. Common failures: Git not found, no token, Quarto missing, old R. Remind them #setup-help is the place for follow-up.
@@ -277,29 +427,31 @@ Help each other. If you're stuck, raise your hand.
 
 ## R vs. RStudio
 
-::: {.columns}
-::: {.column width="50%"}
-::: {.card-box}
-::: {.card-title}
+::::::::::: columns
+:::::: {.column width="50%"}
+::::: card-box
+::: card-title
 R
 :::
-::: {.card-body}
+
+::: card-body
 The **language** and the engine that runs your code.
 :::
-:::
-:::
+:::::
+::::::
 
-::: {.column width="50%"}
-::: {.card-box .card-alt1}
-::: {.card-title}
+:::::: {.column width="50%"}
+::::: {.card-box .card-alt1}
+::: card-title
 RStudio
 :::
-::: {.card-body}
+
+::: card-body
 The **workspace** you use to write code, see results, and manage files. It talks to R for you.
 :::
-:::
-:::
-:::
+:::::
+::::::
+:::::::::::
 
 ::: notes
 9:56. Analogy: R is the engine, RStudio is the dashboard. Keep it to 30 seconds. Live-code from session-01-live.R (in the student folder) for the next several slides: about 8 minutes of demo and 5 minutes of Your Turn.
@@ -307,37 +459,37 @@ The **workspace** you use to write code, see results, and manage files. It talks
 
 ## RStudio's panes
 
-::: {.columns}
-::: {.column width="45%"}
-::: {.nonincremental}
-1. **Top left**: Source (scripts and Quarto documents)
-2. **Bottom left**: Console (where R runs code)
-3. **Top right**: Environment (objects you have created)
-4. **Bottom right**: Files, Plots, Packages, Help
+:::::: columns
+:::: {.column width="45%"}
+::: nonincremental
+1.  **Top left**: Source (scripts and Quarto documents)
+2.  **Bottom left**: Console (where R runs code)
+3.  **Top right**: Environment (objects you have created)
+4.  **Bottom right**: Files, Plots, Packages, Help
 :::
-:::
+::::
 
 ::: {.column width="55%"}
 ![](../images/screenshots/rstudio-panes.png){fig-alt="RStudio with the four panes labeled."}
 :::
-:::
+::::::
 
 ::: notes
-You can customize the layout (Tools > Global Options > Pane Layout). The default is fine for now.
+You can customize the layout (Tools \> Global Options \> Pane Layout). The default is fine for now.
 :::
 
 ## Source vs. Console
 
-::: {.nonincremental}
-| Task | Console | Source script |
-|------|:---:|:---:|
-| Quick calculations | ✓ | |
-| Testing a new function | ✓ | |
-| Creating objects you need again | | ✓ |
-| Anything you want to reproduce | | ✓ |
+::: nonincremental
+| Task                            | Console | Source script |
+|---------------------------------|:-------:|:-------------:|
+| Quick calculations              |    ✓    |               |
+| Testing a new function          |    ✓    |               |
+| Creating objects you need again |         |       ✓       |
+| Anything you want to reproduce  |         |       ✓       |
 :::
 
-::: {.callout-note .large icon=false}
+::: {.callout-note .large icon="false"}
 If you might need it again, **use a source script.**
 :::
 
@@ -361,7 +513,7 @@ age
 age + 1
 ```
 
-::: {.nonincremental}
+::: nonincremental
 - `<-` means "put the thing on the right into the name on the left"
 - Assigning again overwrites the old value
 :::
@@ -386,7 +538,7 @@ round(3.14159, digits = 2)
 round(3.14159, 2)
 ```
 
-::: {.nonincremental}
+::: nonincremental
 - Arguments can be given by **name** or by **position**
 - `?round` opens the help page
 :::
@@ -407,66 +559,69 @@ More on vectors on Thursday.
 
 ## Your Turn: your first objects {.your-turn-slide}
 
-::: {.callout-tip .your-turn .icon-keyboard}
+:::: {.callout-tip .your-turn .icon-keyboard}
 ## Your Turn (5 minutes)
 
-::: {.nonincremental}
-1. Create an object `age` with your age, and an object `name` with your first name **in quotes**
-2. Make a vector with `c()` holding 5 numbers. Find its `mean()` and `length()`
-3. Open the help page for `median` (`?median`). Find one argument it takes
+::: nonincremental
+1.  Create an object `age` with your age, and an object `name` with your first name **in quotes**
+2.  Make a vector with `c()` holding 5 numbers. Find its `mean()` and `length()`
+3.  Open the help page for `median` (`?median`). Find one argument it takes
 :::
-
-:::
+::::
 
 # Your project repo
 
 ## Version control in one picture
 
-::: {.columns}
-::: {.column width="25%"}
-::: {.contained-box}
-::: {.box-title}
+::::::::::::::::::: columns
+:::::: {.column width="25%"}
+::::: contained-box
+::: box-title
 Your computer
 :::
-::: {.box-content}
+
+::: box-content
 Edit files in RStudio
 :::
-:::
-:::
+:::::
+::::::
 
-::: {.column width="25%"}
-::: {.contained-box .accent1}
-::: {.box-title}
+:::::: {.column width="25%"}
+::::: {.contained-box .accent1}
+::: box-title
 Commit
 :::
-::: {.box-content}
+
+::: box-content
 Save a snapshot with a message
 :::
-:::
-:::
+:::::
+::::::
 
-::: {.column width="25%"}
-::: {.contained-box}
-::: {.box-title}
+:::::: {.column width="25%"}
+::::: contained-box
+::: box-title
 Push
 :::
-::: {.box-content}
+
+::: box-content
 Send snapshots to GitHub
 :::
-:::
-:::
+:::::
+::::::
 
-::: {.column width="25%"}
-::: {.contained-box .accent1}
-::: {.box-title}
+:::::: {.column width="25%"}
+::::: {.contained-box .accent1}
+::: box-title
 GitHub
 :::
-::: {.box-content}
+
+::: box-content
 Your repo online. This is what I see.
 :::
-:::
-:::
-:::
+:::::
+::::::
+:::::::::::::::::::
 
 ::: notes
 10:13-10:16. Three-minute mini-lecture, then Your Turn. The one-page guide (git-workflow.md) has every step.
@@ -474,31 +629,33 @@ Your repo online. This is what I see.
 
 ## Git ≠ GitHub
 
-::: {.columns}
-::: {.column width="50%"}
-::: {.card-box}
-::: {.card-title}
+::::::::::: columns
+:::::: {.column width="50%"}
+::::: card-box
+::: card-title
 Git
 :::
-::: {.card-body}
+
+::: card-body
 Software on your computer that [tracks the history]{.keyword} of your files.
 :::
-:::
-:::
+:::::
+::::::
 
-::: {.column width="50%"}
-::: {.card-box .card-alt1}
-::: {.card-title}
+:::::: {.column width="50%"}
+::::: {.card-box .card-alt1}
+::: card-title
 GitHub
 :::
-::: {.card-body}
+
+::: card-body
 A website that [stores]{.keyword} your repos and lets other people see them.
 :::
-:::
-:::
-:::
+:::::
+::::::
+:::::::::::
 
-::: {.nonincremental}
+::: nonincremental
 - A [repo]{.keyword} is a project folder whose history Git tracks
 - A [commit]{.keyword} is a saved snapshot with a short message
 - [Push]{.keyword} sends commits to GitHub; [clone]{.keyword} copies a repo to your computer
@@ -508,22 +665,21 @@ Your milestone submissions **are** your repo.
 
 ## Your Turn: get your repo (once) {.your-turn-slide}
 
-::: {.callout-tip .your-turn .icon-keyboard}
+:::: {.callout-tip .your-turn .icon-keyboard}
 ## Your Turn (10 minutes, steps 1-5 then 6-9)
 
-::: {.nonincremental}
-1. Open the **starter repo**: [TODO: URL]
-2. Click **Use this template > Create a new repository**
-3. Owner: **you**. Name: `airss-project`. Visibility: **Private**
-4. **Settings > Collaborators**: add **[TODO: instructor username]**
-5. Copy the repo URL (green **Code** button > HTTPS)
-6. In RStudio: **File > New Project > Version Control > Git**
-7. Paste the URL
-8. Choose a simple folder (**not** OneDrive, Dropbox, or iCloud)
-9. **Create Project**
+::: nonincremental
+1.  Open the **starter repo**: \[TODO: URL\]
+2.  Click **Use this template \> Create a new repository**
+3.  Owner: **you**. Name: `airss-project`. Visibility: **Private**
+4.  **Settings \> Collaborators**: add **\[TODO: instructor username\]**
+5.  Copy the repo URL (green **Code** button \> HTTPS)
+6.  In RStudio: **File \> New Project \> Version Control \> Git**
+7.  Paste the URL
+8.  Choose a simple folder (**not** OneDrive, Dropbox, or iCloud)
+9.  **Create Project**
 :::
-
-:::
+::::
 
 You should now see a **Git** tab and your files.
 
@@ -534,8 +690,7 @@ You should now see a **Git** tab and your files.
 ## What's in your repo
 
 ::: {style="font-size: 1.2em; margin-bottom: 1.2em"}
-
-```
+```         
 airss-project/
 ├── README.md        what the project is, how to reproduce it
 ├── .gitignore       files Git should not track
@@ -544,47 +699,48 @@ airss-project/
 ├── data/            input data (never edit raw files)
 └── source/          .R scripts
 ```
-
 :::
 
-::: {.nonincremental}
+::: nonincremental
 - Open the project (the `.Rproj` file) so R works from your repo folder
 - Refer to files by their [relative path]{.keyword} from that folder
 :::
 
 ## Relative vs. absolute paths
 
-::: {.columns}
-::: {.column width="50%"}
-::: {.card-box .card-alt1}
-::: {.card-title}
+::::::::::: columns
+:::::: {.column width="50%"}
+::::: {.card-box .card-alt1}
+::: card-title
 Absolute path
 :::
-::: {.card-body}
+
+::: card-body
 Starts at the **top of your computer**:
 
 `C:/Users/natalie/Documents/airss-project/data/participants.csv`
 
 Works on [only your machine]{.critical}, and breaks when you move or share the project.
 :::
-:::
-:::
+:::::
+::::::
 
-::: {.column width="50%"}
-::: {.card-box}
-::: {.card-title}
+:::::: {.column width="50%"}
+::::: card-box
+::: card-title
 Relative path
 :::
-::: {.card-body}
+
+::: card-body
 Starts at the **project folder** you have open:
 
 `data/participants.csv`
 
 Works on [any computer]{.keyword} that has your repo, including mine when I grade it.
 :::
-:::
-:::
-:::
+:::::
+::::::
+:::::::::::
 
 ::: {.callout-warning .large}
 Always use **relative paths**. Never put `C:/Users/...` or `/Users/...` in code you submit.
@@ -596,16 +752,17 @@ Quick demo if time: run getwd() with the project open (shows the repo folder) an
 
 ## Git(Hub) cardinal rules
 
-::: {.card-box .card-wide}
-::: {.card-title}
+::::: {.card-box .card-wide}
+::: card-title
 Your Git rhythm
 :::
-::: {.card-body}
-1. [Pull]{.keyword} when you sit down (it's harmless if nothing changed)
-2. [Commit]{.keyword} often as you work, with a short, specific message
-3. [Push]{.keyword} when you step away
+
+::: card-body
+1.  [Pull]{.keyword} when you sit down (it's harmless if nothing changed)
+2.  [Commit]{.keyword} often as you work, with a short, specific message
+3.  [Push]{.keyword} when you step away
 :::
-:::
+:::::
 
 ::: notes
 Three habits to keep all quarter. Pull matters most if you ever edit in two places (for example, on GitHub's website and in RStudio). Pull/conflict practice is in the d2mr-resources GitHub walkthrough (a Week 2 reference option).
@@ -613,33 +770,31 @@ Three habits to keep all quarter. Pull matters most if you ever edit in two plac
 
 ## Commit messages
 
-::: {.columns}
-::: {.column width="50%"}
-::: {.callout-tip .icon-thumbs-up}
+::::::::: columns
+::::: {.column width="50%"}
+:::: {.callout-tip .icon-thumbs-up}
 ## Good
 
-::: {.nonincremental}
+::: nonincremental
 - `Add README project description`
 - `Fix path to participants.csv`
 - `Add three questions to about-me`
 :::
+::::
+:::::
 
-:::
-:::
-
-::: {.column width="50%"}
-::: {.callout-caution .icon-thumbs-down}
+::::: {.column width="50%"}
+:::: {.callout-caution .icon-thumbs-down}
 ## Bad
 
-::: {.nonincremental}
+::: nonincremental
 - `stuff`
 - `asdf`
 - `final FINAL version`
 :::
-
-:::
-:::
-:::
+::::
+:::::
+:::::::::
 
 A good message finishes the sentence: "This commit will... "
 
@@ -649,24 +804,24 @@ A good message finishes the sentence: "This commit will... "
 
 A [Quarto]{.keyword} document (`.qmd`) mixes **text** (Markdown) and **code** (chunks).
 
-::: {.nonincremental}
+::: nonincremental
 - [Render]{.keyword} runs the code and builds a finished document
 - It will be the core of your project
 :::
 
 ## Anatomy of a Quarto document
 
-::: {.columns}
-::: {.column width="30%"}
-::: {.nonincremental}
-1. [YAML]{.keyword}: settings between the `---` lines
-2. [Markdown]{.keyword}: your text
-3. [Code chunk]{.keyword}: R code between the fences
+:::::: columns
+:::: {.column width="30%"}
+::: nonincremental
+1.  [YAML]{.keyword}: settings between the `---` lines
+2.  [Markdown]{.keyword}: your text
+3.  [Code chunk]{.keyword}: R code between the fences
 :::
-:::
+::::
 
 ::: {.column width="70%"}
-````markdown
+```` markdown
 ---
 title: "About Me"
 author: "Your Name"
@@ -687,26 +842,25 @@ mean(c(2, 4, 6, 8))
 ```
 ````
 :::
-:::
+::::::
 
 ::: notes
-10:23-10:28. Demo ~4 minutes using student/about-me-example.qmd. Point out embed-resources: true (single HTML file to submit).
+10:23-10:28. Demo \~4 minutes using student/about-me-example.qmd. Point out embed-resources: true (single HTML file to submit).
 :::
 
 ## Your Turn: build your own {.your-turn-slide}
 
-::: {.callout-tip .your-turn .icon-keyboard}
+:::: {.callout-tip .your-turn .icon-keyboard}
 ## Your Turn (5 minutes)
 
-::: {.nonincremental}
-1. **File > New File > Quarto Document**; save it in your project folder as `about-me.qmd`
-2. A heading and two sentences about yourself
-3. A bulleted list of three things
-4. A code chunk that prints `mean(c(2, 4, 6, 8))`
-5. Click **Render**: confirm the HTML opens
+::: nonincremental
+1.  **File \> New File \> Quarto Document**; save it in your project folder as `about-me.qmd`
+2.  A heading and two sentences about yourself
+3.  A bulleted list of three things
+4.  A code chunk that prints `mean(c(2, 4, 6, 8))`
+5.  Click **Render**: confirm the HTML opens
 :::
-
-:::
+::::
 
 Render runs your code from a clean session, so it shows problems early.
 
@@ -718,20 +872,19 @@ Render runs your code from a clean session, so it shows problems early.
 
 ## Your Turn: project kickoff {.your-turn-slide}
 
-::: {.callout-tip .your-turn .icon-keyboard}
+:::: {.callout-tip .your-turn .icon-keyboard}
 ## Your Turn (10 minutes)
 
-::: {.nonincremental}
+::: nonincremental
 Work on your own, next to your neighbor:
 
-1. Look at the files in `data/`
-2. Edit **`README.md`**: 2-3 sentences on your topic and data plan
-3. Add **3 questions** to `about-me.qmd`, then re-render
-4. **Commit and push twice**: README first, then the `.qmd` and `.html`
-5. Check GitHub, then check your neighbor's repo
+1.  Look at the files in `data/`
+2.  Edit **`README.md`**: 2-3 sentences on your topic and data plan
+3.  Add **3 questions** to `about-me.qmd`, then re-render
+4.  **Commit and push twice**: README first, then the `.qmd` and `.html`
+5.  Check GitHub, then check your neighbor's repo
 :::
-
-:::
+::::
 
 Checklist: `project-kickoff-checklist.md`
 
@@ -741,7 +894,7 @@ Checklist: `project-kickoff-checklist.md`
 
 ## Key takeaways
 
-::: {.nonincremental}
+::: nonincremental
 - R is the language; RStudio is where you work with it
 - Objects hold values; functions act on them; vectors hold many values
 - Your repo is your submission: **pull, commit often, push**
@@ -750,12 +903,12 @@ Checklist: `project-kickoff-checklist.md`
 
 ## Wrap-up {.wrap-up .no-autofragment background-gradient="linear-gradient(to right, #FDFCFB 50%, #002A3A 50%)" background-transition="none"}
 
-::: {.columns}
-::: {.column width="50%"}
+:::::::::: columns
+::::: {.column width="50%"}
 #### To do
 
 ::: {.todo-list .nonincremental}
-- [Experience survey]{.keyword} by **Wednesday 5pm**: [TODO: link]
+- [Experience survey]{.keyword} by **Wednesday 5pm**: \[TODO: link\]
 - Read **HOPR Ch. 5** (R Objects): atomic vectors and coercion
 - Fix any setup problems: Slack **#setup-help** or office hours (Tuesday 11am-1pm)
 - Add me as a collaborator on your repo (if you haven't)
@@ -766,20 +919,20 @@ Checklist: `project-kickoff-checklist.md`
 ::: {.wrap-up-notes .nonincremental}
 - **Thursday**: you will sit in groups (posted before class)
 :::
-:::
+:::::
 
-::: {.column width="50%"}
-::: {.exit-ticket}
-::: {.exit-question}
+:::::: {.column width="50%"}
+::::: exit-ticket
+::: exit-question
 What clicked today, and what is still muddy?
 :::
 
-::: {.poll-instructions}
+::: poll-instructions
 Open Slack and go to the #polls-and-tickets channel. Respond to the question by posting a reply directly on the message (do not start a new message thread).
 :::
-:::
-:::
-:::
+:::::
+::::::
+::::::::::
 
 ::: notes
 10:45-10:50. Post the exit ticket prompt in #polls-and-tickets before the end of class. Thursday you'll be in groups.

@@ -478,9 +478,9 @@
   {
     "objectID": "slides/session-01.html#housekeeping",
     "href": "slides/session-01.html#housekeeping",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Housekeeping",
-    "text": "Housekeeping\n\nTake a seat anywhere for today; groups start Thursday\nOpen R, RStudio, Quarto, and Git on your laptop\nSlides are on the course site: airss-class.github.io\n\n\n0:00-0:02. Slide up as students arrive. Details: Tue/Thu 9:30-10:50, 1155 Building Room 289A. Today is mostly short talks followed by “Your Turn” slides, which are the workshop parts. Anything marked Your Turn means: hands on the keyboard."
+    "text": "Housekeeping\n\nTake a seat anywhere for today; groups start Thursday\nToday you need:\n\nSlides on the course site: airss-class.github.io\nOpen RStudio with updated R\nAccess to the AIRSS GitHub organization with student-hub repository\n\nRequires a (free) GitHub account\n\nJoin and open the AIRSS Slack workspace\n\nSetup instructions for R, RStudio, Quarto, and Git(Hub) are on Canvas and the site"
   },
   {
     "objectID": "slides/session-01.html#how-today-works",
@@ -499,217 +499,217 @@
   {
     "objectID": "slides/session-01.html#how-much-r-have-you-used",
     "href": "slides/session-01.html#how-much-r-have-you-used",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "How much R have you used?",
-    "text": "How much R have you used?\n\nOpen Slack and go to the #polls-and-tickets channel. Respond to the question with the emoji that matches your answer.\n\n\n\n1️⃣ Never\n2️⃣ Tried a tutorial once\n3️⃣ Used it for a class or project, with help\n4️⃣ Use it fairly regularly\n5️⃣ Use it often\n\n\n\n0:04-0:08. Post the poll in #polls-and-tickets (emoji 1-5) and show the channel on screen. Normalize the range. Experienced students are great troubleshooting partners; newer students’ questions improve the explanations. Everyone starts from the same place on the data and projects."
+    "text": "How much R have you used?\n\nOpen Slack and go to the #polls-and-tickets channel. Respond to the question with the emoji that matches your answer. Choose as many as apply.\n\n\n\n1️⃣ Never\n2️⃣ Guided self-learning (e.g., tutorials, online classes)\n3️⃣ Guided class or research use (e.g., Jamovi/point-and-click, pre-written code from teachers or collaborators)\n4️⃣ Vibe coding (using AI to write code you don’t know how to write from scratch)\n5️⃣ Making plots\n6️⃣ Running statistical analyses\n7️⃣ Coding, plotting, or stats analyses (no guides, no GUI, no support)\n\n\n\nChoose as many as apply to you. No shade against vibe coding or anything else. I’ve tried it."
   },
   {
     "objectID": "slides/session-01.html#what-this-course-is",
     "href": "slides/session-01.html#what-this-course-is",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "What this course is",
-    "text": "What this course is\n\n\n\n\nNote\n\n\nApplied means translating what you already know about statistics into working R code. This is not a statistics theory course.\n\n\n\n\n\nYou work on one project, with one dataset, all quarter\nShort lectures + hands-on workshop time, every class\nYour own research can be the project\n\n\n0:08. Ten minutes for the whole tour; everything else is on the site. Reporting and APA formatting are intentionally out of scope; there is a follow-on course for that."
+    "text": "What this course is\n\n\n\n\n\n\nApplied Introduction to R\n\n\nLearn what you need to know by doing it yourself. What you need to know:\n\nfundamentals of R programming\nbasics of version control with GitHub\nhow to learn more on your own\nwhatever you personally need to know for your interests and goals\n\n\n\n\n\n\n\nWork on one project, with one dataset, all quarter\n\nideally your own research!\n\nShort(ish) lectures, focus on hands-on practice in class\n\nnot all critical, need-to-know content is in the lectures\nreadings and reference materials are required\n\n\n\n\nMore Info\n\n\nEverything you could ever want or need to know is on the course site.\n\n\n\n\nThis course will not teach you computer science or statistics. I will deliberately skip and oversimplify concepts for the sake of getting to application! I’m doing this on purpose, but if you want the whole picture the readings and resources can fill you in (or ask me outside class)."
   },
   {
     "objectID": "slides/session-01.html#how-a-week-works",
     "href": "slides/session-01.html#how-a-week-works",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "How a week works",
-    "text": "How a week works\n\n\n\n\nAssigned\n\n\nComplete these before class. Due Tuesday for the week, with some Thursday-only items.\n\n\n\n\n\nReference\n\n\nUse these while you code and troubleshoot. Not required reading.\n\n\n\n\n\nAnnouncements\n\n\nSlack #announcements. You are responsible for keeping up with them.\n\n\n\nCheck the schedule page before every class."
+    "text": "How a week works\nCheck the schedule page on the website often. Always know what’s coming for materials and prep tasks at least 1 week in advance.\n\n\n\n\nAssigned Materials\n\n\nComplete these before Tuesday’s class unless stated otherwise. Lectures and in-class activities assume you have this background.\n\n\n\n\n\nReference Materials\n\n\nOpen these before Tuesday’s class so you know what they are, but no need to read them in full. These are the first place you turn if you have questions not answered in assigned readings or lecture.\n\n\n\n\n\nAnnouncements\n\n\nCourse announcements are posted to the Slack #announcements channel. You are responsible for keeping up with them.\n\n\n\n\nReference: These are still “required” in the sense that you’ll almost certainly need to use them to complete assignments. If a skill is covered in these materials, it’s fair game for me to expect of you in your work.\nAnnouncements: I will often repeat these announcements on the website’s schedule and/or in class, but not always. Turn on your Slack notifications, at least for this channel!! I’m reasonable about this–I’m not going to post something on Monday night and get mad that you didn’t see it in time for advanced prep before Tuesday morning. But I do expect you to be checking daily (again, channel-specific notifications are the way to go here), and if I do post last-minute announcements they will be for your benefit, not mine.\nWe will not use Canvas announcements."
   },
   {
     "objectID": "slides/session-01.html#what-you-are-graded-on",
     "href": "slides/session-01.html#what-you-are-graded-on",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "What you are graded on",
     "text": "What you are graded on\nFour skill domains, each rated Emerging, Proficient, or Strong:\n\nProgramming & Data Manipulation\nData Preparation\nReporting & Visualization\nStatistical Analysis\n\nPlus your final project as a whole, and your engagement."
   },
   {
     "objectID": "slides/session-01.html#how-the-project-works",
     "href": "slides/session-01.html#how-the-project-works",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "How the project works",
     "text": "How the project works\n\n\n\nSubmission\nDue\n\n\n\n\nMilestone 1\nWed, Jan 27\n\n\nMilestone 2\nWed, Feb 17\n\n\nMilestone 3 (optional, feedback only)\nFri, Feb 26\n\n\nFinal project\nWed, Mar 10\n\n\n\n\nEvery submission is rated on all four domains, with a self-assessment\nYou can revise skills in later submissions; your best rating counts\n\n\nMilestones 1 and 2 have an automatic 48-hour extension. Mention it. Details are on the assessment page and in the M1 assignment. Don’t go deep; point to the site."
   },
   {
     "objectID": "slides/session-01.html#your-project-data",
     "href": "slides/session-01.html#your-project-data",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Your project data",
-    "text": "Your project data\n\n\n\n\nCourse data\n\n\nA prepared subset of a real survey of emerging adults (EAMMi2). A fully supported choice.\n\n\n\n\n\nYour own data\n\n\nStrongly encouraged if suitable. Send me a short description by Friday, January 15.\n\n\n\n\n\n\n\n\n\n\nWarning\n\n\nOnly de-identified data you have permission to share. Never commit identifiable information."
+    "text": "Your project data\n\n\n\n\nCourse Data\n\n\nA prepared subset of a real survey of emerging adults (EAMMi2). Designed to be well-suited for this class, but may not be interesting to you.\n\n\n\n\n\nYour Data\n\n\nStrongly encouraged! Use existing data to make progress on an ongoing project. Send me a short description by this Friday, January 8 so I can confirm it is suitable.\n\n\n\n\n\n\n\n\n\n\nWarning\n\n\nYou are responsible for confirming that there are no IRB or privacy restrictions that would prevent you from using the dataset for this class.\n\n\n\n\nRead more about selecting your dataset here.\n\n\nMy approval is ONLY about whether the data are suitable for this class. My approval assumes you have permission from the data owner and all involved to use the data in a classroom context."
   },
   {
     "objectID": "slides/session-01.html#ai-policy-the-hard-limits",
     "href": "slides/session-01.html#ai-policy-the-hard-limits",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "AI policy: the hard limits",
     "text": "AI policy: the hard limits\n\n\n\n\n\n\n\nCaution\n\n\nYou may use AI only to generate code you understand and can explain.\n\n\n\n\n\nNo AI for anything written: README, code comments, narrative, assessments, disclosure\nNo AI in any in-class activity\nDisclose any AI use with every submission\n\n\nFull policy is on the site. On “code comments”: most LLMs will generate comments together with code. You can and should use those comments to make sure you understand what each line of generated code is doing, but in your submissions you should replace them with comments written in your own words. Hit these four points and move on. Frame it positively: the goal is that you can explain every line you submit."
   },
   {
     "objectID": "slides/session-01.html#communication",
     "href": "slides/session-01.html#communication",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Communication",
     "text": "Communication\n\n\n\n\n\n\n\nWhere\nWhat for\n\n\n\n\nSlack\nmost communication; use the right channel (#setup-help for install problems)\n\n\nEmail\nprivate matters (expect a reply in about 2 days)\n\n\nOffice hours\nTuesdays 11am-1pm, by appointment (sign-up link on the course site)"
   },
   {
     "objectID": "slides/session-01.html#questions",
     "href": "slides/session-01.html#questions",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Questions?",
     "text": "Questions?\n\nEnd of tour, ~9:48. Answer 1-2 questions; push anything long to Slack."
   },
   {
     "objectID": "slides/session-01.html#your-turn-run-the-setup-check",
     "href": "slides/session-01.html#your-turn-run-the-setup-check",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Your Turn: run the setup check",
     "text": "Your Turn: run the setup check\n\n\n\n\n\n\n\nYour Turn (5 minutes)\n\n\n\nOpen setup-check.R in RStudio\nClick Source\nRead the results: every line should say PASS\n\nHelp each other. If you’re stuck, raise your hand.\n\n\n\n\n\n9:48-9:56. Circulate. Students who can’t pass keep following along on a neighbor’s screen. Go to them during the next Your Turn. Common failures: Git not found, no token, Quarto missing, old R. Remind them #setup-help is the place for follow-up."
   },
   {
     "objectID": "slides/session-01.html#r-vs.-rstudio",
     "href": "slides/session-01.html#r-vs.-rstudio",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "R vs. RStudio",
     "text": "R vs. RStudio\n\n\n\n\nR\n\n\nThe language and the engine that runs your code.\n\n\n\n\n\nRStudio\n\n\nThe workspace you use to write code, see results, and manage files. It talks to R for you.\n\n\n\n\n9:56. Analogy: R is the engine, RStudio is the dashboard. Keep it to 30 seconds. Live-code from session-01-live.R (in the student folder) for the next several slides: about 8 minutes of demo and 5 minutes of Your Turn."
   },
   {
     "objectID": "slides/session-01.html#rstudios-panes",
     "href": "slides/session-01.html#rstudios-panes",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "RStudio’s panes",
     "text": "RStudio’s panes\n\n\n\nTop left: Source (scripts and Quarto documents)\nBottom left: Console (where R runs code)\nTop right: Environment (objects you have created)\nBottom right: Files, Plots, Packages, Help\n\n\n\n\n\nYou can customize the layout (Tools &gt; Global Options &gt; Pane Layout). The default is fine for now."
   },
   {
     "objectID": "slides/session-01.html#source-vs.-console",
     "href": "slides/session-01.html#source-vs.-console",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Source vs. Console",
     "text": "Source vs. Console\n\n\n\nTask\nConsole\nSource script\n\n\n\n\nQuick calculations\n✓\n\n\n\nTesting a new function\n✓\n\n\n\nCreating objects you need again\n\n✓\n\n\nAnything you want to reproduce\n\n✓\n\n\n\n\n\n\n\nNote\n\n\nIf you might need it again, use a source script."
   },
   {
     "objectID": "slides/session-01.html#r-as-a-calculator",
     "href": "slides/session-01.html#r-as-a-calculator",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "R as a calculator",
     "text": "R as a calculator\n\n\n2 + 3\n\n\n[1] 5\n\n(2 + 3) * 4\n\n[1] 20\n\nsqrt(16)\n\n[1] 4"
   },
   {
     "objectID": "slides/session-01.html#objects-giving-a-value-a-name",
     "href": "slides/session-01.html#objects-giving-a-value-a-name",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Objects: giving a value a name",
     "text": "Objects: giving a value a name\nAn object is a value (or collection of values) stored under a name.\n\n\nage &lt;- 25\nage\n\n\n[1] 25\n\nage + 1\n\n[1] 26\n\n\n\n&lt;- means “put the thing on the right into the name on the left”\nAssigning again overwrites the old value\n\n\n\n\n\n\n\n\nRules for naming objects\n\n\n\nCase-sensitive: age and Age are different objects\nLetters, numbers, _ and . only: no spaces or other special characters\nMust start with a letter (not a number)\nDon’t reuse the name of a function you need (c, mean, data)\nPrefer short, descriptive snake_case: age_years"
   },
   {
     "objectID": "slides/session-01.html#calling-functions",
     "href": "slides/session-01.html#calling-functions",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Calling functions",
     "text": "Calling functions\nA function takes arguments inside parentheses and returns a result.\n\n\nround(3.14159, digits = 2)\n\n\n[1] 3.14\n\nround(3.14159, 2)\n\n[1] 3.14\n\n\n\nArguments can be given by name or by position\n?round opens the help page"
   },
   {
     "objectID": "slides/session-01.html#a-first-vector",
     "href": "slides/session-01.html#a-first-vector",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "A first vector",
     "text": "A first vector\nA vector is an ordered collection of values, created with c().\n\n\nscores &lt;- c(12, 15, 9, 20)\nlength(scores)\n\n\n[1] 4\n\nmean(scores)\n\n[1] 14\n\nscores * 2\n\n[1] 24 30 18 40\n\n\nMore on vectors on Thursday."
   },
   {
     "objectID": "slides/session-01.html#your-turn-your-first-objects",
     "href": "slides/session-01.html#your-turn-your-first-objects",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Your Turn: your first objects",
     "text": "Your Turn: your first objects\n\n\n\n\n\n\n\nYour Turn (5 minutes)\n\n\n\nCreate an object age with your age, and an object name with your first name in quotes\nMake a vector with c() holding 5 numbers. Find its mean() and length()\nOpen the help page for median (?median). Find one argument it takes"
   },
   {
     "objectID": "slides/session-01.html#version-control-in-one-picture",
     "href": "slides/session-01.html#version-control-in-one-picture",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Version control in one picture",
     "text": "Version control in one picture\n\n\n\n\nYour computer\n\n\nEdit files in RStudio\n\n\n\n\n\nCommit\n\n\nSave a snapshot with a message\n\n\n\n\n\nPush\n\n\nSend snapshots to GitHub\n\n\n\n\n\nGitHub\n\n\nYour repo online. This is what I see.\n\n\n\n\n10:13-10:16. Three-minute mini-lecture, then Your Turn. The one-page guide (git-workflow.md) has every step."
   },
   {
     "objectID": "slides/session-01.html#git-github",
     "href": "slides/session-01.html#git-github",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Git ≠ GitHub",
     "text": "Git ≠ GitHub\n\n\n\n\nGit\n\n\nSoftware on your computer that tracks the history of your files.\n\n\n\n\n\nGitHub\n\n\nA website that stores your repos and lets other people see them.\n\n\n\n\nA repo is a project folder whose history Git tracks\nA commit is a saved snapshot with a short message\nPush sends commits to GitHub; clone copies a repo to your computer\n\nYour milestone submissions are your repo."
   },
   {
     "objectID": "slides/session-01.html#your-turn-get-your-repo-once",
     "href": "slides/session-01.html#your-turn-get-your-repo-once",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Your Turn: get your repo (once)",
     "text": "Your Turn: get your repo (once)\n\n\n\n\n\n\n\nYour Turn (10 minutes, steps 1-5 then 6-9)\n\n\n\nOpen the starter repo: [TODO: URL]\nClick Use this template &gt; Create a new repository\nOwner: you. Name: airss-project. Visibility: Private\nSettings &gt; Collaborators: add [TODO: instructor username]\nCopy the repo URL (green Code button &gt; HTTPS)\nIn RStudio: File &gt; New Project &gt; Version Control &gt; Git\nPaste the URL\nChoose a simple folder (not OneDrive, Dropbox, or iCloud)\nCreate Project\n\n\n\n\n\nYou should now see a Git tab and your files.\n\n10:16-10:23. Circulate. The most common problems: token/credentials prompt, cloning into a cloud-synced folder, forgetting Private. Troubleshooting guide is instructor/troubleshooting.md."
   },
   {
     "objectID": "slides/session-01.html#whats-in-your-repo",
     "href": "slides/session-01.html#whats-in-your-repo",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "What’s in your repo",
     "text": "What’s in your repo\n\nairss-project/\n├── README.md        what the project is, how to reproduce it\n├── .gitignore       files Git should not track\n├── assessment.md    your self-assessment\n├── disclosure.md    AI use, collaboration, outside resources\n├── data/            input data (never edit raw files)\n└── source/          .R scripts\n\n\nOpen the project (the .Rproj file) so R works from your repo folder\nRefer to files by their relative path from that folder"
   },
   {
     "objectID": "slides/session-01.html#relative-vs.-absolute-paths",
     "href": "slides/session-01.html#relative-vs.-absolute-paths",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Relative vs. absolute paths",
     "text": "Relative vs. absolute paths\n\n\n\n\nAbsolute path\n\n\nStarts at the top of your computer:\nC:/Users/natalie/Documents/airss-project/data/participants.csv\nWorks on only your machine, and breaks when you move or share the project.\n\n\n\n\n\nRelative path\n\n\nStarts at the project folder you have open:\ndata/participants.csv\nWorks on any computer that has your repo, including mine when I grade it.\n\n\n\n\n\n\n\n\n\n\nWarning\n\n\nAlways use relative paths. Never put C:/Users/... or /Users/... in code you submit.\n\n\n\n\n\nQuick demo if time: run getwd() with the project open (shows the repo folder) and with no project open (shows somewhere unexpected). That is why we open the .Rproj file. Relative paths are what make the project reproducible for a reader who has never seen your computer."
   },
   {
     "objectID": "slides/session-01.html#github-cardinal-rules",
     "href": "slides/session-01.html#github-cardinal-rules",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Git(Hub) cardinal rules",
     "text": "Git(Hub) cardinal rules\n\n\nYour Git rhythm\n\n\n\nPull when you sit down (it’s harmless if nothing changed)\nCommit often as you work, with a short, specific message\nPush when you step away\n\n\n\n\nThree habits to keep all quarter. Pull matters most if you ever edit in two places (for example, on GitHub’s website and in RStudio). Pull/conflict practice is in the d2mr-resources GitHub walkthrough (a Week 2 reference option)."
   },
   {
     "objectID": "slides/session-01.html#commit-messages",
     "href": "slides/session-01.html#commit-messages",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Commit messages",
     "text": "Commit messages\n\n\n\n\n\n\n\n\n\nGood\n\n\n\nAdd README project description\nFix path to participants.csv\nAdd three questions to about-me\n\n\n\n\n\n\n\n\n\n\n\n\n\nBad\n\n\n\nstuff\nasdf\nfinal FINAL version\n\n\n\n\n\n\nA good message finishes the sentence: “This commit will…”"
   },
   {
     "objectID": "slides/session-01.html#your-first-quarto-document",
     "href": "slides/session-01.html#your-first-quarto-document",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Your first Quarto document",
     "text": "Your first Quarto document\nA Quarto document (.qmd) mixes text (Markdown) and code (chunks).\n\nRender runs the code and builds a finished document\nIt will be the core of your project"
   },
   {
     "objectID": "slides/session-01.html#anatomy-of-a-quarto-document",
     "href": "slides/session-01.html#anatomy-of-a-quarto-document",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Anatomy of a Quarto document",
     "text": "Anatomy of a Quarto document\n\n\n\nYAML: settings between the --- lines\nMarkdown: your text\nCode chunk: R code between the fences\n\n\n---\ntitle: \"About Me\"\nauthor: \"Your Name\"\nformat:\n  html:\n    embed-resources: true\n---\n\n## A heading\n\nSome **bold** and *italic* text, and a list:\n\n- first thing\n- second thing\n\n```{r}\nmean(c(2, 4, 6, 8))\n```\n\n\n10:23-10:28. Demo ~4 minutes using student/about-me-example.qmd. Point out embed-resources: true (single HTML file to submit)."
   },
   {
     "objectID": "slides/session-01.html#your-turn-build-your-own",
     "href": "slides/session-01.html#your-turn-build-your-own",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Your Turn: build your own",
     "text": "Your Turn: build your own\n\n\n\n\n\n\n\nYour Turn (5 minutes)\n\n\n\nFile &gt; New File &gt; Quarto Document; save it in your project folder as about-me.qmd\nA heading and two sentences about yourself\nA bulleted list of three things\nA code chunk that prints mean(c(2, 4, 6, 8))\nClick Render: confirm the HTML opens\n\n\n\n\n\nRender runs your code from a clean session, so it shows problems early.\n\n10:28-10:33. Circulate."
   },
   {
     "objectID": "slides/session-01.html#your-turn-project-kickoff",
     "href": "slides/session-01.html#your-turn-project-kickoff",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Your Turn: project kickoff",
     "text": "Your Turn: project kickoff\n\n\n\n\n\n\n\nYour Turn (10 minutes)\n\n\nWork on your own, next to your neighbor:\n\nLook at the files in data/\nEdit README.md: 2-3 sentences on your topic and data plan\nAdd 3 questions to about-me.qmd, then re-render\nCommit and push twice: README first, then the .qmd and .html\nCheck GitHub, then check your neighbor’s repo\n\n\n\n\n\nChecklist: project-kickoff-checklist.md\n\n10:33-10:45. Circulate. This is where Git problems show up."
   },
   {
     "objectID": "slides/session-01.html#key-takeaways",
     "href": "slides/session-01.html#key-takeaways",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Key takeaways",
     "text": "Key takeaways\n\nR is the language; RStudio is where you work with it\nObjects hold values; functions act on them; vectors hold many values\nYour repo is your submission: pull, commit often, push\nA Quarto document mixes text and code, and Render checks it all"
   },
   {
     "objectID": "slides/session-01.html#wrap-up",
     "href": "slides/session-01.html#wrap-up",
-    "title": "Welcome & Your Project Repo",
+    "title": "Welcome & Getting Started",
     "section": "Wrap-up",
     "text": "Wrap-up\n\n\nTo do\n\n\nExperience survey by Wednesday 5pm: [TODO: link]\nRead HOPR Ch. 5 (R Objects): atomic vectors and coercion\nFix any setup problems: Slack #setup-help or office hours (Tuesday 11am-1pm)\nAdd me as a collaborator on your repo (if you haven’t)\n\n\nNotes\n\n\nThursday: you will sit in groups (posted before class)\n\n\n\n\n\nWhat clicked today, and what is still muddy?\n\n\nOpen Slack and go to the #polls-and-tickets channel. Respond to the question by posting a reply directly on the message (do not start a new message thread).\n\n\n\n\n10:45-10:50. Post the exit ticket prompt in #polls-and-tickets before the end of class. Thursday you’ll be in groups."
   },
@@ -978,5 +978,54 @@
     "title": "Assessment & Grading",
     "section": "Course Engagement",
     "text": "Course Engagement\nCourse engagement may adjust the final grade by up to one-third of a letter grade in either direction, though downward adjustment is rare. At the end of the quarter students will submit:\n\nSelf-evaluation of the student’s own engagement and effort across the quarter\nPeer recognition (optional) noting specific ways classmates contributed to learning. This can only help, never hurt, the recognized student’s grade.\n\nSome examples of strong engagement include:\n\nConsistent and honest self-assessment submissions\nActive participation in-class workshops\nParticipating on the Slack\nAttending office hours\nHelping peers troubleshoot code\nIndependent learning on course topics beyond what is covered in class\n\nTreating the class as low-priority, putting in a lack of effort, or not participating much in class or on Slack will typically result no engagement grade adjustment in any direction.\nIn rare cases, a student may receive a downward engagement adjustment of up to one-third a letter grade as a penalty for clear disengagement. Downward engagement adjustments will always be preceded by written notice from the instructor with an explanation of how to course-correct.\nSome examples of clear disengagement include:\n\nExcessive absences or a noticeable pattern of missing class without reason\nConsistently not participating in classroom activities\nConspicuous over-reliance on peers, the instructor, or AI coding assistants\nDisrespectful or unprofessional communication with peers or the instructor\n\nTo receive an A in the course, students must demonstrate strong engagement and/or a cohesive final project holistic assessment. Demonstrating skills in all four domains–even with all Strong ratings–is necessary but not sufficient for an A."
+  },
+  {
+    "objectID": "slides/session-01.html#class-time",
+    "href": "slides/session-01.html#class-time",
+    "title": "Welcome & Getting Started",
+    "section": "Class Time",
+    "text": "Class Time\nEvery class is split between short lectures and workshop time.\n\n\n\n\nLecture (my turn)\n\n\nShort chunks of lecture. Follow along with the slides, ask questions, don’t try to copy everything down. Slides are on the class site.\n\n\n\n\n\nWorkshop (your turn)\n\n\nEvery Your Turn slide means you are directly interacting with R on your laptop. This could be following along with me in a demo, working independently, or (most of the time) working with your group. This includes short guided activities and time to work on your projects.\n\n\n\n\nSlides are (almost) always accessible via:\n\nThe website in their published form\nThe site’s repo in the github org (more later) in their raw R/Quarto form, including speaker notes!\nThey are not shared to Canvas; you can always access most up to date version on the site and you can download a PDF version from there if you want a local copy\n\nWorkshop materials (demos, reference docs, activity scripts/notebooks) are available in the student-hub repository in the GitHub org."
+  },
+  {
+    "objectID": "slides/session-01.html#plan-for-today",
+    "href": "slides/session-01.html#plan-for-today",
+    "title": "Welcome & Getting Started",
+    "section": "Plan for Today",
+    "text": "Plan for Today\n\nWelcome and meet your neighbor\nCourse tour\nSetup check*\nRStudio and R objects\nGet your project repo and clone it*\nYour first Quarto document*\nProject kickoff*\n\n\n\n\n\n\n\n\n\nMeet your neighbor!\n\n\nTurn to the person next to you.\n\nYour name and research area\nOne thing you hope to do with data by March\n\n\n\n\n\n\nI will assign groups on Thursday after everyone has completed the welcome survey.\n\n\n*Workshop (“your turn”)"
+  },
+  {
+    "objectID": "slides/session-01.html#preparing-for-class",
+    "href": "slides/session-01.html#preparing-for-class",
+    "title": "Welcome & Getting Started",
+    "section": "Preparing for Class",
+    "text": "Preparing for Class\nCheck the schedule page on the website often. Always know what’s coming for materials and prep tasks at least 1 week in advance.\n\n\n\n\nAssigned Materials\n\n\nComplete these before Tuesday’s class unless stated otherwise. Lectures and in-class activities assume you have this background.\n\n\n\n\n\nReference Materials\n\n\nOpen these before Tuesday’s class so you know what they are, but no need to read them in full. These are the first place you turn if you have questions not answered in assigned readings or lecture.\n\n\n\n\n\nAnnouncements\n\n\nCourse announcements are posted to the Slack #announcements channel. You are responsible for keeping up with them.\n\n\n\n\nReference: These are still “required” in the sense that you’ll almost certainly need to use them to complete assignments. If a skill is covered in these materials, it’s fair game for me to expect of you in your work.\nAnnouncements: I will often repeat these announcements on the website’s schedule and/or in class, but not always. Turn on your Slack notifications, at least for this channel!! I’m reasonable about this–I’m not going to post something on Monday night and get mad that you didn’t see it in time for advanced prep before Tuesday morning. But I do expect you to be checking daily (again, channel-specific notifications are the way to go here), and if I do post last-minute announcements they will be for your benefit, not mine.\nWe will not use Canvas announcements."
+  },
+  {
+    "objectID": "slides/session-01.html#grading-overview",
+    "href": "slides/session-01.html#grading-overview",
+    "title": "Welcome & Getting Started",
+    "section": "Grading Overview",
+    "text": "Grading Overview\nYou show specific skills in each of 4 skills domains within drafts of your project. Each is rated Emerging, Proficient, or Strong:\n\nProgramming & Data Manipulation\nData Preparation\nReporting & Visualization\nStatistical Analysis\n\n\nAll assignments in this course build toward a single integrated data analysis. At the start of the quarter, students will choose to work with either a course dataset provided by the instructor or their own research data (subject to instructor approval). Every assignment uses this same dataset to build toward a final data project submission.\nStudents receive feedback on iterative work in 3 milestone submissions (2 required; 1 optional), then submit a final project integrating all work. Each submission is assessed on four skill domains, with the final project additionally assessed for coherence and synthesis. Each submission must be accompanied by a self-assessment of the work based on the skill domain rubrics.\nFinal course grades are determined by three components: (1) domain ratings across the four assessed skill domains, (2) a holistic assessment of the final integrated data project as a coherent analysis, and (3) course engagement."
+  },
+  {
+    "objectID": "slides/session-01.html#project---domain---skill",
+    "href": "slides/session-01.html#project---domain---skill",
+    "title": "Welcome & Getting Started",
+    "section": "Project -> Domain -> Skill",
+    "text": "Project -&gt; Domain -&gt; Skill\n\nProject (“Milestone” submissions)\n\nNo E/P/S rating\nMilestone drafts set and improve domain ratings\nFinal submission includes a holistic element\nNo domains are graded if submission is missing required components\n\nDomain\n\nRated E/P/S based on summed ratings of domain’s 4-5 skills\nEach milestone can increase (never decrease) a domain rating\nDomain is not graded if missing required components\n\nSkill\n\nRated E/P/S based on specific rubric criteria\nSkills are evaluated based on what is contained in that submission\n\n\nView the full rubric for all skills and domains here."
+  },
+  {
+    "objectID": "slides/session-01.html#course-grades",
+    "href": "slides/session-01.html#course-grades",
+    "title": "Welcome & Getting Started",
+    "section": "Course Grades",
+    "text": "Course Grades\nFinal course grades are assigned in 3 steps:\n\nBase grade tier is determined by your highest domain ratings; maximum A-\nFinal project holistic assessment may add 1/3 letter grade (e.g., B+ -&gt; A-)\nCourse engagement may add or subtract 1/3 letter grade\n\nView the full assessment and grading policy here.\n\n\n\n\n\n\nWarning\n\n\nTo receive an A in the course, students must demonstrate strong engagement and/or a cohesive final project holistic assessment. Demonstrating skills in all four domains–even with all Strong ratings–is necessary but not sufficient for an A.\nProficiency across the board without a positive project holistic or strong course engagement meets minimum expectations and earns a B.\n\n\n\n\n\nFinal project holistic is graded generously. If you put in a good faith effort you will probably get this. This can’t hurt your grade, only help.\nCourse engagement evaluated by self-assessment and (positive) peer recognition. This will be positive or neutral in almost all cases. A -1/3 grade only happens if you’re actively disengaged, like missing an excessive amount of class, not participating in group activities, being disrespectful, over-reliance on AI, etc.\n\nSome examples of strong engagement include:\nConsistent and honest self-assessment submissions\nActive participation in-class workshops\nParticipating on the Slack\nAttending office hours\nHelping peers troubleshoot code\nIndependent learning on course topics beyond what is covered in class\nTreating the class as low-priority, putting in a lack of effort, or not participating much in class or on Slack will typically result no engagement grade adjustment in any direction."
+  },
+  {
+    "objectID": "slides/session-01.html#project-milestones",
+    "href": "slides/session-01.html#project-milestones",
+    "title": "Welcome & Getting Started",
+    "section": "Project Milestones",
+    "text": "Project Milestones\n\nDomains assessed on drafts and final submission\nUse milestone feedback to improve domain ratings in the next submission\nM3 is optional\nFailing to submit M1, M2, or the final will cap your course grade at a B\n\n\n\n\n\n\n\n\nSubmission\nDue\n\n\n\n\nMilestone 1\nWed Wk 4, Jan 27 (Wk4)\n\n\nMilestone 2\nWed Wk 7, Feb 17 (Wk7)\n\n\nMilestone 3 (optional, feedback only)\nFri Wk 9, Feb 26 (Wk9)\n\n\nFinal project\nWed Wk, Mar 10 (Finals)\n\n\n\n\n\nDomains are assessed when you submit in-progress drafts of your project (aka “Milestone”) and in the final project due during finals week.\nUse ratings and feedback on each milestone to improve domain ratings in the next submission\nDomain ratings for the course are always the highest you earn across all submissions (not necessarily the most recent)\nFailing to submit M1, M2, or the final will cap your course grade at a B\nM3 is optional and ungraded, it’s just a last chance for revisions before final submission\n\nMilestones 1 and 2 have an automatic 48-hour extension. Details are on the assessment page and in the assignment documents.\nM3 has a hard deadline. It is optional"
   }
 ]
