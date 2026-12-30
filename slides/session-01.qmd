@@ -126,12 +126,9 @@ Choose as many as apply to you. No shade against vibe coding or anything else. I
 
 ## What this course is
 
-::::::::::::::: columns
-
-:::::: {.column width="50%"}
-
+::::::::: columns
+:::: {.column width="50%"}
 ::: {.callout-note .large icon="false"}
-
 ## [*Applied*]{.underline} Introduction to R
 
 [Learn what you need to know by doing it yourself. What you need to know:]{.fragment}
@@ -140,19 +137,16 @@ Choose as many as apply to you. No shade against vibe coding or anything else. I
 - basics of version control with GitHub
 - how to learn more on your own
 - whatever *you personally* need to know for your interests and goals
-
 :::
-  
-::::::
+::::
 
 :::::: {.column width="50%"}
-
 - Work on [one project, with one dataset]{.keyword}, all quarter
   - ideally your own research!
 - Short(ish) lectures, focus on hands-on practice in class
   - *not all critical, need-to-know content is in the lectures*
   - readings and reference materials are required
-  
+
 ::::: card-box
 ::: card-title
 More Info
@@ -162,17 +156,11 @@ More Info
 Everything you could ever want or need to know is on the [course site](airss-class.github.io).
 :::
 :::::
-  
 ::::::
-
-:::::::::::::::
-
-
+:::::::::
 
 ::: notes
-
 This course will not teach you computer science or statistics. I will deliberately skip and oversimplify concepts for the sake of getting to application! I'm doing this on purpose, but if you want the whole picture the readings and resources can fill you in (or ask me outside class).
-
 :::
 
 ## Preparing for Class
@@ -199,7 +187,7 @@ Reference Materials
 :::
 
 ::: card-body
-Open these before Tuesday's class so you know what they are, but no need to read them in full. These are the first place you turn if you have questions not answered in assigned readings or lecture. 
+Open these before Tuesday's class so you know what they are, but no need to read them in full. These are the first place you turn if you have questions not answered in assigned readings or lecture.
 :::
 :::::
 ::::::
@@ -218,19 +206,16 @@ Course announcements are posted to the Slack **#announcements** channel. You are
 :::::::::::::::
 
 ::: notes
-
 Reference: These are still "required" in the sense that you'll almost certainly need to use them to complete assignments. If a skill is covered in these materials, it's fair game for me to expect of you in your work.
 
-Announcements: I will often repeat these announcements on the website's schedule and/or in class, *but not always.* Turn on your Slack notifications, at least for this channel!!  I'm reasonable about this--I'm not going to post something on Monday night and get mad that you didn't see it in time for advanced prep before Tuesday morning. But I do expect you to be checking daily (again, channel-specific notifications are the way to go here), and if I do post last-minute announcements they will be for your benefit, not mine.
+Announcements: I will often repeat these announcements on the website's schedule and/or in class, *but not always.* Turn on your Slack notifications, at least for this channel!! I'm reasonable about this--I'm not going to post something on Monday night and get mad that you didn't see it in time for advanced prep before Tuesday morning. But I do expect you to be checking daily (again, channel-specific notifications are the way to go here), and if I do post last-minute announcements they will be for your benefit, not mine.
 
 We will not use Canvas announcements.
-
 :::
 
 ## Grading Overview
 
-You show specific skills in each of 4 skills domains within drafts of your project.
-Each is rated [Emerging]{.keyword}, [Proficient]{.keyword}, or [Strong]{.keyword}:
+You show specific skills in each of 4 skills domains within drafts of your project. Each is rated [Emerging]{.keyword}, [Proficient]{.keyword}, or [Strong]{.keyword}:
 
 1.  Programming & Data Manipulation
 2.  Data Preparation
@@ -238,22 +223,20 @@ Each is rated [Emerging]{.keyword}, [Proficient]{.keyword}, or [Strong]{.keyword
 4.  Statistical Analysis
 
 ::: notes
-
 All assignments in this course build toward a single integrated data analysis. At the start of the quarter, students will choose to work with either a course dataset provided by the instructor or their own research data (subject to instructor approval). Every assignment uses this same dataset to build toward a final data project submission.
 
 Students receive feedback on iterative work in 3 milestone submissions (2 required; 1 optional), then submit a final project integrating all work. Each submission is assessed on four skill domains, with the final project additionally assessed for coherence and synthesis. Each submission must be accompanied by a self-assessment of the work based on the skill domain rubrics.
 
 Final course grades are determined by three components: (1) domain ratings across the four assessed skill domains, (2) a holistic assessment of the final integrated data project as a coherent analysis, and (3) course engagement.
-
 :::
 
-## Project -> Domain -> Skill
+## Project -\> Domain -\> Skill
 
 - Project ("Milestone" submissions)
   - No E/P/S rating
   - Milestone drafts set and improve domain ratings
   - Final submission includes a holistic element
-  - No domains are graded if submission is missing required components 
+  - No domains are graded if submission is missing required components
 - Domain
   - Rated E/P/S based on summed ratings of domain's 4-5 skills
   - Each milestone can increase (never decrease) a domain rating
@@ -261,43 +244,39 @@ Final course grades are determined by three components: (1) domain ratings acros
 - Skill
   - Rated E/P/S based on specific rubric criteria
   - Skills are evaluated based on what is contained *in that submission*
-  
+
 View the full rubric for all skills and domains [here](https://airss-class.github.io/syllabus/rubrics.html).
 
 ## Course Grades
 
 Final course grades are assigned in 3 steps:
 
-1. Base grade tier is determined by your highest domain ratings; maximum A-
-2. Final project holistic assessment may add 1/3 letter grade (e.g., B+ -> A-)
-3. Course engagement may add or subtract 1/3 letter grade
+1.  Base grade tier is determined by your highest domain ratings; maximum A-
+2.  Final project holistic assessment may add 1/3 letter grade (e.g., B+ -\> A-)
+3.  Course engagement may add or subtract 1/3 letter grade
 
 View the full assessment and grading policy [here](https://airss-class.github.io/syllabus/assessment.html).
 
 ::: callout-warning
-
 To receive an A in the course, students must demonstrate strong engagement and/or a cohesive final project holistic assessment. Demonstrating skills in all four domains--*even with all Strong ratings*--is necessary but not sufficient for an A.
 
 Proficiency across the board without a positive project holistic or strong course engagement meets minimum expectations and earns a B.
 :::
 
 ::: notes
-
-1. Final project holistic is graded generously. If you put in a good faith effort you will probably get this. This can't hurt your grade, only help.
-2. Course engagement evaluated by self-assessment and (positive) peer recognition. This will be positive or neutral in almost all cases. A -1/3 grade only happens if you're actively *dis*engaged, like missing an excessive amount of class, not participating in group activities, being disrespectful, over-reliance on AI, etc.
+1.  Final project holistic is graded generously. If you put in a good faith effort you will probably get this. This can't hurt your grade, only help.
+2.  Course engagement evaluated by self-assessment and (positive) peer recognition. This will be positive or neutral in almost all cases. A -1/3 grade only happens if you're actively *dis*engaged, like missing an excessive amount of class, not participating in group activities, being disrespectful, over-reliance on AI, etc.
 
 Some examples of strong engagement include:
 
-    Consistent and honest self-assessment submissions
-    Active participation in-class workshops
-    Participating on the Slack
-    Attending office hours
-    Helping peers troubleshoot code
-    Independent learning on course topics beyond what is covered in class
+- Consistent and honest self-assessment submissions
+- Active participation in-class workshops
+- Participating on the Slack
+- Attending office hours
+- Helping peers troubleshoot code
+- Independent learning on course topics beyond what is covered in class
 
 Treating the class as low-priority, putting in a lack of effort, or not participating much in class or on Slack will typically result no engagement grade adjustment in any direction.
-
-
 :::
 
 ## Project Milestones
@@ -307,15 +286,14 @@ Treating the class as low-priority, putting in a lack of effort, or not particip
 - M3 is optional
 - Failing to submit M1, M2, or the final will cap your course grade at a B
 
-| Submission                              | Due             |
-|-----------------------------------------|-----------------|
-| Milestone 1                             | **Wed Wk 4, Jan 27** (Wk4) |
-| Milestone 2                             | **Wed Wk 7, Feb 17** (Wk7) |
-| Milestone 3 *(optional, feedback only)* | **Fri Wk 9, Feb 26** (Wk9) |
+| Submission                              | Due                         |
+|-----------------------------------------|-----------------------------|
+| Milestone 1                             | **Wed Wk 4, Jan 27** (Wk4)  |
+| Milestone 2                             | **Wed Wk 7, Feb 17** (Wk7)  |
+| Milestone 3 *(optional, feedback only)* | **Fri Wk 9, Feb 26** (Wk9)  |
 | Final project                           | **Wed Wk, Mar 10** (Finals) |
 
 ::: notes
-
 - Domains are assessed when you submit in-progress drafts of your project (aka "Milestone") and in the final project due during finals week.
 - Use ratings and feedback on each milestone to improve domain ratings in the next submission
 - Domain ratings for the course are always the highest you earn across all submissions (not necessarily the most recent)
@@ -327,7 +305,7 @@ Milestones 1 and 2 have an automatic 48-hour extension. Details are on the asses
 M3 has a hard deadline. It is optional
 :::
 
-## Your project data
+## Project Data
 
 ::::::::::: columns
 :::::: {.column width="50%"}
@@ -355,36 +333,63 @@ Strongly encouraged! Use existing data to make progress on an ongoing project. S
 ::::::
 :::::::::::
 
-
 ::: {.callout-warning .large}
-
 You are responsible for confirming that there are no IRB or privacy restrictions that would prevent you from using the dataset for this class.
-
 :::
 
 Read more about selecting your dataset [here]().
 
 ::: notes
-
 <!-- TODO: Add data selection doc to student hub or site and link here. -->
 
 My approval is ONLY about whether the data are suitable for this class. My approval assumes you have permission from the data owner and all involved to use the data in a classroom context.
-
 :::
 
+## Academic Integrity & AI
 
-## AI policy: the hard limits
+::::: columns
+
+:::: {.column width="50%"}
 
 ::: {.callout-caution .large}
-You may use AI **only to generate code you understand and can explain.**
+
+## Machines
+
+"Using AI" means any kind of LLM (e.g., Claude, ChatGPT, Copilot) or LLM-powered system (e.g., Grammarly, Posit Assistant, translators) to generate or modify textual content of any kind.
+
+1. You [may not]{.critical} use AI for anything other than code (e.g., README, code comments, narrative, assessments, disclosures). 
+2. You [may not]{.critical} use AI to produce code that you do not understand or cannot explain.
+3. You [may not]{.critical} use AI in any in-class activities.
+4. You [must]{.keyword} disclose all AI use in each submission's disclosure statement.
+
 :::
 
-- [No AI]{.critical} for anything written: README, code comments, narrative, assessments, disclosure
-- [No AI]{.critical} in any in-class activity
-- [Disclose]{.keyword} any AI use with every submission
+::::
+
+:::: {.column width="50%"}
+
+::: {.callout-note .large}
+
+## Humans
+
+Collaboration with classmates and use of external, human-produced resources is encouraged!
+
+1. You [may]{.keyword} work with peers to develop your project in both concept and code.
+2. You [may]{.keyword} use code snippets *that you understand* from resources that exist for that purpose (e.g., StackOverflow, R Cookbook).
+3. You [may not]{.critical} submit identical or near-identical work as a classmate.
+4. You [may not]{.critical} submit any code you cannot explain and reproduce.
+5. You [must]{.keyword} disclose collaborators and cite resources in each submission's disclosure statement.
+
+:::
+
+::::
+
+:::::
+
+Read the full academic integrity policy [here](https://airss-class.github.io/syllabus/policies.html#academic-integrity).
 
 ::: notes
-Full policy is on the site. On "code comments": most LLMs will generate comments together with code. You can and should use those comments to make sure you understand what each line of generated code is doing, but in your submissions you should replace them with comments written in your own words. Hit these four points and move on. Frame it positively: the goal is that you can explain every line you submit.
+Full policy is on the site. On "code comments": most LLMs will generate comments together with code. You can and should use those comments to make sure you understand what each line of generated code is doing, but in your submissions you should replace them with comments written in your own words. 
 :::
 
 ## Communication
@@ -393,14 +398,20 @@ Full policy is on the site. On "code comments": most LLMs will generate comments
 | Where | What for |
 |------------------------------------|------------------------------------|
 | **Slack** | most communication; use the right channel (**#setup-help** for install problems) |
-| **Email** | private matters (expect a reply in about 2 days) |
-| **Office hours** | Tuesdays 11am-1pm, by appointment (sign-up link on the course site) |
+| **Email** | private matters (expect a reply in 1-2 days) |
+| **Office hours** | Tuesdays 11am-1pm, by appointment ([sign-up here](https://calendar.app.google/GGVyU2of4sojwfqz6)) |
+:::
+
+::: notes
+
+Do not DM me on Slack. Email me with anything you need to communicate directly with me about.
+
 :::
 
 ## Questions?
 
 ::: notes
-End of tour, \~9:48. Answer 1-2 questions; push anything long to Slack.
+
 :::
 
 # Setup check
@@ -408,55 +419,322 @@ End of tour, \~9:48. Answer 1-2 questions; push anything long to Slack.
 ## Your Turn: run the setup check {.your-turn-slide}
 
 :::: {.callout-tip .your-turn .icon-keyboard}
-## Your Turn (5 minutes)
+## Setup Check
+
+Once you have completed all the steps in the Setup Guide, running this script will confirm you have everything you need to continue.
 
 ::: nonincremental
-1.  Open `setup-check.R` in RStudio
-2.  Click **Source**
-3.  Read the results: every line should say **PASS**
+1.  Go to the class GitHub org: [github.com/airss-class](github.com/airss-class)
+2.  Download the `setup-check.R` script from the `student-hub` repo (alt: clone the repo).
+3.  Open `setup-check.R` in RStudio
+4.  Click **Source** in the top right of the editor
+5.  Read the results printed to the console. Every line should say **PASS**
 
-Help each other. If you're stuck, raise your hand.
+Help each other. If you're stuck, raise your hand. If you still have a problem after class is over, ask it on the #setup-help Slack
 :::
 ::::
 
 ::: notes
-9:48-9:56. Circulate. Students who can't pass keep following along on a neighbor's screen. Go to them during the next Your Turn. Common failures: Git not found, no token, Quarto missing, old R. Remind them #setup-help is the place for follow-up.
+
 :::
 
-# RStudio and R objects
+# Getting Started with R
 
-## R vs. RStudio
+## The Tools
 
-::::::::::: columns
-:::::: {.column width="50%"}
-::::: card-box
-::: card-title
+::: {.columns}
+::: {.column width="25%"}
+::: contained-box
+::: box-icon
+![](../../images/templates/icon-1.png)
+:::
+::: box-title
 R
 :::
-
-::: card-body
-The **language** and the engine that runs your code.
+::: box-content
+The **language** and the engine that runs your code
 :::
-:::::
-::::::
+:::
+:::
 
-:::::: {.column width="50%"}
-::::: {.card-box .card-alt1}
-::: card-title
+::: {.column width="25%"}
+::: {.contained-box .accent1}
+::: box-icon
+![](../../images/templates/icon-2.png)
+:::
+::: box-title
 RStudio
 :::
-
-::: card-body
-The **workspace** you use to write code, see results, and manage files. It talks to R for you.
+::: box-content
+The **workspace** you use to write code, see results, and manage files
 :::
-:::::
-::::::
-:::::::::::
+:::
+:::
+
+::: {.column width="25%"}
+::: contained-box
+::: box-icon
+![](../../images/templates/icon-3.png)
+:::
+::: box-title
+Markdown
+:::
+::: box-content
+A system for creating formatted text using a plain-text editor
+:::
+:::
+:::
+
+::: {.column width="25%"}
+::: {.contained-box .accent1}
+::: box-icon
+![](../../images/templates/icon-4.png)
+:::
+::: box-title
+Quarto
+:::
+::: box-content
+A scientific and technical publishing system built on Pandoc
+:::
+:::
+:::
+:::
+
+
+## R {.no-autofragment}
+
+::: {#r-logo style="position: absolute; top: -1em; right: 4em; height: 4em;"}
+
+![](https://www.r-project.org/logo/Rlogo.png){style="height: 2em;"}
+
+:::
+
+::: row
+
+::: col-5
+
+[R]{.critical} is a programming language and computing environment.
+
+::: nonincremental
+- Developed for statistics and data science
+- Open source and free
+- Can be run from command line or basic console
+:::
+
+:::
+
+::: {.col-7 style="margin-top: -3em;"}
+
+![](../images/screenshots/r-nostudio.png)
+:::
+:::
+
+## RStudio {.no-autofragment}
+
+::: {#rstudio-logo style="position: absolute; top: -1em; right: 4em; height: 4em;"}
+
+![](../images/icons/RStudio-Logo-Flat.png){style="height: 2em;"}
+
+
+:::
+
+::: row
+
+::: col-5
+
+
+[RStudio]{.critical} is an Integrated Development Environment (IDE) for R.
+
+::: nonincremental
+-   Provides a user-friendly interface
+-   Enhances productivity with:
+    - Syntax highlighting
+    - Code completion
+    - Project management
+    - Integrated help
+    - Plot viewing
+    - Package management
+    - Git integration
+:::
+
+:::
+
+::: {.col-7 style="margin-top: 0em;"}
+
+
+```{r}
+# Assign a string to a variable
+rstudio_is_cool <- paste("R", "and", "RStudio", "work", "together!")
+
+# Print the variable
+rstudio_is_cool
+```
+
+
+:::
+:::
+
+![](../images/screenshots/r-rstudio.png){style="position: absolute; right: 0; left: 0; top: 0; bottom: 0; margin-inline: auto; z-index: 99;" .fragment}
 
 ::: notes
-9:56. Analogy: R is the engine, RStudio is the dashboard. Keep it to 30 seconds. Live-code from session-01-live.R (in the student folder) for the next several slides: about 8 minutes of demo and 5 minutes of Your Turn.
+R is the underlying programming language and statistical computing environment. You can run R from the command line or basic R console, but it's quite painful.
+
+RStudio is an IDE - an Integrated Development Environment - that makes working with R much more pleasant and productive. It provides:
+- Syntax highlighting
+- Code completion
+- Project management
+- Integrated help
+- Plot viewing
+- Package management
+- Git integration
+- And much more
+
+- Think of it like the difference between:
+  - A recipe (R) vs. a fully equipped kitchen (RStudio)
+  - A text file (R) vs. Microsoft Word (RStudio)
+  - Raw ingredients (R) vs. a meal prep service (RStudio)
+  
+RStudio is designed for R, with limited functionality for other languages.
+If you're already using another IDE for python or another language, there are IDEs that support R as well.
+R has a very different target audience (statisticians, data scientists) compared to general-purpose IDEs (software developers), so while these other IDEs can get the work done, they don't have the same level of integration and ease of use for R-specific tasks. 
+
+RSTUDIO IS THE DE FACTO STANDARD IDE FOR R PROGRAMMING. Even if you settle on an alternative preferred IDE, you should still be very familiar with RStudio.
+  
 :::
 
+
+## Markdown {.no-autofragment}
+
+::: {#markdown-logo style="position: absolute; top: -1em; right: 4em; height: 4em;"}
+
+![](https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg){style="height: 2em;"}
+
+:::
+
+::: row
+
+::: col-5
+
+[Markdown]{.critical} is a lightweight markup language for creating formatted text using a plain-text editor.
+
+-   Easy to read, write, and convert to rich text formats
+-   Widely used in documentation, blogging, and collaborative platforms
+-   Comes in "flavors" building on each other
+
+::: {.nonincremental .fragment style="font-size: .9em; "}
+1. Standard Markdown
+    1. GitHub Flavored Markdown (used by READMEs on GitHub)
+    2. Pandoc Markdown
+        1. R Markdown
+        2. Quarto (aka R Markdown 2.0)
+        3. many more
+    3. [many, *many* more](https://benjaminhoegh.github.io/markdown-flavor-database/table)
+
+:::
+
+:::
+
+::: {.col-7}
+
+```{.markdown}
+# This is a header
+
+## This is a subheader
+
+-   This is a bullet point
+-   And another
+    -   **This one is bold.**
+    -   _This one is italicized._
+
+This text has a [link](https://pandoc.org/) and an image:
+![Image caption](https://pandoc.org/pandoc-cartoon.svgz)
+
+```
+
+![](../images/screenshots/markdown.png){style="position: absolute; right: 0; left: 0; top: 0; bottom: 0; height: 200%; margin-inline: auto; z-index: 99;" .fragment}
+
+:::
+
+:::
+
+
+
+## Quarto {.no-autofragment}
+
+::: {#quarto-logo style="position: absolute; top: -1em; right: 4em; height: 4em;"}
+![](../images/icons/quarto.png){style="height: 2em;"}
+:::
+::: row
+::: col-5
+
+[Quarto]{.critical} is an open-source scientific and technical publishing system built on Pandoc.
+
+- Supports multiple programming languages (R, Python, Julia, etc.)
+- Enables creation of dynamic documents, presentations, websites, and reports
+- Integrates with RStudio IDE for seamless workflow
+
+:::
+
+::: col-7
+
+```{r}
+# Assign a string to a variable
+quarto_is_cool <- paste("Quarto", "is", "cool!")
+
+# Print the variable
+quarto_is_cool
+```
+
+
+
+![](../images/screenshots/quarto-rstudio.png){style="position: absolute; right: 0; left: 0; top: 0; bottom: 0; height: 200%; margin-inline: auto; z-index: 99;" .fragment}
+
+:::
+
+:::
+
+::: notes
+
+Created by Posit, makers of RStudio
+"next generation" of R Markdown
+Q can do anything Rmd can do, so all existing Rmd work can (theoretically) transfer to qmd notebooks and retain full functionality
+Works with R, python, Julia, and observable javascript
+Built on systems of complex and flexible YAML headers
+Publish documents (what we call manuscripts) and also:
+websites, manuscripts, interactive dashboards, presentations, and more
+Optionally uses extensions (like apaquarto) for additional customization and functionality
+
+:::
+
+
+# RStudio Interface
+
+## Pane Layout 
+
+:::: row
+::: col-4
+
+1. **Top Left**: Source pane (your scripts and documents)
+2. **Top Right**: Environment, History
+3. **Bottom Left**: Console, Terminal, Background Jobs
+4. **Bottom Right**: Files, Plots, Help, Viewer
+
+:::
+
+::: col-8
+
+![](https://docs.posit.co/ide/user/ide/guide/ui/images/rstudio-panes-labeled.png){style="margin-top: -2em;"}
+
+:::
+::::
+
+::: notes
+- The layout is customizable, but this default works well for most people
+- Each pane can contain multiple tabs
+- You can resize panes by dragging the borders
+- You can minimize/maximize panes
+- The layout will make more sense as we start using each component
+:::
 ## RStudio's panes
 
 :::::: columns

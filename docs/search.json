@@ -550,21 +550,21 @@
     "href": "slides/session-01.html#communication",
     "title": "Welcome & Getting Started",
     "section": "Communication",
-    "text": "Communication\n\n\n\n\n\n\n\nWhere\nWhat for\n\n\n\n\nSlack\nmost communication; use the right channel (#setup-help for install problems)\n\n\nEmail\nprivate matters (expect a reply in about 2 days)\n\n\nOffice hours\nTuesdays 11am-1pm, by appointment (sign-up link on the course site)"
+    "text": "Communication\n\n\n\nWhere\nWhat for\n\n\n\n\nSlack\nmost communication; use the right channel (#setup-help for install problems)\n\n\nEmail\nprivate matters (expect a reply in 1-2 days)\n\n\nOffice hours\nTuesdays 11am-1pm, by appointment (sign-up here)\n\n\n\n\nDo not DM me on Slack. Email me with anything you need to communicate directly with me about."
   },
   {
     "objectID": "slides/session-01.html#questions",
     "href": "slides/session-01.html#questions",
     "title": "Welcome & Getting Started",
     "section": "Questions?",
-    "text": "Questions?\n\nEnd of tour, ~9:48. Answer 1-2 questions; push anything long to Slack."
+    "text": "Questions?"
   },
   {
     "objectID": "slides/session-01.html#your-turn-run-the-setup-check",
     "href": "slides/session-01.html#your-turn-run-the-setup-check",
     "title": "Welcome & Getting Started",
     "section": "Your Turn: run the setup check",
-    "text": "Your Turn: run the setup check\n\n\n\n\n\n\n\nYour Turn (5 minutes)\n\n\n\nOpen setup-check.R in RStudio\nClick Source\nRead the results: every line should say PASS\n\nHelp each other. If you’re stuck, raise your hand.\n\n\n\n\n\n9:48-9:56. Circulate. Students who can’t pass keep following along on a neighbor’s screen. Go to them during the next Your Turn. Common failures: Git not found, no token, Quarto missing, old R. Remind them #setup-help is the place for follow-up."
+    "text": "Your Turn: run the setup check\n\n\n\n\n\n\n\nSetup Check\n\n\nOnce you have completed all the steps in the Setup Guide, running this script will confirm you have everything you need to continue.\n\nGo to the class GitHub org: github.com/airss-class\nDownload the setup-check.R script from the student-hub repo (alt: clone the repo).\nOpen setup-check.R in RStudio\nClick Source in the top right of the editor\nRead the results printed to the console. Every line should say PASS\n\nHelp each other. If you’re stuck, raise your hand. If you still have a problem after class is over, ask it on the #setup-help Slack"
   },
   {
     "objectID": "slides/session-01.html#r-vs.-rstudio",
@@ -1019,7 +1019,7 @@
     "href": "slides/session-01.html#course-grades",
     "title": "Welcome & Getting Started",
     "section": "Course Grades",
-    "text": "Course Grades\nFinal course grades are assigned in 3 steps:\n\nBase grade tier is determined by your highest domain ratings; maximum A-\nFinal project holistic assessment may add 1/3 letter grade (e.g., B+ -&gt; A-)\nCourse engagement may add or subtract 1/3 letter grade\n\nView the full assessment and grading policy here.\n\n\n\n\n\n\nWarning\n\n\nTo receive an A in the course, students must demonstrate strong engagement and/or a cohesive final project holistic assessment. Demonstrating skills in all four domains–even with all Strong ratings–is necessary but not sufficient for an A.\nProficiency across the board without a positive project holistic or strong course engagement meets minimum expectations and earns a B.\n\n\n\n\n\nFinal project holistic is graded generously. If you put in a good faith effort you will probably get this. This can’t hurt your grade, only help.\nCourse engagement evaluated by self-assessment and (positive) peer recognition. This will be positive or neutral in almost all cases. A -1/3 grade only happens if you’re actively disengaged, like missing an excessive amount of class, not participating in group activities, being disrespectful, over-reliance on AI, etc.\n\nSome examples of strong engagement include:\nConsistent and honest self-assessment submissions\nActive participation in-class workshops\nParticipating on the Slack\nAttending office hours\nHelping peers troubleshoot code\nIndependent learning on course topics beyond what is covered in class\nTreating the class as low-priority, putting in a lack of effort, or not participating much in class or on Slack will typically result no engagement grade adjustment in any direction."
+    "text": "Course Grades\nFinal course grades are assigned in 3 steps:\n\nBase grade tier is determined by your highest domain ratings; maximum A-\nFinal project holistic assessment may add 1/3 letter grade (e.g., B+ -&gt; A-)\nCourse engagement may add or subtract 1/3 letter grade\n\nView the full assessment and grading policy here.\n\n\n\n\n\n\nWarning\n\n\nTo receive an A in the course, students must demonstrate strong engagement and/or a cohesive final project holistic assessment. Demonstrating skills in all four domains–even with all Strong ratings–is necessary but not sufficient for an A.\nProficiency across the board without a positive project holistic or strong course engagement meets minimum expectations and earns a B.\n\n\n\n\n\nFinal project holistic is graded generously. If you put in a good faith effort you will probably get this. This can’t hurt your grade, only help.\nCourse engagement evaluated by self-assessment and (positive) peer recognition. This will be positive or neutral in almost all cases. A -1/3 grade only happens if you’re actively disengaged, like missing an excessive amount of class, not participating in group activities, being disrespectful, over-reliance on AI, etc.\n\nSome examples of strong engagement include:\n\nConsistent and honest self-assessment submissions\nActive participation in-class workshops\nParticipating on the Slack\nAttending office hours\nHelping peers troubleshoot code\nIndependent learning on course topics beyond what is covered in class\n\nTreating the class as low-priority, putting in a lack of effort, or not participating much in class or on Slack will typically result no engagement grade adjustment in any direction."
   },
   {
     "objectID": "slides/session-01.html#project-milestones",
@@ -1027,5 +1027,61 @@
     "title": "Welcome & Getting Started",
     "section": "Project Milestones",
     "text": "Project Milestones\n\nDomains assessed on drafts and final submission\nUse milestone feedback to improve domain ratings in the next submission\nM3 is optional\nFailing to submit M1, M2, or the final will cap your course grade at a B\n\n\n\n\n\n\n\n\nSubmission\nDue\n\n\n\n\nMilestone 1\nWed Wk 4, Jan 27 (Wk4)\n\n\nMilestone 2\nWed Wk 7, Feb 17 (Wk7)\n\n\nMilestone 3 (optional, feedback only)\nFri Wk 9, Feb 26 (Wk9)\n\n\nFinal project\nWed Wk, Mar 10 (Finals)\n\n\n\n\n\nDomains are assessed when you submit in-progress drafts of your project (aka “Milestone”) and in the final project due during finals week.\nUse ratings and feedback on each milestone to improve domain ratings in the next submission\nDomain ratings for the course are always the highest you earn across all submissions (not necessarily the most recent)\nFailing to submit M1, M2, or the final will cap your course grade at a B\nM3 is optional and ungraded, it’s just a last chance for revisions before final submission\n\nMilestones 1 and 2 have an automatic 48-hour extension. Details are on the assessment page and in the assignment documents.\nM3 has a hard deadline. It is optional"
+  },
+  {
+    "objectID": "slides/session-01.html#project-data",
+    "href": "slides/session-01.html#project-data",
+    "title": "Welcome & Getting Started",
+    "section": "Project Data",
+    "text": "Project Data\n\n\n\n\nCourse Data\n\n\nA prepared subset of a real survey of emerging adults (EAMMi2). Designed to be well-suited for this class, but may not be interesting to you.\n\n\n\n\n\nYour Data\n\n\nStrongly encouraged! Use existing data to make progress on an ongoing project. Send me a short description by this Friday, January 8 so I can confirm it is suitable.\n\n\n\n\n\n\n\n\n\n\nWarning\n\n\nYou are responsible for confirming that there are no IRB or privacy restrictions that would prevent you from using the dataset for this class.\n\n\n\n\nRead more about selecting your dataset here.\n\n\nMy approval is ONLY about whether the data are suitable for this class. My approval assumes you have permission from the data owner and all involved to use the data in a classroom context."
+  },
+  {
+    "objectID": "slides/session-01.html#academic-integrity-ai",
+    "href": "slides/session-01.html#academic-integrity-ai",
+    "title": "Welcome & Getting Started",
+    "section": "Academic Integrity & AI",
+    "text": "Academic Integrity & AI\n\n\n\n\n\n\n\n\n\nMachines\n\n\n“Using AI” means any kind of LLM (e.g., Claude, ChatGPT, Copilot) or LLM-powered system (e.g., Grammarly, Posit Assistant, translators) to generate or modify textual content of any kind.\n\nYou may not use AI for anything other than code (e.g., README, code comments, narrative, assessments, disclosures).\nYou may not use AI to produce code that you do not understand or cannot explain.\nYou may not use AI in any in-class activities.\nYou must disclose all AI use in each submission’s disclosure statement.\n\n\n\n\n\n\n\n\n\n\n\n\n\nHumans\n\n\nCollaboration with classmates and use of external, human-produced resources is encouraged!\n\nYou may work with peers to develop your project in both concept and code.\nYou may use code snippets that you understand from resources that exist for that purpose (e.g., StackOverflow, R Cookbook).\nYou may not submit identical or near-identical work as a classmate.\nYou may not submit any code you cannot explain and reproduce.\nYou must disclose collaborators and cite resources in each submission’s disclosure statement.\n\n\n\n\n\n\nRead the full academic integrity policy here.\n\nFull policy is on the site. On “code comments”: most LLMs will generate comments together with code. You can and should use those comments to make sure you understand what each line of generated code is doing, but in your submissions you should replace them with comments written in your own words."
+  },
+  {
+    "objectID": "slides/session-01.html#markdown",
+    "href": "slides/session-01.html#markdown",
+    "title": "Welcome & Getting Started",
+    "section": "Markdown",
+    "text": "Markdown\n\n\n\n\n\nMarkdown is a lightweight markup language for creating formatted text using a plain-text editor.\n\nEasy to read, write, and convert to rich text formats\nWidely used in documentation, blogging, and collaborative platforms\nComes in “flavors” building on each other\n\n\n\nStandard Markdown\n\nGitHub Flavored Markdown (used by READMEs on GitHub)\nPandoc Markdown\n\nR Markdown\nQuarto (aka R Markdown 2.0)\nmany more\n\nmany, many more\n\n\n\n\n\n# This is a header\n\n## This is a subheader\n\n-   This is a bullet point\n-   And another\n    -   **This one is bold.**\n    -   _This one is italicized._\n\nThis text has a [link](https://pandoc.org/) and an image:\n![Image caption](https://pandoc.org/pandoc-cartoon.svgz)"
+  },
+  {
+    "objectID": "slides/session-01.html#r",
+    "href": "slides/session-01.html#r",
+    "title": "Welcome & Getting Started",
+    "section": "R",
+    "text": "R\n\n\n\n\n\nR is a programming language and computing environment.\n\nDeveloped for statistics and data science\nOpen source and free\nCan be run from command line or basic console"
+  },
+  {
+    "objectID": "slides/session-01.html#rstudio",
+    "href": "slides/session-01.html#rstudio",
+    "title": "Welcome & Getting Started",
+    "section": "RStudio",
+    "text": "RStudio\n\n\n\n\n\nRStudio is an Integrated Development Environment (IDE) for R.\n\nProvides a user-friendly interface\nEnhances productivity with:\n\nSyntax highlighting\nCode completion\nProject management\nIntegrated help\nPlot viewing\nPackage management\nGit integration\n\n\n\n\n\n# Assign a string to a variable\nrstudio_is_cool &lt;- paste(\"R\", \"and\", \"RStudio\", \"work\", \"together!\")\n\n# Print the variable\nrstudio_is_cool\n\n\n\n[1] \"R and RStudio work together!\"\n\n\n\n\n\n\nR is the underlying programming language and statistical computing environment. You can run R from the command line or basic R console, but it’s quite painful.\nRStudio is an IDE - an Integrated Development Environment - that makes working with R much more pleasant and productive. It provides: - Syntax highlighting - Code completion - Project management - Integrated help - Plot viewing - Package management - Git integration - And much more\n\nThink of it like the difference between:\n\nA recipe (R) vs. a fully equipped kitchen (RStudio)\nA text file (R) vs. Microsoft Word (RStudio)\nRaw ingredients (R) vs. a meal prep service (RStudio)\n\n\nRStudio is designed for R, with limited functionality for other languages. If you’re already using another IDE for python or another language, there are IDEs that support R as well. R has a very different target audience (statisticians, data scientists) compared to general-purpose IDEs (software developers), so while these other IDEs can get the work done, they don’t have the same level of integration and ease of use for R-specific tasks.\nRSTUDIO IS THE DE FACTO STANDARD IDE FOR R PROGRAMMING. Even if you settle on an alternative preferred IDE, you should still be very familiar with RStudio."
+  },
+  {
+    "objectID": "slides/session-01.html#quarto",
+    "href": "slides/session-01.html#quarto",
+    "title": "Welcome & Getting Started",
+    "section": "Quarto",
+    "text": "Quarto\n\n\n\n\n\nQuarto is an open-source scientific and technical publishing system built on Pandoc.\n\nSupports multiple programming languages (R, Python, Julia, etc.)\nEnables creation of dynamic documents, presentations, websites, and reports\nIntegrates with RStudio IDE for seamless workflow\n\n\n\n\n# Assign a string to a variable\nquarto_is_cool &lt;- paste(\"Quarto\", \"is\", \"cool!\")\n\n# Print the variable\nquarto_is_cool\n\n\n\n[1] \"Quarto is cool!\"\n\n\n\n\n\n\nCreated by Posit, makers of RStudio “next generation” of R Markdown Q can do anything Rmd can do, so all existing Rmd work can (theoretically) transfer to qmd notebooks and retain full functionality Works with R, python, Julia, and observable javascript Built on systems of complex and flexible YAML headers Publish documents (what we call manuscripts) and also: websites, manuscripts, interactive dashboards, presentations, and more Optionally uses extensions (like apaquarto) for additional customization and functionality"
+  },
+  {
+    "objectID": "slides/session-01.html#pane-layout",
+    "href": "slides/session-01.html#pane-layout",
+    "title": "Welcome & Getting Started",
+    "section": "Pane Layout",
+    "text": "Pane Layout\n\n\n\nTop Left: Source pane (your scripts and documents)\nTop Right: Environment, History\nBottom Left: Console, Terminal, Background Jobs\nBottom Right: Files, Plots, Help, Viewer\n\n\n\n\n\n\n\n\nThe layout is customizable, but this default works well for most people\nEach pane can contain multiple tabs\nYou can resize panes by dragging the borders\nYou can minimize/maximize panes\nThe layout will make more sense as we start using each component"
+  },
+  {
+    "objectID": "slides/session-01.html#the-tools",
+    "href": "slides/session-01.html#the-tools",
+    "title": "Welcome & Getting Started",
+    "section": "The Tools",
+    "text": "The Tools\n\n\n\n\n\n\n\nR\n\n\nThe language and the engine that runs your code\n\n\n\n\n\n\n\n\nRStudio\n\n\nThe workspace you use to write code, see results, and manage files\n\n\n\n\n\n\n\n\nMarkdown\n\n\nA system for creating formatted text using a plain-text editor\n\n\n\n\n\n\n\n\nQuarto\n\n\nA scientific and technical publishing system built on Pandoc"
   }
 ]
