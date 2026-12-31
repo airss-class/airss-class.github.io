@@ -55,7 +55,11 @@ Workshop (your turn)
 :::
 
 ::: box-content
-Every **Your Turn** slide means you are directly interacting with R on your laptop. This could be following along with me in a demo, working independently, or (most of the time) working with your group. This includes short guided activities and time to work on your projects.
+Every **Your Turn** slide means you are directly interacting with R on your laptop. 
+
+This could be following along with me in a demo, working independently, or (most of the time) working with your group. 
+
+This includes short guided activities and time to work on your projects.
 :::
 :::::
 ::::::
@@ -288,10 +292,10 @@ Treating the class as low-priority, putting in a lack of effort, or not particip
 
 | Submission                              | Due                         |
 |-----------------------------------------|-----------------------------|
-| Milestone 1                             | **Wed Wk 4, Jan 27** (Wk4)  |
-| Milestone 2                             | **Wed Wk 7, Feb 17** (Wk7)  |
-| Milestone 3 *(optional, feedback only)* | **Fri Wk 9, Feb 26** (Wk9)  |
-| Final project                           | **Wed Wk, Mar 10** (Finals) |
+| Milestone 1                             | **Wed, Jan 27** (Wk4)  |
+| Milestone 2                             | **Wed, Feb 17** (Wk7)  |
+| Milestone 3 *(optional, feedback only)* | **Fri, Feb 26** (Wk8)  |
+| Final project                           | **Wed Mar 10** (Finals) |
 
 ::: notes
 - Domains are assessed when you submit in-progress drafts of your project (aka "Milestone") and in the final project due during finals week.
@@ -347,49 +351,39 @@ My approval is ONLY about whether the data are suitable for this class. My appro
 
 ## Academic Integrity & AI
 
-::::: columns
-
+::::::: columns
 :::: {.column width="50%"}
-
 ::: {.callout-caution .large}
-
 ## Machines
 
 "Using AI" means any kind of LLM (e.g., Claude, ChatGPT, Copilot) or LLM-powered system (e.g., Grammarly, Posit Assistant, translators) to generate or modify textual content of any kind.
 
-1. You [may not]{.critical} use AI for anything other than code (e.g., README, code comments, narrative, assessments, disclosures). 
-2. You [may not]{.critical} use AI to produce code that you do not understand or cannot explain.
-3. You [may not]{.critical} use AI in any in-class activities.
-4. You [must]{.keyword} disclose all AI use in each submission's disclosure statement.
-
+1.  You [may not]{.critical} use AI for anything other than code (e.g., README, code comments, narrative, assessments, disclosures).
+2.  You [may not]{.critical} use AI to produce code that you do not understand or cannot explain.
+3.  You [may not]{.critical} use AI in any in-class activities.
+4.  You [must]{.keyword} disclose all AI use in each submission's disclosure statement.
 :::
-
 ::::
 
 :::: {.column width="50%"}
-
 ::: {.callout-note .large}
-
 ## Humans
 
 Collaboration with classmates and use of external, human-produced resources is encouraged!
 
-1. You [may]{.keyword} work with peers to develop your project in both concept and code.
-2. You [may]{.keyword} use code snippets *that you understand* from resources that exist for that purpose (e.g., StackOverflow, R Cookbook).
-3. You [may not]{.critical} submit identical or near-identical work as a classmate.
-4. You [may not]{.critical} submit any code you cannot explain and reproduce.
-5. You [must]{.keyword} disclose collaborators and cite resources in each submission's disclosure statement.
-
+1.  You [may]{.keyword} work with peers to develop your project in both concept and code.
+2.  You [may]{.keyword} use code snippets *that you understand* from resources that exist for that purpose (e.g., StackOverflow, R Cookbook).
+3.  You [may not]{.critical} submit identical or near-identical work as a classmate.
+4.  You [may not]{.critical} submit any code you cannot explain and reproduce.
+5.  You [must]{.keyword} disclose collaborators and cite resources in each submission's disclosure statement.
 :::
-
 ::::
-
-:::::
+:::::::
 
 Read the full academic integrity policy [here](https://airss-class.github.io/syllabus/policies.html#academic-integrity).
 
 ::: notes
-Full policy is on the site. On "code comments": most LLMs will generate comments together with code. You can and should use those comments to make sure you understand what each line of generated code is doing, but in your submissions you should replace them with comments written in your own words. 
+Full policy is on the site. On "code comments": most LLMs will generate comments together with code. You can and should use those comments to make sure you understand what each line of generated code is doing, but in your submissions you should replace them with comments written in your own words.
 :::
 
 ## Communication
@@ -403,15 +397,12 @@ Full policy is on the site. On "code comments": most LLMs will generate comments
 :::
 
 ::: notes
-
 Do not DM me on Slack. Email me with anything you need to communicate directly with me about.
-
 :::
 
 ## Questions?
 
 ::: notes
-
 :::
 
 # Setup check
@@ -435,84 +426,86 @@ Help each other. If you're stuck, raise your hand. If you still have a problem a
 ::::
 
 ::: notes
-
 :::
 
 # Getting Started with R
 
 ## The Tools
 
-::: {.columns}
-::: {.column width="25%"}
-::: contained-box
+::::::::::::::::::::::: columns
+::::::: {.column width="25%"}
+:::::: contained-box
 ::: box-icon
 ![](../../images/templates/icon-1.png)
 :::
+
 ::: box-title
 R
 :::
+
 ::: box-content
 The **language** and the engine that runs your code
 :::
-:::
-:::
+::::::
+:::::::
 
-::: {.column width="25%"}
-::: {.contained-box .accent1}
+::::::: {.column width="25%"}
+:::::: {.contained-box .accent1}
 ::: box-icon
 ![](../../images/templates/icon-2.png)
 :::
+
 ::: box-title
 RStudio
 :::
+
 ::: box-content
 The **workspace** you use to write code, see results, and manage files
 :::
-:::
-:::
+::::::
+:::::::
 
-::: {.column width="25%"}
-::: contained-box
+::::::: {.column width="25%"}
+:::::: contained-box
 ::: box-icon
 ![](../../images/templates/icon-3.png)
 :::
+
 ::: box-title
 Markdown
 :::
+
 ::: box-content
 A system for creating formatted text using a plain-text editor
 :::
-:::
-:::
+::::::
+:::::::
 
-::: {.column width="25%"}
-::: {.contained-box .accent1}
+::::::: {.column width="25%"}
+:::::: {.contained-box .accent1}
 ::: box-icon
 ![](../../images/templates/icon-4.png)
 :::
+
 ::: box-title
 Quarto
 :::
+
 ::: box-content
 A scientific and technical publishing system built on Pandoc
 :::
-:::
-:::
-:::
+::::::
+:::::::
+:::::::::::::::::::::::
 
-
-## R {.no-autofragment}
+## More: R {.no-autofragment}
 
 ::: {#r-logo style="position: absolute; top: -1em; right: 4em; height: 4em;"}
-
 ![](https://www.r-project.org/logo/Rlogo.png){style="height: 2em;"}
-
 :::
 
-::: row
-
-::: col-5
-
+:::::: row
+:::: col-5
 [R]{.critical} is a programming language and computing environment.
 
 ::: nonincremental
@@ -520,49 +513,40 @@ A scientific and technical publishing system built on Pandoc
 - Open source and free
 - Can be run from command line or basic console
 :::
-
-:::
+::::
 
 ::: {.col-7 style="margin-top: -3em;"}
-
 ![](../images/screenshots/r-nostudio.png)
 :::
-:::
+::::::
 
-## RStudio {.no-autofragment}
+## More: RStudio {.no-autofragment}
 
 ::: {#rstudio-logo style="position: absolute; top: -1em; right: 4em; height: 4em;"}
-
 ![](../images/icons/RStudio-Logo-Flat.png){style="height: 2em;"}
-
-
 :::
 
-::: row
-
-::: col-5
-
-
+:::::: row
+:::: col-5
 [RStudio]{.critical} is an Integrated Development Environment (IDE) for R.
 
 ::: nonincremental
--   Provides a user-friendly interface
--   Enhances productivity with:
-    - Syntax highlighting
-    - Code completion
-    - Project management
-    - Integrated help
-    - Plot viewing
-    - Package management
-    - Git integration
+- Provides a user-friendly interface
+- Enhances productivity with:
+  - Syntax highlighting
+  - Code completion
+  - Project management
+  - Integrated help
+  - Plot viewing
+  - Package management
+  - Git integration
 :::
-
-:::
+::::
 
 ::: {.col-7 style="margin-top: 0em;"}
-
-
 ```{r}
+#| output-location: default
+
 # Assign a string to a variable
 rstudio_is_cool <- paste("R", "and", "RStudio", "work", "together!")
 
@@ -570,73 +554,54 @@ rstudio_is_cool <- paste("R", "and", "RStudio", "work", "together!")
 rstudio_is_cool
 ```
 
-
+![](../images/screenshots/r-rstudio.png){style="max-height: 70vh; width: auto;"}
 :::
-:::
-
-![](../images/screenshots/r-rstudio.png){style="position: absolute; right: 0; left: 0; top: 0; bottom: 0; margin-inline: auto; z-index: 99;" .fragment}
+::::::
 
 ::: notes
 R is the underlying programming language and statistical computing environment. You can run R from the command line or basic R console, but it's quite painful.
 
-RStudio is an IDE - an Integrated Development Environment - that makes working with R much more pleasant and productive. It provides:
-- Syntax highlighting
-- Code completion
-- Project management
-- Integrated help
-- Plot viewing
-- Package management
-- Git integration
-- And much more
+RStudio is an IDE - an Integrated Development Environment - that makes working with R much more pleasant and productive. It provides: - Syntax highlighting - Code completion - Project management - Integrated help - Plot viewing - Package management - Git integration - And much more
 
 - Think of it like the difference between:
   - A recipe (R) vs. a fully equipped kitchen (RStudio)
   - A text file (R) vs. Microsoft Word (RStudio)
   - Raw ingredients (R) vs. a meal prep service (RStudio)
-  
-RStudio is designed for R, with limited functionality for other languages.
-If you're already using another IDE for python or another language, there are IDEs that support R as well.
-R has a very different target audience (statisticians, data scientists) compared to general-purpose IDEs (software developers), so while these other IDEs can get the work done, they don't have the same level of integration and ease of use for R-specific tasks. 
+
+RStudio is designed for R, with limited functionality for other languages. If you're already using another IDE for python or another language, there are IDEs that support R as well. R has a very different target audience (statisticians, data scientists) compared to general-purpose IDEs (software developers), so while these other IDEs can get the work done, they don't have the same level of integration and ease of use for R-specific tasks.
 
 RSTUDIO IS THE DE FACTO STANDARD IDE FOR R PROGRAMMING. Even if you settle on an alternative preferred IDE, you should still be very familiar with RStudio.
-  
 :::
 
-
-## Markdown {.no-autofragment}
+## More: Markdown {.no-autofragment}
 
 ::: {#markdown-logo style="position: absolute; top: -1em; right: 4em; height: 4em;"}
-
 ![](https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg){style="height: 2em;"}
-
 :::
 
-::: row
-
-::: col-5
-
+::::::: row
+::::: col-6
 [Markdown]{.critical} is a lightweight markup language for creating formatted text using a plain-text editor.
 
--   Easy to read, write, and convert to rich text formats
--   Widely used in documentation, blogging, and collaborative platforms
--   Comes in "flavors" building on each other
-
-::: {.nonincremental .fragment style="font-size: .9em; "}
-1. Standard Markdown
-    1. GitHub Flavored Markdown (used by READMEs on GitHub)
-    2. Pandoc Markdown
-        1. R Markdown
-        2. Quarto (aka R Markdown 2.0)
-        3. many more
-    3. [many, *many* more](https://benjaminhoegh.github.io/markdown-flavor-database/table)
-
+::: nonincremental
+- Easy to read, write, and convert to rich text formats
+- Widely used in documentation, blogging, and collaborative platforms
+- Comes in "flavors" building on each other
 :::
 
+::: {.nonincremental style="font-size: .9em; "}
+1.  Standard Markdown
+    1.  GitHub Flavored Markdown (used by READMEs on GitHub)
+    2.  Pandoc Markdown
+        1.  R Markdown
+        2.  Quarto (aka R Markdown 2.0)
+        3.  many more
+    3.  [many, *many* more](https://benjaminhoegh.github.io/markdown-flavor-database/table)
 :::
+:::::
 
-::: {.col-7}
-
-```{.markdown}
+::: col-6
+``` markdown
 # This is a header
 
 ## This is a subheader
@@ -648,36 +613,33 @@ RSTUDIO IS THE DE FACTO STANDARD IDE FOR R PROGRAMMING. Even if you settle on an
 
 This text has a [link](https://pandoc.org/) and an image:
 ![Image caption](https://pandoc.org/pandoc-cartoon.svgz)
-
 ```
 
-![](../images/screenshots/markdown.png){style="position: absolute; right: 0; left: 0; top: 0; bottom: 0; height: 200%; margin-inline: auto; z-index: 99;" .fragment}
-
+![](../images/screenshots/markdown.png){width="100%"}
 :::
+:::::::
 
-:::
-
-
-
-## Quarto {.no-autofragment}
+## More: Quarto {.no-autofragment}
 
 ::: {#quarto-logo style="position: absolute; top: -1em; right: 4em; height: 4em;"}
 ![](../images/icons/quarto.png){style="height: 2em;"}
 :::
-::: row
-::: col-5
 
+:::::: row
+:::: col-5
+::: nonincremental
 [Quarto]{.critical} is an open-source scientific and technical publishing system built on Pandoc.
 
 - Supports multiple programming languages (R, Python, Julia, etc.)
 - Enables creation of dynamic documents, presentations, websites, and reports
 - Integrates with RStudio IDE for seamless workflow
-
 :::
+::::
 
 ::: col-7
-
 ```{r}
+#| output-location: default
+
 # Assign a string to a variable
 quarto_is_cool <- paste("Quarto", "is", "cool!")
 
@@ -685,48 +647,30 @@ quarto_is_cool <- paste("Quarto", "is", "cool!")
 quarto_is_cool
 ```
 
-
-
-![](../images/screenshots/quarto-rstudio.png){style="position: absolute; right: 0; left: 0; top: 0; bottom: 0; height: 200%; margin-inline: auto; z-index: 99;" .fragment}
-
+![](../images/screenshots/quarto-rstudio.png){width="100%"}
 :::
-
-:::
+::::::
 
 ::: notes
-
-Created by Posit, makers of RStudio
-"next generation" of R Markdown
-Q can do anything Rmd can do, so all existing Rmd work can (theoretically) transfer to qmd notebooks and retain full functionality
-Works with R, python, Julia, and observable javascript
-Built on systems of complex and flexible YAML headers
-Publish documents (what we call manuscripts) and also:
-websites, manuscripts, interactive dashboards, presentations, and more
-Optionally uses extensions (like apaquarto) for additional customization and functionality
-
+Created by Posit, makers of RStudio "next generation" of R Markdown Q can do anything Rmd can do, so all existing Rmd work can (theoretically) transfer to qmd notebooks and retain full functionality Works with R, python, Julia, and observable javascript Built on systems of complex and flexible YAML headers Publish documents (what we call manuscripts) and also: websites, manuscripts, interactive dashboards, presentations, and more Optionally uses extensions (like apaquarto) for additional customization and functionality
 :::
-
 
 # RStudio Interface
 
-## Pane Layout 
+## Pane Layout
 
-:::: row
+::::: row
 ::: col-4
-
-1. **Top Left**: Source pane (your scripts and documents)
-2. **Top Right**: Environment, History
-3. **Bottom Left**: Console, Terminal, Background Jobs
-4. **Bottom Right**: Files, Plots, Help, Viewer
-
+1.  **Top Left**: Source pane (your scripts and documents)
+2.  **Top Right**: Environment, History, Git
+3.  **Bottom Left**: Console, Terminal, Background Jobs
+4.  **Bottom Right**: Files, Plots, Help, Viewer
 :::
 
 ::: col-8
-
 ![](https://docs.posit.co/ide/user/ide/guide/ui/images/rstudio-panes-labeled.png){style="margin-top: -2em;"}
-
 :::
-::::
+:::::
 
 ::: notes
 - The layout is customizable, but this default works well for most people
@@ -735,41 +679,37 @@ Optionally uses extensions (like apaquarto) for additional customization and fun
 - You can minimize/maximize panes
 - The layout will make more sense as we start using each component
 :::
-## RStudio's panes
-
-:::::: columns
-:::: {.column width="45%"}
-::: nonincremental
-1.  **Top left**: Source (scripts and Quarto documents)
-2.  **Bottom left**: Console (where R runs code)
-3.  **Top right**: Environment (objects you have created)
-4.  **Bottom right**: Files, Plots, Packages, Help
-:::
-::::
-
-::: {.column width="55%"}
-![](../images/screenshots/rstudio-panes.png){fig-alt="RStudio with the four panes labeled."}
-:::
-::::::
-
-::: notes
-You can customize the layout (Tools \> Global Options \> Pane Layout). The default is fine for now.
-:::
 
 ## Source vs. Console
 
+If you might ever need it again, **use a source script.**
+
+::::::: columns
+:::: {.column width="\"60%"}
 ::: nonincremental
 | Task                            | Console | Source script |
 |---------------------------------|:-------:|:-------------:|
 | Quick calculations              |    ✓    |               |
 | Testing a new function          |    ✓    |               |
 | Creating objects you need again |         |       ✓       |
-| Anything you want to reproduce  |         |       ✓       |
+| Wrangling data                  |         |       ✓       |
+| Publication plots               |         |       ✓       |
+| Reproducible analyses           |         |       ✓       |
 :::
+::::
 
-::: {.callout-note .large icon="false"}
-If you might need it again, **use a source script.**
+:::: {.column width="\"40%"}
+::: callout-caution
+## Console+
+
+Different tabs in the same pane
+
+1.  **Console** runs R code
+2.  **Terminal** runs command line code (not R!)
+3.  **Background jobs** tracks processes
 :::
+::::
+:::::::
 
 ## R as a calculator
 
@@ -786,17 +726,21 @@ An [object]{.keyword} is a value (or collection of values) stored under a name.
 
 ```{r}
 #| output-location: column-fragment
+
+# `<-` means "put the thing on the right into 
+#             the name on the left"
 age <- 25
 age
+
+# Manipulate objects by calling their name
 age + 1
+
+# Assigning again overwrites the old value
+age <- age + 2
+age
 ```
 
-::: nonincremental
-- `<-` means "put the thing on the right into the name on the left"
-- Assigning again overwrites the old value
-:::
-
-::: {.callout-note .icon-code .nonincremental}
+::: {.callout-note .icon-code .nonincremental .smaller}
 ## Rules for naming objects
 
 - [Case-sensitive]{.critical}: `age` and `Age` are different objects
@@ -806,19 +750,48 @@ age + 1
 - Prefer short, descriptive `snake_case`: `age_years`
 :::
 
+::: notes
+
+If you're following along, now is the time to take a look at your environment pane (top right).
+When you create an object you'll see it saved to that pane, along with some information about it.
+If you change an object, you'll see it reflected there.
+
+:::
+
 ## Calling functions
 
 A [function]{.keyword} takes **arguments** inside parentheses and returns a result.
 
 ```{r}
 #| output-location: column-fragment
-round(3.14159, digits = 2)
+
+# Arguments can be given by name ("x", "digits")
+round(x = 3.14159, digits = 2)
+
+# Or by position (x is default 1st; digits is default 2nd)
 round(3.14159, 2)
+
+# Optional args will default to a preset value
+#   if omitted (digits = 0)
+round(3.14159)
+
+# Use the help function `?` to open a function's 
+#   documentation and see argument names, positions, 
+#   and defaults.
+?round
 ```
 
-::: nonincremental
-- Arguments can be given by **name** or by **position**
-- `?round` opens the help page
+![](../images/screenshots/round-args.png){.nostretch fig-align="right" width="50%" style="margin-top: -200px;"}
+
+::: notes
+
+In your console, try calling the round function with different variations on names and positions:
+`round(2, 3.14159)`
+`round(digits = 2, 3.14159)`
+`round(2, x = 3.14159)`
+`round(digits = 2)`
+
+
 :::
 
 ## A first vector
@@ -838,12 +811,12 @@ More on vectors on Thursday.
 ## Your Turn: your first objects {.your-turn-slide}
 
 :::: {.callout-tip .your-turn .icon-keyboard}
-## Your Turn (5 minutes)
+## Create some objects
 
 ::: nonincremental
 1.  Create an object `age` with your age, and an object `name` with your first name **in quotes**
 2.  Make a vector with `c()` holding 5 numbers. Find its `mean()` and `length()`
-3.  Open the help page for `median` (`?median`). Find one argument it takes
+3.  Open the help page for `median` (`?median`). Find one argument it takes. Create an object `mdn` by calculating the median of a some numbers.
 :::
 ::::
 
@@ -859,7 +832,7 @@ Your computer
 :::
 
 ::: box-content
-Edit files in RStudio
+Edit files in an RStudio project
 :::
 :::::
 ::::::
@@ -871,7 +844,7 @@ Commit
 :::
 
 ::: box-content
-Save a snapshot with a message
+Save a directory snapshot with a message
 :::
 :::::
 ::::::
@@ -883,7 +856,7 @@ Push
 :::
 
 ::: box-content
-Send snapshots to GitHub
+Send snapshot(s) to GitHub
 :::
 :::::
 ::::::
@@ -895,14 +868,14 @@ GitHub
 :::
 
 ::: box-content
-Your repo online. This is what I see.
+Your repo online, downloadable onto other machines
 :::
 :::::
 ::::::
 :::::::::::::::::::
 
 ::: notes
-10:13-10:16. Three-minute mini-lecture, then Your Turn. The one-page guide (git-workflow.md) has every step.
+The one-page guide (git-workflow.md) has every step.
 :::
 
 ## Git ≠ GitHub
@@ -936,10 +909,28 @@ A website that [stores]{.keyword} your repos and lets other people see them.
 ::: nonincremental
 - A [repo]{.keyword} is a project folder whose history Git tracks
 - A [commit]{.keyword} is a saved snapshot with a short message
-- [Push]{.keyword} sends commits to GitHub; [clone]{.keyword} copies a repo to your computer
+- [Push]{.keyword} sends commits to GitHub
+- [Clone]{.keyword} copies a repo to your computer
+- [Pull]{.keyword} updates your local files with any changes that have happened on GitHub
 :::
 
-Your milestone submissions **are** your repo.
+## Class Repos
+
+In AIRSS you will work with several repos:
+
+1. Owned by you:
+    1. Your one, singular, solitary repo that holds your project from Day 1 to final submission
+        - Starts from the `airss-project` template, then gets an informative name
+        - **All milestones and final submission are the same repository!!!**
+2. Class GitHub org (`github.com/airss-class`):
+    1. `M1_example`, `M2_example`, `M3_example` are examples of strong submissions at each stage
+        - Separated for example purposes only. **Yours should not be different repos!**
+    2. `student-hub` has demo scripts, workshop materials, extra resources, etc.
+        - You'll want to clone this and pull frequently
+    3. `airss-class.github.io` is the repo that builds the class website and slides
+        - You never need to interact with this directly, but you are free to explore!
+    4.  `airss-project` is the template repository to start your project from
+        - Includes course dataset files
 
 ## Your Turn: get your repo (once) {.your-turn-slide}
 
@@ -947,22 +938,44 @@ Your milestone submissions **are** your repo.
 ## Your Turn (10 minutes, steps 1-5 then 6-9)
 
 ::: nonincremental
-1.  Open the **starter repo**: \[TODO: URL\]
+
+::::: columns
+
+:::: {.column width="50%"}
+
+**On GitHub:**
+
+1.  Open the starter repo: `github.com/airss-class/airss-project`
 2.  Click **Use this template \> Create a new repository**
-3.  Owner: **you**. Name: `airss-project`. Visibility: **Private**
-4.  **Settings \> Collaborators**: add **\[TODO: instructor username\]**
+    1.  Owner: you
+    2.  Name: a brief, descriptive name (e.g., `child-gesture`)
+        - You can change this later if you must
+    3.  Visibility: private
+4.  **Settings \> Collaborators**: add \@nrdowling
 5.  Copy the repo URL (green **Code** button \> HTTPS)
-6.  In RStudio: **File \> New Project \> Version Control \> Git**
+
+::::
+
+:::: {.column width="50%"}
+
+**In RStudio:**
+
+6.  Initiate the cloned project: **File \> New Project \> Version Control \> Git**
 7.  Paste the URL
-8.  Choose a simple folder (**not** OneDrive, Dropbox, or iCloud)
+8.  Choose a local folder (*not* OneDrive, Dropbox, or iCloud)
 9.  **Create Project**
+
+::::
+
+:::::
+
 :::
 ::::
 
-You should now see a **Git** tab and your files.
+You should now see a **Git** tab and your files. Restart RStudio if needed.
 
 ::: notes
-10:16-10:23. Circulate. The most common problems: token/credentials prompt, cloning into a cloud-synced folder, forgetting Private. Troubleshooting guide is instructor/troubleshooting.md.
+
 :::
 
 ## What's in your repo
@@ -996,7 +1009,7 @@ Absolute path
 ::: card-body
 Starts at the **top of your computer**:
 
-`C:/Users/natalie/Documents/airss-project/data/participants.csv`
+`/Users/natalie/Documents/airss-project/data/participants.csv`
 
 Works on [only your machine]{.critical}, and breaks when you move or share the project.
 :::
@@ -1030,153 +1043,172 @@ Quick demo if time: run getwd() with the project open (shows the repo folder) an
 
 ## Git(Hub) cardinal rules
 
-::::: {.card-box .card-wide}
-::: card-title
-Your Git rhythm
+::: container-fluid
+
+::: {.row}
+
+::: {.col-4}
+
+::: {.card .fragment}
+
+::: card-header
+::: {.card-title style="color: #fff"}
+Your workflow:
+:::
 :::
 
 ::: card-body
-1.  [Pull]{.keyword} when you sit down (it's harmless if nothing changed)
-2.  [Commit]{.keyword} often as you work, with a short, specific message
-3.  [Push]{.keyword} when you step away
+::: {style="text-align: center;"}
+Commit *[little]{style="font-size: .7em; font-weight: lighter;"}* & commit **[lots]{style="font-size: 1.3em; font-variant: small-caps;"}**
 :::
-:::::
+
+![](../images/misc/git-workflow.png)
+
+1. Pull before you start editing
+2. Commit often as your work
+3. Push when you close your session
+:::
+
+:::
+:::
+
+::: {.col-8 .d-flex .align-content-between .flex-wrap}
+
+<div style="width: 100%"><!--setting this off with a literal div is the only way I can get the spacing to work for some reason-->
+
+[Thou shalt:]{.fragment style="font-size: 1.5em; font-weight: bold;"}
+
+- Use frequent, informative commit messages
+- Use a .gitignore to specify files and filetypes to keep local
+- Maintain a README.md file documenting your repo's structure and purpose
+- Be intentional managing public and protected files
+
+</div>
+
+::: {.alert .alert-warning .fragment .flex-grow-1}
+
+[**Remember the whole point of GitHub is version control!**]{style="font-size: 1.3em"}
+
+A unique project has a *unique repo.* Each repo is a collection of *unique files.*
+
+*Never* create multiple copies of the same files or folders!!!
+:::
+:::
+:::
+
+:::
+
 
 ::: notes
-Three habits to keep all quarter. Pull matters most if you ever edit in two places (for example, on GitHub's website and in RStudio). Pull/conflict practice is in the d2mr-resources GitHub walkthrough (a Week 2 reference option).
+
+Commit little; commit often
+
+"little" as in the commits themselves are little changes
+
+Use a .gitignore to specify files and filetypes that should not be included in pulls or pushes
+Maintain a README.md file providing at least minimal documentation of the structure of your repo and purpose of the project
+Make purposeful and wise decisions about managing public, private, and protected data and files 
+Use informative commit messages
+Pull before you start editing; commit as you work; push when you close your session
+
+Remember the whole point of github is version control!
+
+Each assignment has a *unique repo.* Each repo is a *unique files.*
+
+*Do not create multiple copies of the same files!!!*
+
+Your repos are the homes of your projects, not a random collection of notes and homework. Keep them organized, future-proof, and collaborator-friendly for contexts beyond this class.
+
+This means you should have way more commits than pushes. Each commit is a snapshot of your project at a specific point in time. Pushing sends all your committed changes to GitHub.
+
+
 :::
 
-## Commit messages
 
-::::::::: columns
-::::: {.column width="50%"}
-:::: {.callout-tip .icon-thumbs-up}
-## Good
+## Commit Messages
 
-::: nonincremental
-- `Add README project description`
-- `Fix path to participants.csv`
-- `Add three questions to about-me`
-:::
-::::
-:::::
+Commit messages are for everyone other than you-right-now, including (and especially) future-you. 
+Someone with *no knowledge or memory* of what you're doing should find them useful.
 
-::::: {.column width="50%"}
-:::: {.callout-caution .icon-thumbs-down}
-## Bad
+::::: container-fluid
+:::: row
+::: {.col-6 .fragment}
 
-::: nonincremental
-- `stuff`
-- `asdf`
-- `final FINAL version`
-:::
-::::
-:::::
-:::::::::
+### Good commit messages:
 
-A good message finishes the sentence: "This commit will... "
+-   Describe *what* and *why*, not *how*
+-   Finish the sentence: "This commit will... "
+-   Be under 50 characters
 
-# Quarto
+::: fragment
+```md
+Add data cleaning script for survey responses
 
-## Your first Quarto document
+Move glms out of qmd into a separate script
 
-A [Quarto]{.keyword} document (`.qmd`) mixes **text** (Markdown) and **code** (chunks).
-
-::: nonincremental
-- [Render]{.keyword} runs the code and builds a finished document
-- It will be the core of your project
-:::
-
-## Anatomy of a Quarto document
-
-:::::: columns
-:::: {.column width="30%"}
-::: nonincremental
-1.  [YAML]{.keyword}: settings between the `---` lines
-2.  [Markdown]{.keyword}: your text
-3.  [Code chunk]{.keyword}: R code between the fences
-:::
-::::
-
-::: {.column width="70%"}
-```` markdown
----
-title: "About Me"
-author: "Your Name"
-format:
-  html:
-    embed-resources: true
----
-
-## A heading
-
-Some **bold** and *italic* text, and a list:
-
-- first thing
-- second thing
-
-```{{r}}
-mean(c(2, 4, 6, 8))
+Start zero-drafting methods
 ```
-````
-:::
-::::::
-
-::: notes
-10:23-10:28. Demo \~4 minutes using student/about-me-example.qmd. Point out embed-resources: true (single HTML file to submit).
 :::
 
-## Your Turn: build your own {.your-turn-slide}
+:::
 
-:::: {.callout-tip .your-turn .icon-keyboard}
-## Your Turn (5 minutes)
+::: {.col-6 .fragment}
+### Bad commit messages:
+-   Vague 
+-   Uninformative
+-   Cover way too many or unrelated changes
 
-::: nonincremental
-1.  **File \> New File \> Quarto Document**; save it in your project folder as `about-me.qmd`
-2.  A heading and two sentences about yourself
-3.  A bulleted list of three things
-4.  A code chunk that prints `mean(c(2, 4, 6, 8))`
-5.  Click **Render**: confirm the HTML opens
+::: fragment
+```md
+Updates to data
+
+Friday afternoon commit
+
+data cleaning script, move glms, start methods, fix typos, add 
+  bibliography (except developmental citations), replace plots
+```
+:::
 :::
 ::::
-
-Render runs your code from a clean session, so it shows problems early.
+:::::
 
 ::: notes
-10:28-10:33. Circulate.
+
+-   Start with a present tense verb ("Add", "Fix", "Update")
+
+I am a total hypocrite and rarely follow these "good" and "bad" guidelines. The longer I work, the more likely my commit messages devolve into `oops i broke the kid data but the adult glms work now` or `omg i can't anymore here are some broken plots fix this later or don't i don't care` or `i need a drink`. 
+
+These are actual commits from my actual repos. I'm not proud. Present-me is often pretty frustrated with past-me's choices, but I can't pretend that I don't also find it entertaining and humanizing. (You'd think I wouldn't need to humanize myself *to myself*, wouldn't you? You'd be wrong.)
+
+While I encourage you to do as I say, not as I do, what actually matters is that you 1) **commit often** and 2) write **messages that make sense** to anyone who has to read them (including, hopefully, future you).
+
 :::
 
-# Project kickoff
 
 ## Your Turn: project kickoff {.your-turn-slide}
 
 :::: {.callout-tip .your-turn .icon-keyboard}
-## Your Turn (10 minutes)
+## Commit Yourself
 
 ::: nonincremental
-Work on your own, next to your neighbor:
+Work with your neighbor (1 person)
 
-1.  Look at the files in `data/`
-2.  Edit **`README.md`**: 2-3 sentences on your topic and data plan
-3.  Add **3 questions** to `about-me.qmd`, then re-render
-4.  **Commit and push twice**: README first, then the `.qmd` and `.html`
-5.  Check GitHub, then check your neighbor's repo
+1.  Browse the project files to learn about the course data or reflect on the data you'll be using
+2.  **Edit** `README.md`: add 2-3 sentences describing what kinds of questions you might ask in your project
+3.  **Commit** the edits to your README using the RStudio Git pane with an informative message
+4.  **Create** a new file called `about-me.md` and add a list of 3 facts about yourself
+5.  **Commit** (again) the addition of the new file with an informative message
+6.  **Push** both commits to GitHub from RStudio
+7.  Check GitHub to see changes/additions and notice how the commits were recorded
+8.  **Delete** your `about-me.md` file *on GitHub* with an informative commit
+9.  **Pull** the changes to your computer and notice what changes locally
+10. **Bonus challenge!** Either on GitHub or in RStudio, **revert** changes to the previous commit to restore your deleted file. Be sure to push/pull when needed to keep things in sync.
 :::
 ::::
 
 Checklist: `project-kickoff-checklist.md`
 
 ::: notes
-10:33-10:45. Circulate. This is where Git problems show up.
-:::
-
-## Key takeaways
-
-::: nonincremental
-- R is the language; RStudio is where you work with it
-- Objects hold values; functions act on them; vectors hold many values
-- Your repo is your submission: **pull, commit often, push**
-- A Quarto document mixes text and code, and **Render** checks it all
 :::
 
 ## Wrap-up {.wrap-up .no-autofragment background-gradient="linear-gradient(to right, #FDFCFB 50%, #002A3A 50%)" background-transition="none"}

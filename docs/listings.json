@@ -1,13 +1,18 @@
 [
   {
+    "listing": "/materials/labs.html",
+    "items": []
+  },
+  {
     "listing": "/materials/slides.html",
     "items": [
       "/slides/session-02.html",
+      "/slides/supplement-1-class-structure.html",
+      "/slides/supplement-2-tools.html",
+      "/slides/supplement-3-r-language.html",
+      "/slides/supplement-4-git-github.html",
+      "/slides/supplement-5-best-practices-debugging.html",
       "/slides/session-01.html"
     ]
-  },
-  {
-    "listing": "/materials/labs.html",
-    "items": []
   }
 ]

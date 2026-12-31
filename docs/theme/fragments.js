@@ -49,9 +49,12 @@
   // <div class="cell fragment">output, more code, more output...</div> (or, for column-fragment,
   // one div.cell.columns with the first code on the left and everything else in a fragment on the
   // right). The second div is empty for chunks with no output.
-  function buildChunks(slide) {
+  // onlySideBySide: rebuild just the chunks Quarto laid out as code | output columns
+  // (used in static decks, where nothing is animated but each code line should sit beside its output).
+  function buildChunks(slide, onlySideBySide) {
     var heads = Array.from(slide.querySelectorAll('.cell')).filter(function (c) {
-      return !c.classList.contains('fragment') && !c.closest('.step-chunk');
+      return !c.classList.contains('fragment') && !c.closest('.step-chunk') &&
+        (!onlySideBySide || c.classList.contains('column-output-location'));
     });
     heads.forEach(function (head) {
       var sideBySide = head.classList.contains('column-output-location');
@@ -76,6 +79,8 @@
         else pairs[pairs.length - 1].outs.push(p);
       });
 
+      // .output-together on the chunk: each output appears with its code instead of on its own click
+      var outStep = head.classList.contains('output-together') ? 'with' : 'new';
       var chunk = div('cell step-chunk' + (sideBySide ? ' step-rows' : ''));
       pairs.forEach(function (pr, i) {
         var codeStep = i === 0 ? 'first' : 'new'; // each code block and each output is its own click
@@ -84,7 +89,7 @@
           var left = div('column'), right = div('column');
           if (pr.code) { left.appendChild(pr.code); left.setAttribute('data-step', codeStep); }
           pr.outs.forEach(function (o) { right.appendChild(o); });
-          if (pr.outs.length) right.setAttribute('data-step', 'new');
+          if (pr.outs.length) right.setAttribute('data-step', outStep);
           row.appendChild(left); row.appendChild(right);
           chunk.appendChild(row);
         } else {
@@ -92,7 +97,7 @@
           if (pr.outs.length) {
             var wrap = div('step-output');
             pr.outs.forEach(function (o) { wrap.appendChild(o); });
-            wrap.setAttribute('data-step', 'new');
+            wrap.setAttribute('data-step', outStep);
             chunk.appendChild(wrap);
           }
         }
@@ -138,11 +143,14 @@
       if (el.nodeType !== 1 || el.matches(SKIP)) return;
 
       if (el.classList.contains('step-chunk')) {
+        var prevShown = false; // was the previous step unit visible from the start (not a fragment)?
         Array.from(el.querySelectorAll('[data-step]')).forEach(function (u) {
           var s = u.getAttribute('data-step');
-          if (s === 'first') { if (ctx.seen) addFragment(u); }
+          if (s === 'first') { prevShown = !ctx.seen; if (ctx.seen) addFragment(u); }
+          else if (s === 'with' && prevShown) { /* appears with the visible code: no fragment */ }
           else {
             addFragment(u);
+            prevShown = false;
             if (s === 'with') u.setAttribute('data-with-previous', 'true');
           }
           ctx.seen = true;
@@ -219,9 +227,17 @@
   }
 
   function run() {
+    // Whole-deck opt-out (self-paced reference decks): <meta name="autofragment" content="false">
+    // No fragments are made, but chunks with #| output-location: column are still rebuilt so each
+    // line of code sits in a row beside its own output (no animation).
+    var staticDeck = !!document.querySelector('meta[name="autofragment"][content="false"]');
     var slides = document.querySelectorAll('.reveal .slides section');
     Array.prototype.forEach.call(slides, function (s) {
       if (s.querySelector(':scope > section')) return; // vertical stack container
+      if (staticDeck) {
+        try { buildChunks(s, true); } catch (e) { console.warn('chunk layout failed on a slide', e); }
+        return;
+      }
       try { process(s); } catch (e) { console.warn('autofragment failed on a slide', e); }
     });
     Reveal.sync();

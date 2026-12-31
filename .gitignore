@@ -57,9 +57,9 @@ src/*.dll
 _freeze/
 
 # TEMPORARY: slides are still in development. Remove this line when ready to publish.
-# (Files already tracked by Git, like slides/session-01.qmd and slides/_metadata.yml, are not
-# affected by .gitignore; their changes still show up in git status.)
+# slides/session-01.qmd and slides/_metadata.yml are already tracked
 slides/
+
 # Slide template previews (built by quarto render, not published)
 docs/slides/templates/
 slides/templates/*.html
